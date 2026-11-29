@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompter de oratoria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un ensayo serio pero cálido, como el camerino antes de subir al estrado
+   IDEA: el cristal de un teleprompter frente a un telón de terciopelo
+   PICTURE: la pantalla de lectura misma, grande, con su línea de lectura iluminada
+   COLOUR and TYPE: terciopelo vino, papel crema, acento coral de foco; Fraunces para títulos, Atkinson Hyperlegible para leer
+   LAYOUT: barra de modos arriba, la herramienta ocupa la pantalla, controles grandes abajo al pulgar */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6ede6,#22060d);--panel:light-dark(#fffaf6,#300a14);--ink:light-dark(#3d0915,#fbefe6);
+--soft:light-dark(#7a4b53,#d9b7b4);--line:light-dark(#e6d2c9,#4d1724);--acc:light-dark(#c8262f,#ff6b5e);
+--glass:#0f0306;--glassInk:#fff6ef}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+h1{font:800 clamp(24px,5vw,36px)/1.05 Fraunces,Georgia,serif;margin:0;text-wrap:balance}
+header{padding:14px max(4vw,14px) 10px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.tabs{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px}
+.tabs button{border:0;background:none;color:var(--soft);font:700 15px/1 inherit;padding:12px 16px;border-radius:999px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--acc);color:#fff}
+main{flex:1;display:flex;flex-direction:column;padding:0 max(4vw,14px) 16px;min-height:0}
+section{display:none;flex:1;flex-direction:column;gap:12px;min-height:0}
+section.on{display:flex}
+button,select,input{font:inherit}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;font-weight:700;cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:focus-visible,.tabs button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.meta{color:var(--soft);font-size:14px}
+textarea{flex:1;min-height:320px;width:100%;resize:vertical;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:16px;padding:16px;font:17px/1.6 inherit}
+/* prompter */
+.stage{position:relative;flex:1;min-height:58vh;background:var(--glass);border-radius:20px;overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff14,0 18px 40px -20px #000a}
+#scroller{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;padding:45vh 7% 60vh;color:var(--glassInk);font-weight:700;line-height:1.45;font-size:var(--fs,40px)}
+#scroller::-webkit-scrollbar{display:none}
+#scroller.mirror{transform:scaleX(-1)}
+#scroller p{margin:0 0 1.1em}
+#scroller p.sec::before{content:"";display:block;width:2.2em;height:4px;border-radius:2px;background:var(--acc);margin-bottom:.4em}
+.readline{position:absolute;left:0;right:0;top:38%;height:calc(var(--fs,40px)*2.3);pointer-events:none;background:linear-gradient(#0f030600,#ffffff10 30%,#ffffff10 70%,#0f030600);border-block:1px solid #ff6b5e55}
+.readline::before{content:"";position:absolute;left:6px;top:50%;margin-top:-9px;border:9px solid transparent;border-left:12px solid #ff6b5e}
+.fade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0f0306 0,#0f030600 22%,#0f030600 70%,#0f0306 100%)}
+.hud{position:absolute;top:10px;right:12px;left:12px;display:flex;justify-content:space-between;color:#f3d6cf;font:700 15px/1 inherit;pointer-events:none;font-variant-numeric:tabular-nums}
+#count{position:absolute;inset:0;display:none;place-items:center;font:800 min(40vw,220px)/1 Fraunces,serif;color:#ff6b5e;background:#0f0306cc}
+.bar{height:4px;background:#ffffff1a;position:absolute;left:0;right:0;bottom:0}.bar i{display:block;height:100%;width:0;background:#ff6b5e}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 14px;align-items:end}
+.ctl label{display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--soft)}
+.ctl label b{color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--acc);height:32px}
+.play{display:flex;gap:8px}.play .btn{flex:1}
+/* memorizar */
+.levels{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.levels button{flex:none;white-space:nowrap}
+.levels button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,36px);font:700 clamp(20px,4.4vw,28px)/1.6 inherit;overflow-y:auto;min-height:44vh}
+.card .w{display:inline;border-radius:6px;cursor:pointer}
+.card .h{color:transparent;background:repeating-linear-gradient(90deg,var(--line) 0 100%);background-size:100% 3px;background-repeat:no-repeat;background-position:0 85%;user-select:none}
+.card .h.peek{color:var(--acc);background:none}
+.card .fl{color:var(--soft)}
+.card .fl u{text-decoration:none;color:var(--ink)}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.dots button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:var(--panel);color:var(--soft);font:700 13px/1 inherit;cursor:pointer;padding:0}
+.dots button.cur{border-color:var(--acc);color:var(--ink)}
+.dots button.ok{background:#2f8f5b;border-color:#2f8f5b;color:#fff}
+.dots button.bad{background:#d9932b;border-color:#d9932b;color:#fff}
+.hint{font-size:14px;color:var(--soft);margin:0}
+@media(max-width:600px){header{flex-direction:column;align-items:stretch}.tabs{justify-content:space-between}.tabs button{flex:1;padding:12px 8px}#scroller{padding-inline:5%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Prompter de oratoria</h1>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-t="edit" aria-selected="false">Texto</button>
+    <button role="tab" data-t="prompt" aria-selected="true">Prompter</button>
+    <button role="tab" data-t="mem" aria-selected="false">Memorizar</button>
+  </div>
+</header>
+<main>
+  <section id="edit">
+    <p class="hint">Pega aquí tu discurso. Deja una línea en blanco entre párrafos: cada párrafo será un bloque para memorizar. Empieza una línea con <b>#</b> para marcar el inicio de una sección (introducción, desarrollo, cierre).</p>
+    <textarea id="txt" spellcheck="true" aria-label="Texto del discurso"></textarea>
+    <div class="row"><span class="meta" id="stats"></span><span style="flex:1"></span>
+      <button class="btn" id="clear">Borrar</button><button class="btn" id="sample">Ejemplo</button><button class="btn pri" id="go">Ir al prompter</button></div>
+  </section>
+
+  <section id="prompt" class="on">
+    <div class="stage" id="stage">
+      <div id="scroller" tabindex="0" aria-label="Texto del prompter"></div>
+      <div class="fade"></div><div class="readline"></div>
+      <div class="hud"><span id="tEl">0:00</span><span id="tLeft">quedan 0:00</span></div>
+      <div id="count"></div>
+      <div class="bar"><i id="prog"></i></div>
+    </div>
+    <div class="play">
+      <button class="btn" id="back" aria-label="Retroceder">⟲ 5 s</button>
+      <button class="btn pri" id="playBtn">▶ Empezar</button>
+      <button class="btn" id="restart">Reiniciar</button>
+      <button class="btn" id="fs" aria-label="Pantalla completa">⛶</button>
+    </div>
+    <div class="ctl">
+      <label>Velocidad <b id="wpmV">130 palabras/min</b><input type="range" id="wpm" min="70" max="220" step="5" value="130"></label>
+      <label>Tamaño de letra <b id="fsV">40 px</b><input type="range" id="fsz" min="22" max="80" step="2" value="40"></label>
+      <div class="row"><button class="btn" id="mirror" aria-pressed="false">Espejo</button><button class="btn" id="cd" aria-pressed="true">Cuenta 3‑2‑1</button></div>
+    </div>
+    <p class="hint">Toca el texto para pausar. Espacio = pausa, flechas ↑ ↓ = velocidad. Arrastra el texto para moverte a mano.</p>
+  </section>
+
+  <section id="mem">
+    <div class="levels" role="group" aria-label="Nivel de dificultad" id="levels"></div>
+    <div class="row"><span class="meta" id="pLabel"></span><span style="flex:1"></span><button class="btn" id="shuf">Otras palabras</button><button class="btn" id="all" aria-pressed="false">Todo el discurso</button></div>
+    <div class="card" id="card" aria-live="polite"></div>
+    <div class="row">
+      <button class="btn" id="prev">← Anterior</button>
+      <button class="btn" id="peek">Mantén para ver</button>
+      <span style="flex:1"></span>
+      <button class="btn" id="bad">Repasar</button>
+      <button class="btn pri" id="ok">Me lo sé ✓</button>
+    </div>
+    <div class="dots" id="dots" aria-label="Progreso por párrafo"></div>
+    <p class="hint">Toca una palabra oculta para verla. Sube de nivel cuando puedas decir el párrafo completo en voz alta sin ayuda.</p>
+  </section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const SAMPLE=`# Introducción
+Buenas tardes a todas y a todos. Hoy no vengo a pedirles que me crean; vengo a pedirles que me escuchen, porque escuchar es el primer acto de una comunidad que se respeta.
+
+Cada mañana, en nuestras colonias, alguien sale de casa con la esperanza de que el día sea un poco mejor que el anterior. Esa esperanza no es ingenua: es la fuerza que sostiene a Oaxaca.
+
+# Desarrollo
+Nos han dicho muchas veces que los jóvenes no participamos. Yo les respondo que participamos todos los días: cuando estudiamos, cuando trabajamos, cuando cuidamos a los nuestros y cuando nos negamos a aceptar que las cosas siempre serán iguales.
+
+La palabra tiene poder cuando va acompañada de hechos. Por eso no basta con hablar bonito; hay que llegar a tiempo, cumplir lo prometido y rendir cuentas con la frente en alto.
+
+# Cierre
+Les propongo algo sencillo: que cada uno de nosotros haga suyo un problema de su calle y lo resuelva con otros. Si lo hacemos juntos, el cambio dejará de ser un discurso y se volverá costumbre.
+
+Muchas gracias.`;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let text=store.get("pr_text")??SAMPLE;
+let marks={};try{marks=JSON.parse(store.get("pr_marks")||"{}")}catch(e){}
+const txt=$("txt");txt.value=text;
+
+function paras(){
+  const out=[];let sec=false;
+  text.split(/\n\s*\n|\n(?=#)/).map(s=>s.trim()).filter(Boolean).forEach(b=>{
+    if(b.startsWith("#")){const lines=b.split("\n");const rest=lines.slice(1).join(" ").trim();sec=true;if(rest){out.push({t:rest,sec:true,h:lines[0].replace(/^#+\s*/,"")});sec=false}else{out.lastH=lines[0].replace(/^#+\s*/,"")}return}
+    out.push({t:b.replace(/\n/g," "),sec,h:sec?out.lastH:""});sec=false});
+  return out;
+}
+const words=s=>(s.match(/\S+/g)||[]).length;
+const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+
+/* ---- texto ---- */
+function stats(){const w=words(text.replace(/^#.*$/gm,""));$("stats").textContent=`${w} palabras · ${paras().length} párrafos · ≈ ${fmt(w/+$("wpm").value*60)} a ${$("wpm").value} palabras/min`}
+txt.addEventListener("input",()=>{text=txt.value;store.set("pr_text",text);stats();dirty=true});
+$("sample").onclick=()=>{txt.value=text=SAMPLE;store.set("pr_text",text);stats();dirty=true};
+$("clear").onclick=()=>{txt.value=text="";store.set("pr_text","");stats();dirty=true;txt.focus()};
+$("go").onclick=()=>tab("prompt");
+
+/* ---- tabs ---- */
+let dirty=true;
+function tab(t){document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===t));
+  if(t!=="prompt")pause();
+  if(dirty){renderPrompt();cur=Math.min(cur,Math.max(0,paras().length-1));dirty=false}
+  if(t==="mem")renderMem();}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>tab(b.dataset.t));
+
+/* ---- prompter ---- */
+const sc=$("scroller");let playing=false,last=0,acc=0,elapsed=0,raf=0,cdOn=true;
+function renderPrompt(){const p=paras();sc.innerHTML=p.length?p.map(x=>`<p class="${x.sec?"sec":""}">${esc(x.t)}</p>`).join(""):`<p>Escribe tu discurso en la pestaña Texto.</p>`;sc.scrollTop=0;elapsed=0;hud()}
+function pxPerSec(){const total=words(sc.textContent)||1;const h=sc.scrollHeight-sc.clientHeight*1.05;return(+$("wpm").value/60)*(Math.max(h,1)/total)}
+function max(){return sc.scrollHeight-sc.clientHeight}
+function hud(){const total=words(sc.textContent);const frac=max()>0?sc.scrollTop/max():0;$("prog").style.width=(frac*100)+"%";
+  $("tEl").textContent=fmt(elapsed);$("tLeft").textContent="quedan "+fmt((1-frac)*total/+$("wpm").value*60)}
+function step(t){if(!playing)return;const dt=Math.min(.1,(t-last)/1000);last=t;elapsed+=dt;acc+=pxPerSec()*dt;
+  if(acc>=1){const n=Math.floor(acc);sc.scrollTop+=n;acc-=n}
+  hud();if(sc.scrollTop>=max()-1){pause();$("playBtn").textContent="▶ Otra vez";return}raf=requestAnimationFrame(step)}
+function start(){if(sc.scrollTop>=max()-1){sc.scrollTop=0;elapsed=0}playing=true;$("playBtn").textContent="❚❚ Pausa";last=performance.now();raf=requestAnimationFrame(step)}
+function pause(){playing=false;cancelAnimationFrame(raf);clearInterval(cdT);$("count").style.display="none";$("playBtn").textContent="▶ Seguir"}
+let cdT=0;
+function play(){if(playing){pause();return}
+  if(!cdOn||elapsed>0&&sc.scrollTop>0){start();return}
+  let n=3;const c=$("count");c.style.display="grid";c.textContent=n;playing=true;$("playBtn").textContent="❚❚ Pausa";
+  cdT=setInterval(()=>{n--;if(n<=0){clearInterval(cdT);c.style.display="none";playing=false;start()}else c.textContent=n},800)}
+$("playBtn").onclick=play;
+sc.addEventListener("click",play);
+$("restart").onclick=()=>{pause();sc.scrollTop=0;elapsed=0;hud();$("playBtn").textContent="▶ Empezar"};
+$("back").onclick=()=>{sc.scrollTop-=pxPerSec()*5;hud()};
+sc.addEventListener("scroll",()=>{if(!playing)hud()});
+const wpm=$("wpm"),fsz=$("fsz");
+function setW(){$("wpmV").textContent=wpm.value+" palabras/min";store.set("pr_wpm",wpm.value);stats();hud()}
+function setF(){const f=fsz.value;const frac=max()>0?sc.scrollTop/max():0;document.documentElement.style.setProperty("--fs",f+"px");$("fsV").textContent=f+" px";store.set("pr_fs",f);sc.scrollTop=frac*max()}
+wpm.value=store.get("pr_wpm")||130;fsz.value=store.get("pr_fs")||(innerWidth<600?32:44);
+wpm.oninput=setW;fsz.oninput=setF;
+$("mirror").onclick=e=>{const on=sc.classList.toggle("mirror");e.currentTarget.setAttribute("aria-pressed",on);e.currentTarget.classList.toggle("pri",on)};
+$("cd").onclick=e=>{cdOn=!cdOn;e.currentTarget.setAttribute("aria-pressed",cdOn);e.currentTarget.classList.toggle("pri",cdOn)};
+$("cd").classList.add("pri");
+$("fs").onclick=()=>{const s=$("stage");try{document.fullscreenElement?document.exitFullscreen():(s.requestFullscreen||s.webkitRequestFullscreen).call(s)}catch(e){}};
+document.addEventListener("keydown",e=>{if(!$("prompt").classList.contains("on")||e.target===txt)return;
+  if(e.code==="Space"){e.preventDefault();play()}
+  if(e.key==="ArrowUp"){e.preventDefault();wpm.value=+wpm.value+5;setW()}
+  if(e.key==="ArrowDown"){e.preventDefault();wpm.value=+wpm.value-5;setW()}});
+
+/* ---- memorizar ---- */
+const LV=[["Completo",0],["Oculta 25%",.25],["Oculta 50%",.5],["Oculta 75%",.75],["Primeras letras",-1],["Sin ayuda",1]];
+let lv=+(store.get("pr_lv")||1),cur=0,seed=1,all=false,peek=false;
+$("levels").innerHTML=LV.map((l,i)=>`<button class="btn" data-i="${i}" aria-pressed="${i===lv}">${l[0]}</button>`).join("");
+$("levels").onclick=e=>{const b=e.target.closest("button");if(!b)return;lv=+b.dataset.i;store.set("pr_lv",lv);
+  [...$("levels").children].forEach(x=>x.setAttribute("aria-pressed",x===b));renderMem()};
+function rnd(i){const x=Math.sin(i*12.9898+seed*78.233)*43758.5453;return x-Math.floor(x)}
+function para(p,pi){const r=LV[lv][1];return p.t.split(/(\s+)/).map((w,i)=>{
+  if(/^\s+$/.test(w)||!w)return w;
+  if(peek||r===0)return `<span class="w">${esc(w)}</span>`;
+  if(r===-1){const m=w.match(/^([¡¿"“(]*)(.)(.*)$/);return m?`<span class="w fl"><u>${esc(m[1]+m[2])}</u>${esc(m[3].replace(/[\p{L}\p{N}]/gu,"_"))}</span>`:esc(w)}
+  const hide=r===1||rnd(pi*997+i)<r;return hide?`<span class="w h" tabindex="0">${esc(w)}</span>`:`<span class="w">${esc(w)}</span>`}).join("")}
+function renderMem(){const p=paras();if(!p.length){$("card").textContent="Escribe tu discurso en la pestaña Texto.";$("dots").innerHTML="";$("pLabel").textContent="";return}
+  cur=Math.min(cur,p.length-1);
+  const list=all?p.map((x,i)=>[x,i]):[[p[cur],cur]];
+  $("card").innerHTML=list.map(([x,i])=>`${x.h?`<div class="meta" style="font-size:14px;margin-bottom:6px">${esc(x.h)}</div>`:""}<p style="margin:0 0 1em">${para(x,i)}</p>`).join("");
+  $("pLabel").textContent=all?`${p.length} párrafos`:`Párrafo ${cur+1} de ${p.length} · ${words(p[cur].t)} palabras`;
+  const k=i=>key(p[i].t);
+  $("dots").innerHTML=p.map((x,i)=>`<button class="${i===cur&&!all?"cur ":""}${marks[k(i)]||""}" data-i="${i}" aria-label="Párrafo ${i+1}">${i+1}</button>`).join("");
+  const done=p.filter((x,i)=>marks[k(i)]==="ok").length;
+  $("dots").title=`${done} de ${p.length} dominados`}
+function key(t){let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))|0;return"k"+h}
+$("card").addEventListener("click",e=>{const w=e.target.closest(".h");if(w)w.classList.toggle("peek")});
+$("card").addEventListener("keydown",e=>{const w=e.target.closest(".h");if(w&&(e.key==="Enter"||e.key===" ")){e.preventDefault();w.classList.toggle("peek")}});
+$("dots").onclick=e=>{const b=e.target.closest("button");if(!b)return;cur=+b.dataset.i;all=false;$("all").setAttribute("aria-pressed",false);$("all").classList.remove("pri");renderMem()};
+$("prev").onclick=()=>{cur=Math.max(0,cur-1);renderMem()};
+function mark(v){const p=paras();if(!p.length)return;const idx=all?null:cur;
+  (idx===null?p.map((x,i)=>i):[idx]).forEach(i=>marks[key(p[i].t)]=v);store.set("pr_marks",JSON.stringify(marks));
+  if(!all&&cur<p.length-1)cur++;seed++;renderMem()}
+$("ok").onclick=()=>mark("ok");$("bad").onclick=()=>mark("bad");
+$("shuf").onclick=()=>{seed++;renderMem()};
+$("all").onclick=e=>{all=!all;e.currentTarget.setAttribute("aria-pressed",all);e.currentTarget.classList.toggle("pri",all);renderMem()};
+const pk=$("peek");const on=v=>e=>{e.preventDefault();peek=v;renderMem()};
+pk.addEventListener("pointerdown",on(true));["pointerup","pointerleave","pointercancel"].forEach(ev=>pk.addEventListener(ev,on(false)));
+
+setW();setF();stats();renderPrompt();dirty=false;
+if(!store.get("pr_text")&&text===SAMPLE)$("stats").textContent+=" · texto de ejemplo";
+}
+</script>
+</body>
+</html>
