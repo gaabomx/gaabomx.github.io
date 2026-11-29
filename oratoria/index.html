@@ -41,6 +41,7 @@ textarea{flex:1;min-height:320px;width:100%;resize:vertical;border:1px solid var
 #scroller::-webkit-scrollbar{display:none}
 #scroller.mirror{transform:scaleX(-1)}
 #scroller p{margin:0 0 1.1em}
+#scroller .w{transition:opacity .3s,color .3s}#scroller.voice .w.read{opacity:.35}#scroller.voice .w.cur{color:#ff8a7e;text-decoration:underline 3px #ff6b5e;text-underline-offset:.18em}
 #scroller p.sec::before{content:"";display:block;width:2.2em;height:4px;border-radius:2px;background:var(--acc);margin-bottom:.4em}
 .readline{position:absolute;left:0;right:0;top:38%;height:calc(var(--fs,40px)*2.3);pointer-events:none;background:linear-gradient(#0f030600,#ffffff10 30%,#ffffff10 70%,#0f030600);border-block:1px solid #ff6b5e55}
 .readline::before{content:"";position:absolute;left:6px;top:50%;margin-top:-9px;border:9px solid transparent;border-left:12px solid #ff6b5e}
@@ -94,7 +95,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
     <div class="stage" id="stage">
       <div id="scroller" tabindex="0" aria-label="Texto del prompter"></div>
       <div class="fade"></div><div class="readline"></div>
-      <div class="hud"><span id="tEl">0:00</span><span id="tLeft">quedan 0:00</span></div>
+      <div class="hud"><span id="tEl">0:00</span><span id="mic" style="color:#ff6b5e"></span><span id="tLeft">quedan 0:00</span></div>
       <div id="count"></div>
       <div class="bar"><i id="prog"></i></div>
     </div>
@@ -104,12 +105,13 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
       <button class="btn" id="restart">Reiniciar</button>
       <button class="btn" id="fs" aria-label="Pantalla completa">⛶</button>
     </div>
+    <p class="hint" id="msg" role="status" style="color:var(--acc);font-weight:700;min-height:1.2em"></p>
     <div class="ctl">
-      <label>Velocidad <b id="wpmV">130 palabras/min</b><input type="range" id="wpm" min="70" max="220" step="5" value="130"></label>
+      <label id="wpmL">Velocidad (modo automático) <b id="wpmV">130 palabras/min</b><input type="range" id="wpm" min="70" max="220" step="5" value="130"></label>
       <label>Tamaño de letra <b id="fsV">40 px</b><input type="range" id="fsz" min="22" max="80" step="2" value="40"></label>
-      <div class="row"><button class="btn" id="mirror" aria-pressed="false">Espejo</button><button class="btn" id="cd" aria-pressed="true">Cuenta 3‑2‑1</button></div>
+      <div class="row"><button class="btn" id="mode" aria-pressed="false">🎙 Seguir mi voz</button><button class="btn" id="mirror" aria-pressed="false">Espejo</button><button class="btn" id="cd" aria-pressed="true">Cuenta 3‑2‑1</button></div>
     </div>
-    <p class="hint">Toca el texto para pausar. Espacio = pausa, flechas ↑ ↓ = velocidad. Arrastra el texto para moverte a mano.</p>
+    <p class="hint">Con <b>Seguir mi voz</b> el texto avanza solo cuando dices las palabras; si te pierdes, toca la palabra donde vas. Sin él, avanza a la velocidad que elijas y tocar el texto lo pausa. Espacio = pausa.</p>
   </section>
 
   <section id="mem">
@@ -179,29 +181,78 @@ document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>tab(b.dataset
 
 /* ---- prompter ---- */
 const sc=$("scroller");let playing=false,last=0,acc=0,elapsed=0,raf=0,cdOn=true;
-function renderPrompt(){const p=paras();sc.innerHTML=p.length?p.map(x=>`<p class="${x.sec?"sec":""}">${esc(x.t)}</p>`).join(""):`<p>Escribe tu discurso en la pestaña Texto.</p>`;sc.scrollTop=0;elapsed=0;hud()}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let voice=!!SR&&store.get("pr_voice")!=="0",rec=null,listening=false,pos=0,spans=[],norm=[],target=0,y=0;
+const nz=w=>w.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]/g,"");
+const msg=t=>{$("msg").textContent=t};
+function renderPrompt(){const p=paras();let k=0;
+  sc.innerHTML=p.length?p.map(x=>`<p class="${x.sec?"sec":""}">${x.t.split(/\s+/).filter(Boolean).map(w=>`<span class="w" data-i="${k++}">${esc(w)}</span>`).join(" ")}</p>`).join(""):`<p>Escribe tu discurso en la pestaña Texto.</p>`;
+  spans=[...sc.querySelectorAll(".w")];norm=spans.map(s=>nz(s.textContent));
+  sc.scrollTop=0;y=0;elapsed=0;pos=0;setPos(0,true);hud()}
 function pxPerSec(){const total=words(sc.textContent)||1;const h=sc.scrollHeight-sc.clientHeight*1.05;return(+$("wpm").value/60)*(Math.max(h,1)/total)}
 function max(){return sc.scrollHeight-sc.clientHeight}
-function hud(){const total=words(sc.textContent);const frac=max()>0?sc.scrollTop/max():0;$("prog").style.width=(frac*100)+"%";
-  $("tEl").textContent=fmt(elapsed);$("tLeft").textContent="quedan "+fmt((1-frac)*total/+$("wpm").value*60)}
+const rate=()=>elapsed>5?Math.round(pos/(elapsed/60)):"–";
+function hud(){$("tEl").textContent=fmt(elapsed);$("mic").textContent=listening?"● Escuchando":"";
+  if(voice){$("prog").style.width=(norm.length?pos/norm.length*100:0)+"%";$("tLeft").textContent=`${pos}/${norm.length} · ${rate()} p/min`;return}
+  const total=words(sc.textContent);const frac=max()>0?sc.scrollTop/max():0;$("prog").style.width=(frac*100)+"%";
+  $("tLeft").textContent="quedan "+fmt((1-frac)*total/+$("wpm").value*60)}
+/* posición y resaltado */
+function setPos(p,full){p=Math.max(0,Math.min(p,norm.length));
+  if(full)spans.forEach((s,i)=>s.classList.toggle("read",i<p));else for(let i=pos;i<p;i++)spans[i].classList.add("read");
+  spans[pos]&&spans[pos].classList.remove("cur");pos=p;spans[pos]&&spans[pos].classList.add("cur");aim();hud()}
+function aim(){const s=spans[Math.min(pos,spans.length-1)];if(!s){target=0;return}const f=+$("fsz").value;
+  target=Math.max(0,Math.min(max(),s.offsetTop+f*.72-(sc.clientHeight*.38+f*1.15)))}
+/* comparar lo que oye con el texto */
+function lev(a,b){const m=a.length,n=b.length;let d=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){let prev=d[0];d[0]=i;for(let j=1;j<=n;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=t}}return d[n]}
+function near(h,w){if(!h||!w)return false;if(h===w)return true;if(h.length>=3&&w.startsWith(h))return true;
+  return h.length>=4&&w.length>=4&&lev(h,w)<=Math.floor(Math.max(h.length,w.length)/4)}
+function score(heard,j){let k=heard.length-2,m=j-1,s=1;
+  while(k>=0&&m>=0&&m>=j-14){let f=-1;for(let q=m;q>=Math.max(0,m-2);q--)if(near(heard[k],norm[q])){f=q;break}
+    if(f>=0){s++;m=f-1}k--}return s}
+function follow(heard){if(!heard.length)return;const lastW=heard[heard.length-1];let best=-1,bs=0;
+  for(let j=Math.max(0,pos-3);j<Math.min(norm.length,pos+28);j++){if(!near(lastW,norm[j]))continue;
+    const s=score(heard,j);const ok=s>=2||(j<=pos+1&&lastW.length>=2);
+    if(ok&&(s>bs||(s===bs&&Math.abs(j-pos)<Math.abs(best-pos)))){bs=s;best=j}}
+  if(best>=0&&best+1>pos)setPos(best+1)}
+function startVoice(){if(!rec){rec=new SR();rec.lang="es-MX";rec.continuous=true;rec.interimResults=true;
+    rec.onresult=e=>{let t="";for(let i=0;i<e.results.length;i++)t+=" "+e.results[i][0].transcript;
+      follow(t.split(/\s+/).map(nz).filter(Boolean).slice(-10))};
+    rec.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"){msg("Necesito permiso del micrófono para seguir tu voz. Actívalo en tu navegador y vuelve a empezar.");pause()}
+      else if(e.error!=="no-speech"&&e.error!=="aborted")msg("Problema con el micrófono ("+e.error+"). Reintentando…")};
+    rec.onend=()=>{if(listening)setTimeout(()=>{if(listening)try{rec.start()}catch(e){}},150)}}
+  listening=true;try{rec.start()}catch(e){}hud()}
+function stopVoice(){listening=false;if(rec)try{rec.stop()}catch(e){}hud()}
+/* movimiento */
 function step(t){if(!playing)return;const dt=Math.min(.1,(t-last)/1000);last=t;elapsed+=dt;acc+=pxPerSec()*dt;
   if(acc>=1){const n=Math.floor(acc);sc.scrollTop+=n;acc-=n}
   hud();if(sc.scrollTop>=max()-1){pause();$("playBtn").textContent="▶ Otra vez";return}raf=requestAnimationFrame(step)}
-function start(){if(sc.scrollTop>=max()-1){sc.scrollTop=0;elapsed=0}playing=true;$("playBtn").textContent="❚❚ Pausa";last=performance.now();raf=requestAnimationFrame(step)}
-function pause(){playing=false;cancelAnimationFrame(raf);clearInterval(cdT);$("count").style.display="none";$("playBtn").textContent="▶ Seguir"}
+function vstep(t){if(!playing)return;const dt=Math.min(.1,(t-last)/1000);last=t;elapsed+=dt;
+  y+=(target-y)*Math.min(1,dt*5);sc.scrollTop=y;hud();
+  if(pos>=norm.length&&Math.abs(target-y)<2){const r=rate();pause();$("playBtn").textContent="▶ Otra vez";msg(`¡Terminaste en ${fmt(elapsed)}! Tu ritmo fue de ${r} palabras por minuto.`);return}
+  raf=requestAnimationFrame(vstep)}
+function start(){playing=true;$("playBtn").textContent="❚❚ Pausa";last=performance.now();
+  if(voice){if(pos>=norm.length){setPos(0,true);elapsed=0}y=sc.scrollTop;msg("Lee en voz alta. Si te saltas una parte, toca la palabra donde vas.");startVoice();raf=requestAnimationFrame(vstep)}
+  else{if(sc.scrollTop>=max()-1){sc.scrollTop=0;elapsed=0}raf=requestAnimationFrame(step)}}
+function pause(){playing=false;cancelAnimationFrame(raf);clearInterval(cdT);stopVoice();$("count").style.display="none";$("playBtn").textContent="▶ Seguir"}
 let cdT=0;
 function play(){if(playing){pause();return}
-  if(!cdOn||elapsed>0&&sc.scrollTop>0){start();return}
+  if(voice||!cdOn||elapsed>0&&sc.scrollTop>0){start();return}
   let n=3;const c=$("count");c.style.display="grid";c.textContent=n;playing=true;$("playBtn").textContent="❚❚ Pausa";
   cdT=setInterval(()=>{n--;if(n<=0){clearInterval(cdT);c.style.display="none";playing=false;start()}else c.textContent=n},800)}
 $("playBtn").onclick=play;
-sc.addEventListener("click",play);
-$("restart").onclick=()=>{pause();sc.scrollTop=0;elapsed=0;hud();$("playBtn").textContent="▶ Empezar"};
-$("back").onclick=()=>{sc.scrollTop-=pxPerSec()*5;hud()};
+sc.addEventListener("click",e=>{const w=e.target.closest(".w");
+  if(voice&&w){setPos(+w.dataset.i,true);if(!playing){y=sc.scrollTop}return}play()});
+$("restart").onclick=()=>{pause();sc.scrollTop=0;y=0;elapsed=0;setPos(0,true);msg("");$("playBtn").textContent="▶ Empezar"};
+$("back").onclick=()=>{if(voice){setPos(pos-12,true);if(!playing)sc.scrollTop=y=target}else{sc.scrollTop-=pxPerSec()*5;hud()}};
 sc.addEventListener("scroll",()=>{if(!playing)hud()});
+function setMode(v){pause();voice=v&&!!SR;store.set("pr_voice",voice?"1":"0");const b=$("mode");b.setAttribute("aria-pressed",voice);b.classList.toggle("pri",voice);
+  sc.classList.toggle("voice",voice);$("back").textContent=voice?"⟲ Atrás":"⟲ 5 s";$("wpmL").style.opacity=voice?.45:1;$("playBtn").textContent="▶ Empezar";
+  msg(SR?(voice?"Modo voz: el texto solo avanza mientras lees en voz alta.":""):"Tu navegador no reconoce voz. Ábrelo en Chrome o en Safari para usar “Seguir mi voz”.");hud()}
+$("mode").onclick=()=>setMode(!voice);
 const wpm=$("wpm"),fsz=$("fsz");
 function setW(){$("wpmV").textContent=wpm.value+" palabras/min";store.set("pr_wpm",wpm.value);stats();hud()}
-function setF(){const f=fsz.value;const frac=max()>0?sc.scrollTop/max():0;document.documentElement.style.setProperty("--fs",f+"px");$("fsV").textContent=f+" px";store.set("pr_fs",f);sc.scrollTop=frac*max()}
+function setF(){const f=fsz.value;const frac=max()>0?sc.scrollTop/max():0;document.documentElement.style.setProperty("--fs",f+"px");$("fsV").textContent=f+" px";store.set("pr_fs",f);sc.scrollTop=frac*max();if(voice){aim();sc.scrollTop=y=target}}
 wpm.value=store.get("pr_wpm")||130;fsz.value=store.get("pr_fs")||(innerWidth<600?32:44);
 wpm.oninput=setW;fsz.oninput=setF;
 $("mirror").onclick=e=>{const on=sc.classList.toggle("mirror");e.currentTarget.setAttribute("aria-pressed",on);e.currentTarget.classList.toggle("pri",on)};
@@ -248,7 +299,7 @@ $("all").onclick=e=>{all=!all;e.currentTarget.setAttribute("aria-pressed",all);e
 const pk=$("peek");const on=v=>e=>{e.preventDefault();peek=v;renderMem()};
 pk.addEventListener("pointerdown",on(true));["pointerup","pointerleave","pointercancel"].forEach(ev=>pk.addEventListener(ev,on(false)));
 
-setW();setF();stats();renderPrompt();dirty=false;
+setW();setF();stats();renderPrompt();setMode(voice);dirty=false;
 if(!store.get("pr_text")&&text===SAMPLE)$("stats").textContent+=" · texto de ejemplo";
 }
 </script>
