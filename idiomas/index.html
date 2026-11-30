@@ -292,32 +292,50 @@ function startCall(){
   if(st.msgs.length&&call.last==null){const a=[...st.msgs].reverse().find(m=>m.role==='assistant');if(a){const r=JSON.parse(a.content);showSub(r);cstate('speak','Hablando');speak(r.di,null,call.slow).then(()=>call.on&&listen());return}}
   if(!st.msgs.length)turn('');else listen();
 }
+const ANDROID=/Android/i.test(navigator.userAgent);
 function listen(){
   if(!call.on||st.busy)return;
   if(call.muted){cstate('idle','Micrófono silenciado');return}
   if(!SR){cstate('idle','Tu navegador no reconoce voz');return}
   if(call.rec)return;
-  const r=new SR();call.rec=r;r.lang=st.lang.code;r.interimResults=true;let said='';
-  r.onresult=e=>{said=[...e.results].map(x=>x[0].transcript).join(' ');$('cyou').textContent='Tú: '+said};
-  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){call.muted=true;cstate('idle','Permite el micrófono y toca el círculo')}};
-  r.onend=()=>{call.rec=null;if(!call.on)return;const s=said.trim();
-    if(s){call.misses=0;turn(s)}
-    else if(!call.muted&&++call.misses<4)listen();
-    else cstate('idle','Toca el círculo para hablar')};
-  try{r.start();cstate('listen','Te escucho…')}catch(e){call.rec=null;cstate('idle','Toca el círculo para hablar')}
+  const r=new SR();r.lang=st.lang.code;r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+  let said='',done=false,quiet=null,hard=null;
+  const finish=()=>{
+    if(done)return;done=true;clearTimeout(quiet);clearTimeout(hard);
+    try{r.abort()}catch(e){}
+    if(call.rec===r)call.rec=null;
+    if(!call.on)return;
+    const s=said.trim();
+    if(s){call.misses=0;$('cyou').textContent='Tú: '+s;turn(s)}
+    else if(!call.muted&&++call.misses<6)setTimeout(listen,250);
+    else cstate('idle','Toca el círculo para hablar');
+  };
+  call.rec=r;call.finish=finish;
+  r.onresult=e=>{
+    if(ANDROID){said=e.results[e.results.length-1][0].transcript}
+    else{said=[...e.results].map(x=>x[0].transcript).join(' ')}
+    $('cyou').textContent='Tú: '+said;
+    clearTimeout(quiet);
+    const last=e.results[e.results.length-1];
+    quiet=setTimeout(finish,last.isFinal?400:1600);
+  };
+  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){call.muted=true;done=true;call.rec=null;cstate('idle','Permite el micrófono y toca el círculo')}};
+  r.onend=()=>finish();
+  hard=setTimeout(finish,15000);
+  try{r.start();cstate('listen','Te escucho…');$('cyou').textContent=''}catch(e){done=true;call.rec=null;cstate('idle','Toca el círculo para hablar')}
 }
 $('orb').onclick=()=>{
   if(!call.on)return;unlock();
   const s=$('call').dataset.s;
-  if(s==='listen'&&call.rec){call.rec.stop();return}
+  if(s==='listen'&&call.rec){call.finish();return}
   if(s==='speak'){stopAudio();}
   call.misses=0;if(call.muted){call.muted=false;$('cmute').setAttribute('aria-pressed','false')}
   listen();
 };
-$('cmute').onclick=()=>{call.muted=!call.muted;$('cmute').setAttribute('aria-pressed',String(call.muted));if(call.muted){if(call.rec)call.rec.abort();cstate('idle','Micrófono silenciado')}else{call.misses=0;listen()}};
-$('cslow').onclick=()=>{call.slow=!call.slow;$('cslow').setAttribute('aria-pressed',String(call.slow));if(call.last&&!st.busy){if(call.rec)call.rec.abort();cstate('speak','Hablando');speak(call.last.di,null,call.slow).then(()=>call.on&&listen())}};
+$('cmute').onclick=()=>{call.muted=!call.muted;$('cmute').setAttribute('aria-pressed',String(call.muted));if(call.muted){if(call.rec){call.rec.onend=null;call.rec.abort();call.rec=null}cstate('idle','Micrófono silenciado')}else{call.misses=0;listen()}};
+$('cslow').onclick=()=>{call.slow=!call.slow;$('cslow').setAttribute('aria-pressed',String(call.slow));if(call.last&&!st.busy){if(call.rec){call.rec.onend=null;call.rec.abort();call.rec=null}cstate('speak','Hablando');speak(call.last.di,null,call.slow).then(()=>call.on&&listen())}};
 $('ctr').onclick=()=>{call.tr=!call.tr;$('ctr').setAttribute('aria-pressed',String(call.tr));if(call.last){const r=call.last;$('cpron').textContent=call.tr?(r.traduccion||''):(r.pronuncia?'Se pronuncia: '+r.pronuncia:'')}};
-$('cend').onclick=()=>{call.on=false;clearInterval(call.tick);if(call.rec)call.rec.abort();call.rec=null;stopAudio();$('call').classList.add('hide');call.last=null};
+$('cend').onclick=()=>{call.on=false;clearInterval(call.tick);if(call.rec){call.rec.onend=null;call.rec.abort()}call.rec=null;stopAudio();$('call').classList.add('hide');call.last=null};
 $('phone').onclick=startCall;
 
 drawLangs();reset();
