@@ -66,11 +66,11 @@ h1 span{color:var(--ac);transition:color .4s}
 .send{background:var(--ac);color:#fff}
 .mic svg,.send svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .hint{font-size:12px;color:var(--mut);text-align:center;margin-top:6px}
-.call{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;color:#fff;padding:calc(22px + env(safe-area-inset-top)) 20px calc(26px + env(safe-area-inset-bottom));background:radial-gradient(120% 80% at 50% 30%,color-mix(in srgb,var(--ac) 82%,#fff),color-mix(in srgb,var(--ac) 55%,#05060a) 75%);text-align:center}
+.call{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;color:#fff;padding:calc(22px + env(safe-area-inset-top)) 20px calc(26px + env(safe-area-inset-bottom));background:#000;text-align:center}
 .call h2{font:600 30px/1.1 Fraunces,Georgia,serif;margin:6px 0 0}
 .ctime{opacity:.75;font-variant-numeric:tabular-nums;font-size:15px}
 .orbw{flex:1;display:grid;place-items:center;width:100%;min-height:220px}
-.orb{position:relative;width:min(62vw,250px);aspect-ratio:1;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 35% 30%,#fff,color-mix(in srgb,var(--ac) 35%,#fff) 35%,color-mix(in srgb,var(--ac) 80%,#000) 100%);box-shadow:0 30px 60px #0005,inset 0 -20px 40px #0003;transition:transform .4s}
+.orb{position:relative;width:min(62vw,250px);aspect-ratio:1;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 35% 30%,#fff,color-mix(in srgb,var(--ac) 45%,#fff) 35%,var(--ac) 100%);box-shadow:0 0 80px color-mix(in srgb,var(--ac) 55%,transparent),inset 0 -20px 40px #0003;transition:transform .4s}
 .orb::before,.orb::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid #fff6;opacity:0}
 [data-s=speak] .orb{animation:talk .5s ease-in-out infinite alternate}
 [data-s=speak] .orb::before{animation:wave 1.4s ease-out infinite}[data-s=speak] .orb::after{animation:wave 1.4s ease-out .7s infinite}
@@ -81,14 +81,14 @@ h1 span{color:var(--ac);transition:color .4s}
 @keyframes wave{from{opacity:.9;transform:scale(.95)}to{opacity:0;transform:scale(1.35)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes breath{50%{transform:scale(.94);filter:brightness(1.15)}}
-.cst{font-weight:700;font-size:15px;background:#0003;padding:6px 14px;border-radius:999px;margin-bottom:12px}
+.cst{font-weight:700;font-size:15px;background:#ffffff1a;padding:6px 14px;border-radius:999px;margin-bottom:12px}
 .csay{font:600 clamp(20px,5.6vw,26px)/1.3 Fraunces,Georgia,serif;max-width:560px;min-height:1.3em}
 .cpron{opacity:.85;font-size:15px;margin-top:6px;max-width:560px}
 .cfix{margin-top:10px;background:#fff;color:#16181b;border-radius:14px;padding:8px 12px;font-size:14px;max-width:560px}
 .cyou{margin-top:10px;opacity:.8;font-size:15px;min-height:1.4em;font-style:italic}
 .cctl{display:flex;gap:22px;margin-top:18px}
 .cb{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;color:#fffc}
-.cb span{width:58px;height:58px;border-radius:50%;background:#fff2;display:grid;place-items:center;backdrop-filter:blur(6px)}
+.cb span{width:58px;height:58px;border-radius:50%;background:#ffffff1f;display:grid;place-items:center;backdrop-filter:blur(6px)}
 .cb[aria-pressed=true] span{background:#fff;color:#16181b}
 .cb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cb.end span{background:#e0452f}
@@ -259,7 +259,7 @@ async function turn(text){
     const r=parse(await ask());st.msgs.push({role:'assistant',content:JSON.stringify(r)});
     if(st.msgs.length>24)st.msgs.splice(1,2);
     th.remove();const b=card(r);st.busy=false;
-    if(call.on){showSub(r);cstate('speak','Hablando');await speak(r.di,b,call.slow);if(call.on)listen()}
+    if(call.on){showSub(r);cstate('speak','Hablando');await speak(r.di,b,call.slow);if(call.on)afterSpeak()}
     else speak(r.di,b);
   }catch(e){st.msgs.pop();th.remove();st.busy=false;$('feed').append(el('p','err','No pude responder: '+e.message+'.'));if(call.on)cstate('idle','No pude responder. Toca el círculo y vuelve a hablar')}
 }
@@ -279,7 +279,7 @@ $('mic').onclick=()=>{
 };
 
 /* ---------- llamada ---------- */
-const call={on:false,slow:false,muted:false,tr:false,tick:null,rec:null,misses:0,last:null};
+const call={tap:false,on:false,slow:false,muted:false,tr:false,tick:null,rec:null,misses:0,last:null};
 function cstate(s,t){$('call').dataset.s=s;$('cst').textContent=t}
 function showSub(r){call.last=r;$('csay').textContent=r.di;$('cpron').textContent=call.tr?(r.traduccion||''):(r.pronuncia?'Se pronuncia: '+r.pronuncia:'');
   const f=$('cfix');if(r.correccion){f.textContent=r.correccion;f.classList.remove('hide')}else f.classList.add('hide');$('cyou').textContent=''}
@@ -289,9 +289,10 @@ function startCall(){
   const t0=Date.now();clearInterval(call.tick);call.tick=setInterval(()=>{const s=(Date.now()-t0)/1000|0;$('ctime').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
   if(!st.started){st.started=true;$('feed').innerHTML=''}
   if(!SR)$('cyou').textContent='Para hablar por voz abre esta página en Chrome.';
-  if(st.msgs.length&&call.last==null){const a=[...st.msgs].reverse().find(m=>m.role==='assistant');if(a){const r=JSON.parse(a.content);showSub(r);cstate('speak','Hablando');speak(r.di,null,call.slow).then(()=>call.on&&listen());return}}
+  if(st.msgs.length&&call.last==null){const a=[...st.msgs].reverse().find(m=>m.role==='assistant');if(a){const r=JSON.parse(a.content);showSub(r);cstate('speak','Hablando');speak(r.di,null,call.slow).then(()=>call.on&&afterSpeak());return}}
   if(!st.msgs.length)turn('');else listen();
 }
+function afterSpeak(){if(call.tap)cstate('idle','Toca el círculo para contestar');else listen()}
 const ANDROID=/Android/i.test(navigator.userAgent);
 function listen(){
   if(!call.on||st.busy)return;
@@ -299,7 +300,7 @@ function listen(){
   if(!SR){cstate('idle','Tu navegador no reconoce voz');return}
   if(call.rec)return;
   const r=new SR();r.lang=st.lang.code;r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
-  let said='',done=false,quiet=null,hard=null;
+  let said='',done=false,quiet=null,hard=null,err='';
   const finish=()=>{
     if(done)return;done=true;clearTimeout(quiet);clearTimeout(hard);
     try{r.abort()}catch(e){}
@@ -307,8 +308,9 @@ function listen(){
     if(!call.on)return;
     const s=said.trim();
     if(s){call.misses=0;$('cyou').textContent='Tú: '+s;turn(s)}
-    else if(!call.muted&&++call.misses<6)setTimeout(listen,250);
-    else cstate('idle','Toca el círculo para hablar');
+    else if(err&&err!=='no-speech'&&err!=='aborted'){call.tap=true;cstate('idle','Toca el círculo para contestar')}
+    else if(!call.muted&&!call.tap&&++call.misses<4)setTimeout(listen,250);
+    else{call.tap=true;cstate('idle','Toca el círculo para contestar')}
   };
   call.rec=r;call.finish=finish;
   r.onresult=e=>{
@@ -319,10 +321,10 @@ function listen(){
     const last=e.results[e.results.length-1];
     quiet=setTimeout(finish,last.isFinal?400:1600);
   };
-  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){call.muted=true;done=true;call.rec=null;cstate('idle','Permite el micrófono y toca el círculo')}};
+  r.onerror=e=>{err=e.error;if(e.error==='not-allowed'||e.error==='service-not-allowed'){call.muted=true;done=true;call.rec=null;cstate('idle','Permite el micrófono y toca el círculo')}};
   r.onend=()=>finish();
-  hard=setTimeout(finish,15000);
-  try{r.start();cstate('listen','Te escucho…');$('cyou').textContent=''}catch(e){done=true;call.rec=null;cstate('idle','Toca el círculo para hablar')}
+  hard=setTimeout(finish,12000);
+  try{player.pause();if(window.speechSynthesis)speechSynthesis.cancel();r.start();cstate('listen','Te escucho…');$('cyou').textContent=''}catch(e){done=true;call.rec=null;cstate('idle','Toca el círculo para hablar')}
 }
 $('orb').onclick=()=>{
   if(!call.on)return;unlock();
@@ -333,7 +335,7 @@ $('orb').onclick=()=>{
   listen();
 };
 $('cmute').onclick=()=>{call.muted=!call.muted;$('cmute').setAttribute('aria-pressed',String(call.muted));if(call.muted){if(call.rec){call.rec.onend=null;call.rec.abort();call.rec=null}cstate('idle','Micrófono silenciado')}else{call.misses=0;listen()}};
-$('cslow').onclick=()=>{call.slow=!call.slow;$('cslow').setAttribute('aria-pressed',String(call.slow));if(call.last&&!st.busy){if(call.rec){call.rec.onend=null;call.rec.abort();call.rec=null}cstate('speak','Hablando');speak(call.last.di,null,call.slow).then(()=>call.on&&listen())}};
+$('cslow').onclick=()=>{call.slow=!call.slow;$('cslow').setAttribute('aria-pressed',String(call.slow));if(call.last&&!st.busy){if(call.rec){call.rec.onend=null;call.rec.abort();call.rec=null}cstate('speak','Hablando');speak(call.last.di,null,call.slow).then(()=>call.on&&afterSpeak())}};
 $('ctr').onclick=()=>{call.tr=!call.tr;$('ctr').setAttribute('aria-pressed',String(call.tr));if(call.last){const r=call.last;$('cpron').textContent=call.tr?(r.traduccion||''):(r.pronuncia?'Se pronuncia: '+r.pronuncia:'')}};
 $('cend').onclick=()=>{call.on=false;clearInterval(call.tick);if(call.rec){call.rec.onend=null;call.rec.abort()}call.rec=null;stopAudio();$('call').classList.add('hide');call.last=null};
 $('phone').onclick=startCall;
