@@ -86,6 +86,7 @@ h1 span{color:var(--ac);transition:color .4s}
 .cpron{opacity:.85;font-size:15px;margin-top:6px;max-width:560px}
 .cfix{margin-top:10px;background:#fff;color:#16181b;border-radius:14px;padding:8px 12px;font-size:14px;max-width:560px}
 .cyou{margin-top:10px;opacity:.8;font-size:15px;min-height:1.4em;font-style:italic}
+.diag{font:12px/1.4 ui-monospace,monospace;opacity:.55;margin-top:6px}
 .cctl{display:flex;gap:22px;margin-top:18px}
 .cb{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;color:#fffc}
 .cb span{width:58px;height:58px;border-radius:50%;background:#ffffff1f;display:grid;place-items:center;backdrop-filter:blur(6px)}
@@ -130,6 +131,7 @@ h1 span{color:var(--ac);transition:color .4s}
   <div class="cpron" id="cpron"></div>
   <div class="cfix hide" id="cfix"></div>
   <div class="cyou" id="cyou"></div>
+  <div class="diag" id="diag"></div>
   <div class="cctl">
     <button class="cb" id="cmute" aria-pressed="false"><span><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>Silenciar</button>
     <button class="cb" id="cslow" aria-pressed="false"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Lento</button>
@@ -188,7 +190,7 @@ function unlock(){
 }
 function chunks(t){const out=[];let s='';for(const p of t.split(/(?<=[.!?。！？,，;])\s*/)){if((s+' '+p).length>180&&s){out.push(s);s=p}else s=s?s+' '+p:p}if(s)out.push(s);return out.flatMap(c=>c.match(/.{1,180}(\s|$)|.{1,180}/g)||[])}
 function stopAudio(){player.pause();if(window.speechSynthesis)speechSynthesis.cancel();if(cur)cur.classList.remove('on');cur=null}
-function playUrl(u,rate){return new Promise((res,rej)=>{player.onended=res;player.onerror=()=>rej(new Error('net'));player.src=u;player.playbackRate=rate;player.play().catch(rej)})}
+function playUrl(u,rate){return new Promise((res,rej)=>{player.onended=res;player.onerror=()=>rej(new Error('net'));player.src=u;player.playbackRate=rate;player.play().then(()=>dg('voz','google ok')).catch(e=>{dg('voz','bloqueada '+(e.name||''));rej(e)})})}
 function synth(text,rate){return new Promise((res,rej)=>{
   if(!window.speechSynthesis)return rej(new Error('no'));speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(text);u.lang=st.lang.code;u.rate=rate;
@@ -256,12 +258,12 @@ async function turn(text){
   st.msgs.push({role:'user',content:text||'(Empezamos. Salúdame, preséntate en una frase y hazme una primera pregunta sencilla.)'});
   const th=el('div','think',st.lang.t+' está escribiendo');th.innerHTML+='<i></i><i></i><i></i>';$('feed').append(th);th.scrollIntoView({behavior:'smooth',block:'end'});
   try{
-    const r=parse(await ask());st.msgs.push({role:'assistant',content:JSON.stringify(r)});
+    const r=parse(await ask());dg('ia','ok');st.msgs.push({role:'assistant',content:JSON.stringify(r)});
     if(st.msgs.length>24)st.msgs.splice(1,2);
     th.remove();const b=card(r);st.busy=false;
     if(call.on){showSub(r);cstate('speak','Hablando');await speak(r.di,b,call.slow);if(call.on)afterSpeak()}
     else speak(r.di,b);
-  }catch(e){st.msgs.pop();th.remove();st.busy=false;$('feed').append(el('p','err','No pude responder: '+e.message+'.'));if(call.on)cstate('idle','No pude responder. Toca el círculo y vuelve a hablar')}
+  }catch(e){dg('ia','error '+(e.message||'').slice(0,40));st.msgs.pop();th.remove();st.busy=false;$('feed').append(el('p','err','No pude responder: '+e.message+'.'));if(call.on)cstate('idle','No pude responder. Toca el círculo y vuelve a hablar')}
 }
 $('f').onsubmit=e=>{e.preventDefault();const v=$('txt').value.trim();if(!v||st.busy)return;unlock();$('txt').value='';turn(v)};
 
@@ -279,12 +281,13 @@ $('mic').onclick=()=>{
 };
 
 /* ---------- llamada ---------- */
+const D={ia:'-',voz:'-',mic:'-'};function dg(k,v){D[k]=v;const e=$('diag');if(e)e.textContent='IA: '+D.ia+' · voz: '+D.voz+' · micro: '+D.mic+' · '+(/iPhone|iPad/.test(navigator.userAgent)?'iPhone':/Android/.test(navigator.userAgent)?'Android':'PC')+(window.SpeechRecognition||window.webkitSpeechRecognition?'':' sin-reconocimiento')}
 const call={tap:false,on:false,slow:false,muted:false,tr:false,tick:null,rec:null,misses:0,last:null};
 function cstate(s,t){$('call').dataset.s=s;$('cst').textContent=t}
 function showSub(r){call.last=r;$('csay').textContent=r.di;$('cpron').textContent=call.tr?(r.traduccion||''):(r.pronuncia?'Se pronuncia: '+r.pronuncia:'');
   const f=$('cfix');if(r.correccion){f.textContent=r.correccion;f.classList.remove('hide')}else f.classList.add('hide');$('cyou').textContent=''}
 function startCall(){
-  unlock();call.on=true;call.misses=0;$('call').classList.remove('hide');$('cname').textContent=st.lang.t;
+  unlock();dg('mic',D.mic);call.on=true;call.misses=0;$('call').classList.remove('hide');$('cname').textContent=st.lang.t;
   ['csay','cpron','cyou'].forEach(i=>$(i).textContent='');$('cfix').classList.add('hide');
   const t0=Date.now();clearInterval(call.tick);call.tick=setInterval(()=>{const s=(Date.now()-t0)/1000|0;$('ctime').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
   if(!st.started){st.started=true;$('feed').innerHTML=''}
@@ -316,15 +319,15 @@ function listen(){
   r.onresult=e=>{
     if(ANDROID){said=e.results[e.results.length-1][0].transcript}
     else{said=[...e.results].map(x=>x[0].transcript).join(' ')}
-    $('cyou').textContent='Tú: '+said;
+    $('cyou').textContent='Tú: '+said;dg('mic','oye');
     clearTimeout(quiet);
     const last=e.results[e.results.length-1];
     quiet=setTimeout(finish,last.isFinal?400:1600);
   };
-  r.onerror=e=>{err=e.error;if(e.error==='not-allowed'||e.error==='service-not-allowed'){call.muted=true;done=true;call.rec=null;cstate('idle','Permite el micrófono y toca el círculo')}};
+  r.onerror=e=>{err=e.error;dg('mic','error '+e.error);if(e.error==='not-allowed'||e.error==='service-not-allowed'){call.muted=true;done=true;call.rec=null;cstate('idle','Permite el micrófono y toca el círculo')}};
   r.onend=()=>finish();
   hard=setTimeout(finish,12000);
-  try{player.pause();if(window.speechSynthesis)speechSynthesis.cancel();r.start();cstate('listen','Te escucho…');$('cyou').textContent=''}catch(e){done=true;call.rec=null;cstate('idle','Toca el círculo para hablar')}
+  try{player.pause();if(window.speechSynthesis)speechSynthesis.cancel();r.start();dg('mic','escuchando');cstate('listen','Te escucho…');$('cyou').textContent=''}catch(e){done=true;call.rec=null;cstate('idle','Toca el círculo para hablar')}
 }
 $('orb').onclick=()=>{
   if(!call.on)return;unlock();
