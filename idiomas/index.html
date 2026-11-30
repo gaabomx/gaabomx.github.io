@@ -2,331 +2,233 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
 <title>Habla Ya · Idiomas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: cálido, directo, como un profe que te cae bien
-   IDEA: una videollamada real con un tutor nativo
-   PICTURE: el tile del tutor, cara animada que habla, y tu cámara en pequeño
-   COLOUR and TYPE: noche de llamada #0e1216, tinta blanca, acento coral para colgar, amarillo para el micro; Figtree
-   LAYOUT: elegir idioma arriba en una columna; en llamada, tile grande + subtítulos + barra de controles abajo */
-:root{color-scheme:dark;--bg:#0e1216;--tile:#1a2128;--ink:#f3f5f7;--mut:#9aa6b2;--line:#2a333c;--hot:#ff5a4e;--mic:#ffd23f;--ok:#46d39a}
+/* VOICE: cálido y claro, como una libreta de idiomas bonita
+   IDEA: tarjetas de frases que se escuchan, como fichas de estudio
+   PICTURE: la tarjeta de la frase del tutor, grande, con botón de escuchar
+   COLOUR and TYPE: blanco, tinta casi negra, un color por idioma; Fraunces para frases, Figtree para todo lo demás
+   LAYOUT: idioma arriba, conversación en tarjetas, barra para hablar o escribir abajo */
+:root{--bg:#f7f6f3;--card:#fff;--ink:#16181b;--mut:#6b7178;--line:#e6e3de;--ac:#3d6fd8;--ac2:#e8eefc;--warn:#fff4cf;--warnb:#f0d36b}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;min-height:100vh;padding-bottom:110px;overflow-x:clip}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
-:focus-visible{outline:3px solid var(--mic);outline-offset:2px}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 .hide{display:none!important}
-/* setup */
-#setup{max-width:640px;margin:0 auto;padding:28px 18px 40px}
-h1{font-size:clamp(32px,7vw,46px);line-height:1.05;margin:4px 0 6px;text-wrap:balance}
-.sub{color:var(--mut);margin:0 0 22px}
-.lbl{font-weight:600;margin:18px 0 8px;display:block}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:8px 14px;border-radius:999px;background:var(--tile);border:1px solid var(--line);display:flex;align-items:center;gap:8px}
-.chip[aria-pressed=true]{background:var(--ink);color:#0e1216;border-color:var(--ink);font-weight:600}
-.chip i{font-style:normal;font-size:13px;opacity:.7}
-.go{margin-top:28px;width:100%;min-height:56px;border-radius:16px;background:var(--ok);color:#06261a;font-weight:800;font-size:18px}
-.aiinfo{margin-top:14px;font-size:14px;color:var(--mut)}
-.aiinfo button{text-decoration:underline;color:var(--ink);padding:4px}
-/* call */
-#call{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-.top{display:flex;align-items:center;gap:10px;padding:12px 16px}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px #46d39a33}
-.top b{font-size:17px}.top span{color:var(--mut);font-size:14px}
-#timer{margin-inline-start:auto;font-variant-numeric:tabular-nums;color:var(--mut)}
-.stage{flex:1;position:relative;margin:0 12px;border-radius:22px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,var(--c1),var(--c2) 70%);min-height:220px}
-.face{position:absolute;inset:0;display:grid;place-items:center}
-.face svg{width:min(62%,300px);height:auto;filter:drop-shadow(0 18px 30px #0006)}
-.mouth{transform-origin:150px 205px;transform-box:view-box}
-.speaking .mouth{animation:talk .22s ease-in-out infinite alternate}
-@keyframes talk{from{transform:scaleY(.35)}to{transform:scaleY(1.15)}}
-.eyes{animation:blink 4.5s infinite;transform-origin:150px 150px;transform-box:view-box}
-@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
-.ring{position:absolute;left:50%;top:50%;width:min(70%,340px);aspect-ratio:1;translate:-50% -54%;border-radius:50%;border:3px solid #fff5;opacity:0}
-.speaking .ring{animation:ring 1.2s ease-out infinite}
-@keyframes ring{from{opacity:.8;scale:.85}to{opacity:0;scale:1.15}}
-.name{position:absolute;left:14px;bottom:12px;background:#0008;padding:4px 10px;border-radius:8px;font-size:14px}
-#me{position:absolute;right:12px;top:12px;width:28%;max-width:150px;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#0e1216;border:2px solid #fff3;display:grid;place-items:center;font-size:34px;font-weight:800;color:var(--mut)}
-#me video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
-#status.tap{background:var(--mic);color:#1d1600;font-weight:700;cursor:pointer;animation:pulse 1s infinite}
-#status{position:absolute;left:50%;top:14px;translate:-50% 0;background:#000a;padding:5px 12px;border-radius:999px;font-size:13px;white-space:nowrap}
-.subs{margin:10px 12px 0;background:var(--tile);border-radius:18px;padding:14px 16px;max-height:38vh;overflow-y:auto}
-#say{font-size:clamp(19px,4.6vw,24px);font-weight:600;line-height:1.3}
-#pron{color:var(--mic);font-size:15px;margin-top:6px}
-#tr{color:var(--mut);font-size:15px;margin-top:4px}
-#fix{margin-top:10px;padding:10px 12px;border-radius:12px;background:#ffd23f1a;border:1px solid #ffd23f55;font-size:15px}
-#fix b{color:var(--mic)}
-#you{margin-top:10px;font-size:15px;color:var(--ink);opacity:.85}
-#you:not(:empty)::before{content:"Tú: ";color:var(--mut)}
-.typer{display:flex;gap:8px;margin:10px 12px 0}
-.typer input{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--tile);padding:0 12px;font-size:16px}
-.typer button{min-width:70px;border-radius:12px;background:var(--ink);color:#0e1216;font-weight:700}
-.bar{display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,3vw,18px);padding:14px 10px 16px}
-.ctl{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--mut);width:60px}
-.ctl span{width:52px;height:52px;border-radius:50%;background:var(--tile);display:grid;place-items:center;border:1px solid var(--line)}
-.ctl[aria-pressed=true] span{background:var(--ink);color:#0e1216}
-.ctl svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ctl.big span{width:70px;height:70px;background:var(--mic);color:#1d1600;border:0}
-.ctl.big.on span{background:var(--hot);color:#fff;animation:pulse 1s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 10px #ff5a4e33}}
-.ctl.end span{background:var(--hot);color:#fff;border:0}
-dialog{background:var(--tile);color:var(--ink);border:1px solid var(--line);border-radius:18px;max-width:440px;width:calc(100% - 32px);padding:20px}
-dialog::backdrop{background:#000a}
-dialog input{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;margin:8px 0}
-dialog p{font-size:14px;color:var(--mut)}
-.row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
-.row button{min-height:44px;padding:0 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
-.row .pri{background:var(--ink);color:#0e1216;font-weight:700}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+header{padding:calc(18px + env(safe-area-inset-top)) 0 6px}
+h1{font:600 clamp(30px,8vw,40px)/1.05 Fraunces,Georgia,serif;margin:0}
+h1 span{color:var(--ac);transition:color .4s}
+.sub{color:var(--mut);margin:4px 0 14px}
+.langs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+.langs::-webkit-scrollbar{display:none}
+.lang{flex:none;min-height:44px;padding:8px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:600}
+.lang[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts select{flex:1 1 140px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:15px}
+.feed{display:flex;flex-direction:column;gap:12px;padding:16px 0}
+.t{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 16px 14px;box-shadow:0 6px 18px #16181b0d;animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin-bottom:6px}
+.av{width:26px;height:26px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.ph{display:flex;gap:12px;align-items:flex-start}
+.say{flex:1;font:600 clamp(20px,5.4vw,25px)/1.28 Fraunces,Georgia,serif}
+.play{flex:none;width:52px;height:52px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;box-shadow:0 6px 14px color-mix(in srgb,var(--ac) 40%,transparent)}
+.play svg{width:22px;height:22px;fill:currentColor}
+.play.on{animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--ac) 22%,transparent)}}
+.pron{margin-top:8px;padding:8px 12px;border-radius:12px;background:var(--ac2);font-size:15px}
+.pron b{color:var(--ac)}
+.tr{color:var(--mut);font-size:15px;margin-top:8px}
+.fix{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--warn);border:1px solid var(--warnb);font-size:15px}
+.acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.acts button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--mut)}
+.u{align-self:flex-end;max-width:85%;background:var(--ink);color:#fff;padding:10px 14px;border-radius:18px 18px 4px 18px;animation:in .3s ease}
+.empty{text-align:center;padding:26px 8px}
+.empty p{color:var(--mut);margin:0 0 16px}
+.go{min-height:54px;padding:0 28px;border-radius:16px;background:var(--ac);color:#fff;font-weight:800;font-size:17px}
+.think{color:var(--mut);font-size:15px;padding:4px 6px}
+.think i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mut);margin-left:3px;animation:b 1s infinite}
+.think i:nth-child(2){animation-delay:.15s}.think i:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-4px)}}
+.err{color:#b4321f;font-size:15px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.bar form{display:flex;gap:8px;align-items:center}
+.bar input{flex:1;min-height:50px;border-radius:16px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
+.mic,.send{flex:none;width:50px;height:50px;border-radius:16px;display:grid;place-items:center}
+.mic{background:var(--ink);color:#fff}.mic.on{background:#e0452f;animation:pulse 1s infinite}
+.send{background:var(--ac);color:#fff}
+.mic svg,.send svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hint{font-size:12px;color:var(--mut);text-align:center;margin-top:6px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
-
-<main id="setup">
-  <h1>Habla con un tutor nativo</h1>
-  <p class="sub">Una videollamada para practicar: te habla, te dice cómo se pronuncia y te corrige cuando te equivocas.</p>
-
-  <span class="lbl">¿Qué idioma quieres aprender?</span>
-  <div class="chips" id="langs"></div>
-
-  <span class="lbl">Tu nivel</span>
-  <div class="chips" id="levels"></div>
-
-  <span class="lbl">¿De qué quieres hablar?</span>
-  <div class="chips" id="topics"></div>
-
-  <button class="go" id="start">Iniciar videollamada</button>
-  <p class="aiinfo"><span id="aiState">Conectando la IA…</span> <button id="openKey" class="hide">Ajustes de IA</button></p>
-</main>
-
-<section id="call" class="hide" aria-label="Videollamada">
-  <div class="top"><div class="dot"></div><b id="tName">Emma</b><span id="tLang">Inglés</span><div id="timer">00:00</div></div>
-  <div class="stage" id="stage">
-    <div class="ring"></div>
-    <div class="face" id="face"></div>
-    <div class="name" id="tTag">Emma · tutora</div>
-    <div id="me">A</div>
-    <div id="status">Conectando…</div>
+<div class="wrap">
+  <header>
+    <h1>Habla <span id="hl">inglés</span> conmigo</h1>
+    <p class="sub">Tu tutor te habla, te dice cómo se pronuncia y te corrige.</p>
+    <div class="langs" id="langs"></div>
+    <div class="opts">
+      <select id="level" aria-label="Nivel"></select>
+      <select id="topic" aria-label="Tema"></select>
+    </div>
+  </header>
+  <main class="feed" id="feed" aria-live="polite"></main>
+</div>
+<div class="bar">
+  <div class="wrap">
+    <form id="f"><button type="button" class="mic" id="mic" aria-label="Hablar"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <input id="txt" placeholder="Escribe o toca el micrófono…" autocomplete="off" enterkeyhint="send">
+    <button class="send" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+    <div class="hint" id="hint">Puedes contestar en el idioma o en español si no sabes cómo decirlo.</div>
   </div>
-  <div class="subs" aria-live="polite">
-    <div id="say"></div>
-    <div id="pron"></div>
-    <div id="tr"></div>
-    <div id="fix" class="hide"></div>
-    <div id="you"></div>
-  </div>
-  <form class="typer hide" id="typer"><input id="txt" placeholder="Escribe tu respuesta…" autocomplete="off"><button>Enviar</button></form>
-  <div class="bar">
-    <button class="ctl" id="bRep"><span><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg></span>Repetir</button>
-    <button class="ctl" id="bSlow" aria-pressed="false"><span><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></span>Lento</button>
-    <button class="ctl big" id="bMic"><span><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>Hablar</button>
-    <button class="ctl" id="bType" aria-pressed="false"><span><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h1M11 10h1M15 10h1M8 14h8"/></svg></span>Escribir</button>
-    <button class="ctl" id="bTr" aria-pressed="true"><span><svg viewBox="0 0 24 24"><path d="M4 5h8M8 3v2M6 5c0 4 3 7 6 8M10 5c-1 4-3 6-6 7M13 21l4-9 4 9M14.5 18h5"/></svg></span>Traducir</button>
-    <button class="ctl end" id="bEnd"><span><svg viewBox="0 0 24 24"><path d="M3 14c5-5 13-5 18 0l-2 3-4-1v-3a10 10 0 0 0-6 0v3l-4 1z"/></svg></span>Colgar</button>
-  </div>
-</section>
-
-<dialog id="keyDlg">
-  <b>IA de la página</b>
-  <p>Sin clave, la página usa una IA gratuita. Si pegas tu clave de API de Claude (console.anthropic.com), tu tutor será Claude. La clave se guarda solo en este celular.</p>
-  <input id="keyIn" placeholder="sk-ant-…" autocomplete="off">
-  <div class="row"><button id="keyDel">Quitar clave</button><button class="pri" id="keySave">Guardar</button></div>
-</dialog>
+</div>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const LANGS=[
- {k:'en',n:'Inglés',code:'en-US',t:'Emma',c:['#3d6fd8','#16224a'],hair:'#c9873a',skin:'#f2c9a5'},
- {k:'fr',n:'Francés',code:'fr-FR',t:'Camille',c:['#5a5fd6','#1b1c48'],hair:'#3a2418',skin:'#f0c6a2'},
- {k:'it',n:'Italiano',code:'it-IT',t:'Giulia',c:['#2f9a6a','#103426'],hair:'#2b1a12',skin:'#e8b98f'},
- {k:'pt',n:'Portugués',code:'pt-BR',t:'Lucas',c:['#2ea06a','#123a2a'],hair:'#1d130d',skin:'#c98d62'},
- {k:'de',n:'Alemán',code:'de-DE',t:'Lena',c:['#c9822e','#3a220c'],hair:'#e2c27a',skin:'#f4cdb0'},
- {k:'ja',n:'Japonés',code:'ja-JP',t:'Yuki',c:['#d8526a','#46141f'],hair:'#141018',skin:'#f3d2b6'},
- {k:'ko',n:'Coreano',code:'ko-KR',t:'Minji',c:['#7a5fd6','#241a48'],hair:'#1a1114',skin:'#f3d4bb'},
- {k:'zh',n:'Chino',code:'zh-CN',t:'Lin',c:['#d64a3a','#45150f'],hair:'#120d0c',skin:'#efcca9'},
- {k:'ru',n:'Ruso',code:'ru-RU',t:'Sasha',c:['#3a7fc9','#0f2440'],hair:'#8a5a2e',skin:'#f5d2b8'}
+ {k:'en',n:'Inglés',code:'en-US',tl:'en',t:'Emma',ac:'#3d6fd8',ac2:'#e8eefc'},
+ {k:'fr',n:'Francés',code:'fr-FR',tl:'fr',t:'Camille',ac:'#5450c9',ac2:'#ecebfb'},
+ {k:'it',n:'Italiano',code:'it-IT',tl:'it',t:'Giulia',ac:'#1f8a5b',ac2:'#e3f4ec'},
+ {k:'pt',n:'Portugués',code:'pt-BR',tl:'pt-BR',t:'Lucas',ac:'#178a63',ac2:'#e1f3ec'},
+ {k:'de',n:'Alemán',code:'de-DE',tl:'de',t:'Lena',ac:'#c0631c',ac2:'#fbeee2'},
+ {k:'ja',n:'Japonés',code:'ja-JP',tl:'ja',t:'Yuki',ac:'#c93b5a',ac2:'#fbe7ec'},
+ {k:'ko',n:'Coreano',code:'ko-KR',tl:'ko',t:'Minji',ac:'#6a4fc9',ac2:'#eee9fb'},
+ {k:'zh',n:'Chino',code:'zh-CN',tl:'zh-CN',t:'Lin',ac:'#c8392a',ac2:'#fbe6e3'},
+ {k:'ru',n:'Ruso',code:'ru-RU',tl:'ru',t:'Sasha',ac:'#2f6fae',ac2:'#e4eef8'}
 ];
 const LEVELS=['Principiante','Intermedio','Avanzado'];
 const TOPICS=['Conversación libre','Presentarme','En un restaurante','Viajes y aeropuerto','Entrevista de trabajo','Política y noticias','Deportes y gym','Pedir direcciones'];
-const st={lang:LANGS[0],level:LEVELS[0],topic:TOPICS[0],msgs:[],last:null,slow:false,showTr:true,busy:false};
-const ai={mode:'free',sample:null,tts:null,dict:null};
+const st={lang:LANGS[0],msgs:[],busy:false,started:false};
 let key='';try{key=localStorage.getItem('hablaKey')||''}catch(e){}
 
-function chips(el,list,get,set,label){
-  el.innerHTML=list.map((x,i)=>`<button class="chip" data-i="${i}" aria-pressed="${get()===x}">${label(x)}</button>`).join('');
-  el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;set(list[b.dataset.i]);chips(el,list,get,set,label)};
+$('level').innerHTML=LEVELS.map(x=>`<option>${x}</option>`).join('');
+$('topic').innerHTML=TOPICS.map(x=>`<option>${x}</option>`).join('');
+function drawLangs(){
+  $('langs').innerHTML=LANGS.map((l,i)=>`<button class="lang" data-i="${i}" aria-pressed="${l===st.lang}">${l.n}</button>`).join('');
+  const r=document.documentElement.style;r.setProperty('--ac',st.lang.ac);r.setProperty('--ac2',st.lang.ac2);
+  $('hl').textContent=st.lang.n.toLowerCase();
 }
-chips($('langs'),LANGS,()=>st.lang,v=>st.lang=v,l=>`${l.n} <i>con ${l.t}</i>`);
-chips($('levels'),LEVELS,()=>st.level,v=>st.level=v,x=>x);
-chips($('topics'),TOPICS,()=>st.topic,v=>st.topic=v,x=>x);
+$('langs').onclick=e=>{const b=e.target.closest('.lang');if(!b)return;st.lang=LANGS[b.dataset.i];drawLangs();reset()};
+$('level').onchange=$('topic').onchange=reset;
 
-function face(l){
-  return `<svg viewBox="0 0 300 300"><ellipse cx="150" cy="292" rx="110" ry="40" fill="#0005"/>
-  <path d="M40 300c0-60 50-90 110-90s110 30 110 90z" fill="#fff" opacity=".92"/>
-  <path d="M62 150c0-70 40-112 88-112s88 42 88 112c0 30-8 60-20 70H82c-12-10-20-40-20-70z" fill="${l.hair}"/>
-  <rect x="132" y="190" width="36" height="34" rx="10" fill="${l.skin}"/>
-  <ellipse cx="150" cy="148" rx="66" ry="76" fill="${l.skin}"/>
-  <path d="M84 120c10-40 40-58 66-58s58 18 66 58c-30-6-58-22-66-38-10 18-36 32-66 38z" fill="${l.hair}"/>
-  <g class="eyes"><ellipse cx="124" cy="150" rx="7" ry="9" fill="#1b1410"/><ellipse cx="176" cy="150" rx="7" ry="9" fill="#1b1410"/>
-  <circle cx="126" cy="147" r="2" fill="#fff"/><circle cx="178" cy="147" r="2" fill="#fff"/></g>
-  <path d="M112 133q12-7 24 0M164 133q12-7 24 0" stroke="#1b1410" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>
-  <ellipse cx="106" cy="176" rx="11" ry="6" fill="#ff7a7a" opacity=".3"/><ellipse cx="194" cy="176" rx="11" ry="6" fill="#ff7a7a" opacity=".3"/>
-  <ellipse class="mouth" cx="150" cy="198" rx="16" ry="8" fill="#8a2f2f"/></svg>`;
+function reset(){
+  stopAudio();st.msgs=[];st.started=false;
+  const l=st.lang;$('feed').innerHTML=`<div class="empty"><p>${l.t} te va a enseñar ${l.n.toLowerCase()} platicando. Sube el volumen.</p><button class="go" id="go">Empezar con ${l.t}</button></div>`;
+  $('go').onclick=()=>{unlock();st.started=true;$('feed').innerHTML='';turn('')};
+}
+
+/* ---------- audio: voz de Google con respaldo del celular ---------- */
+const player=new Audio();player.preload='auto';
+let silent=null,cur=null;
+function unlock(){
+  try{
+    if(!silent){const n=800,b=new ArrayBuffer(44+n),v=new DataView(b),w=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+      w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);for(let i=0;i<n;i++)v.setUint8(44+i,128);
+      silent=URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+    player.src=silent;player.play().catch(()=>{});
+  }catch(e){}
+  if(window.speechSynthesis){try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
+}
+function chunks(t){const out=[];let s='';for(const p of t.split(/(?<=[.!?。！？,，;])\s*/)){if((s+' '+p).length>180&&s){out.push(s);s=p}else s=s?s+' '+p:p}if(s)out.push(s);return out.flatMap(c=>c.match(/.{1,180}(\s|$)|.{1,180}/g)||[])}
+function stopAudio(){player.pause();if(window.speechSynthesis)speechSynthesis.cancel();if(cur)cur.classList.remove('on');cur=null}
+function playUrl(u,rate){return new Promise((res,rej)=>{player.onended=res;player.onerror=()=>rej(new Error('net'));player.src=u;player.playbackRate=rate;player.play().catch(rej)})}
+function synth(text,rate){return new Promise((res,rej)=>{
+  if(!window.speechSynthesis)return rej(new Error('no'));speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang=st.lang.code;u.rate=rate;
+  const v=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-').startsWith(st.lang.k));if(v)u.voice=v;
+  let ok=false;u.onstart=()=>ok=true;u.onend=()=>ok?res():rej(new Error('mute'));u.onerror=e=>rej(e);speechSynthesis.speak(u);
+  setTimeout(()=>{if(!ok&&!speechSynthesis.speaking){speechSynthesis.cancel();rej(new Error('mute'))}},4000)})}
+async function speak(text,btn,slow){
+  stopAudio();cur=btn;if(btn)btn.classList.add('on');const rate=slow?.72:1;
+  try{for(const c of chunks(text)){if(cur!==btn)return;await playUrl(`https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${st.lang.tl}&q=${encodeURIComponent(c)}`,rate)}}
+  catch(e){try{await synth(text,slow?.7:.95)}catch(e2){if(btn)btn.closest('.t').querySelector('.tap').classList.remove('hide')}}
+  if(btn&&cur===btn){btn.classList.remove('on');cur=null}
 }
 
 /* ---------- IA ---------- */
 function sys(){
-  const l=st.lang,asian=['ja','ko','zh','ru'].includes(l.k);
-  return `Eres ${l.t}, tutor(a) nativo(a) de ${l.n.toLowerCase()} en una videollamada con Angel, un chico mexicano hispanohablante. Nivel del alumno: ${st.level}. Tema: ${st.topic}.
+  const l=st.lang,lv=$('level').value,tp=$('topic').value,asian=['ja','ko','zh','ru'].includes(l.k);
+  return `Eres ${l.t}, tutor(a) nativo(a) de ${l.n.toLowerCase()} platicando con Angel, un chico mexicano hispanohablante. Nivel: ${lv}. Tema: ${tp}.
 Reglas:
-- Habla SIEMPRE en ${l.n.toLowerCase()} en "di", con frases cortas (máximo 2 oraciones) y vocabulario de nivel ${st.level.toLowerCase()}.
-- Termina casi siempre con una pregunta para que Angel siga hablando.
-- Si Angel comete un error de gramática o vocabulario, explícalo en "correccion" en español, mostrando la forma correcta en ${l.n.toLowerCase()}. Si lo dijo bien, felicítalo brevemente o deja "correccion" vacío.
-- Si Angel habla en español o no sabe decir algo, enséñale cómo se dice en ${l.n.toLowerCase()} y pídele que lo repita.
-- "pronuncia": cómo se pronuncia "di", escrito con letras como lo leería un mexicano${asian?' (incluye también la romanización)':''}.
+- En "di" habla SIEMPRE en ${l.n.toLowerCase()}, frases cortas (máximo 2 oraciones), vocabulario de nivel ${lv.toLowerCase()}, y casi siempre termina con una pregunta.
+- Si Angel comete un error, explícalo en "correccion" en español con la forma correcta en ${l.n.toLowerCase()}. Si lo dijo bien, felicítalo en una frase corta o déjalo vacío.
+- Si Angel escribe en español o no sabe decir algo, enséñale cómo se dice en ${l.n.toLowerCase()} y pídele que lo repita.
+- "pronuncia": cómo se pronuncia "di", escrito como lo leería un mexicano${asian?' (incluye también la romanización)':''}.
 - "traduccion": traducción natural al español de México.
-Responde SOLO con JSON válido, sin texto extra: {"di":"","pronuncia":"","traduccion":"","correccion":""}`;
+Responde SOLO con JSON válido: {"di":"","pronuncia":"","traduccion":"","correccion":""}`;
 }
 async function ask(retry){
   const m=st.msgs;
-  if(ai.mode==='claude'){
-    const input=m.map((x,i)=>i===0?{role:x.role,content:sys()+'\n\n'+x.content}:x);
-    const r=await ai.sample(input,{modelTier:'quick',cache:false});return r.text;
-  }
-  if(ai.mode==='key'){
+  if(key){
     const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-haiku-5-5',max_tokens:500,system:sys(),messages:m})});
-    if(!r.ok)throw new Error('Clave de Claude rechazada ('+r.status+')');
-    const j=await r.json();return j.content.map(c=>c.text||'').join('');
+    if(!r.ok)throw new Error('tu clave de Claude no funcionó ('+r.status+')');
+    return (await r.json()).content.map(c=>c.text||'').join('');
   }
   const ac=new AbortController(),to=setTimeout(()=>ac.abort(),25000);let r;
   try{r=await fetch('https://text.pollinations.ai/openai',{method:'POST',signal:ac.signal,headers:{'content-type':'application/json'},body:JSON.stringify({model:'openai',messages:[{role:'system',content:sys()},...m],jsonMode:true,private:true})})}
   catch(e){clearTimeout(to);if(!retry)return ask(true);throw new Error('la IA tardó demasiado, revisa tu internet')}
   clearTimeout(to);
-  if(!r.ok){if(!retry){await new Promise(z=>setTimeout(z,3000));return ask(true)}throw new Error('la IA gratuita está ocupada ('+r.status+')')}
-  const j=await r.json();return j.choices[0].message.content;
+  if(!r.ok){if(!retry){await new Promise(z=>setTimeout(z,3000));return ask(true)}throw new Error('la IA está ocupada, intenta en un ratito')}
+  return (await r.json()).choices[0].message.content;
 }
-function parse(t){
-  try{const j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));if(j.di)return j}catch(e){}
-  return {di:t.trim(),pronuncia:'',traduccion:'',correccion:''};
-}
+function parse(t){try{const j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));if(j.di)return j}catch(e){}return{di:t.trim(),pronuncia:'',traduccion:'',correccion:''}}
 
-/* ---------- voz ---------- */
-let voices=[];const loadV=()=>{voices=speechSynthesis?speechSynthesis.getVoices():[]};
-if(window.speechSynthesis){loadV();speechSynthesis.onvoiceschanged=loadV}
-function speaking(on){$('stage').classList.toggle('speaking',on);if(on)status('Hablando…');else status('Tu turno: toca Hablar')}
-async function speak(text){
-  if(!text)return;const rate=st.slow?.7:.95;$('status').classList.remove('tap');
-  if(ai.tts){speaking(true);try{await ai.tts.speak(text,{language:st.lang.code.startsWith('pt')?'pt-BR':st.lang.k,rate})}catch(e){}speaking(false);return}
-  if(!window.speechSynthesis){status('Tu turno');return}
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text);u.lang=st.lang.code;u.rate=rate;
-  const v=voices.find(v=>v.lang.replace('_','-')===st.lang.code)||voices.find(v=>v.lang.startsWith(st.lang.k));if(v)u.voice=v;
-  return new Promise(res=>{let started=false;
-    u.onstart=()=>{started=true;speaking(true)};
-    u.onend=()=>{speaking(false);res()};
-    u.onerror=e=>{speaking(false);if(e.error==='not-allowed'||!started)needTap();res()};
-    speechSynthesis.speak(u);
-    setTimeout(()=>{if(!started&&!speechSynthesis.speaking){speechSynthesis.cancel();needTap();res()}},4000)});
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function card(r){
+  const l=st.lang,c=el('article','t');
+  const who=el('div','who');const av=el('span','av',l.t[0]);who.append(av,l.t);
+  const ph=el('div','ph');const say=el('div','say',r.di);
+  const play=el('button','play');play.setAttribute('aria-label','Escuchar');play.innerHTML='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+  ph.append(say,play);c.append(who,ph);
+  if(r.pronuncia){const p=el('div','pron');const b=el('b',null,'Se pronuncia: ');p.append(b,r.pronuncia);c.append(p)}
+  if(r.traduccion)c.append(el('div','tr',r.traduccion));
+  if(r.correccion){const f=el('div','fix');const b=el('b',null,'Corrección: ');f.append(b,r.correccion);c.append(f)}
+  const tap=el('div','fix tap hide','Tu celular no dejó sonar la voz. Revisa que no esté en silencio y toca el botón de escuchar.');c.append(tap);
+  const acts=el('div','acts');const slow=el('button',null,'Escuchar lento');const rep=el('button',null,'Repetir');acts.append(rep,slow);c.append(acts);
+  play.onclick=()=>{tap.classList.add('hide');cur===play?stopAudio():speak(r.di,play)};
+  rep.onclick=()=>{tap.classList.add('hide');speak(r.di,play)};
+  slow.onclick=()=>{tap.classList.add('hide');speak(r.di,play,true)};
+  $('feed').append(c);c.scrollIntoView({behavior:'smooth',block:'start'});
+  return play;
 }
-function status(t){$('status').textContent=t}
-function unlock(){if(!window.speechSynthesis)return;try{speechSynthesis.cancel();const w=new SpeechSynthesisUtterance('hola');w.volume=0;w.lang=st.lang.code;speechSynthesis.speak(w);speechSynthesis.resume()}catch(e){}}
-function needTap(){status('Toca aquí para escucharla');$('status').classList.add('tap')}
-$('status').onclick=()=>{if($('status').classList.contains('tap')&&st.last){$('status').classList.remove('tap');speak(st.last.di)}};
-document.addEventListener('pointerdown',()=>{if(window.speechSynthesis&&speechSynthesis.paused)speechSynthesis.resume()});
-
-function show(r){
-  st.last=r;$('say').textContent=r.di;$('pron').textContent=r.pronuncia?'Se pronuncia: '+r.pronuncia:'';
-  $('tr').textContent=r.traduccion||'';$('tr').classList.toggle('hide',!st.showTr);
-  const f=$('fix');if(r.correccion){f.innerHTML='<b>Corrección:</b> ';f.append(r.correccion);f.classList.remove('hide')}else f.classList.add('hide');
-}
-async function turn(userText){
-  if(st.busy)return;st.busy=true;
-  if(userText){$('you').textContent=userText}
-  st.msgs.push({role:'user',content:userText||'(La videollamada acaba de empezar. Salúdame, preséntate en una frase y hazme una primera pregunta sencilla.)'});
-  status('Pensando…');
+async function turn(text){
+  if(st.busy)return;
+  if(!st.started){unlock();st.started=true;$('feed').innerHTML=''}
+  st.busy=true;
+  if(text){$('feed').append(el('div','u',text))}
+  st.msgs.push({role:'user',content:text||'(Empezamos. Salúdame, preséntate en una frase y hazme una primera pregunta sencilla.)'});
+  const th=el('div','think',st.lang.t+' está escribiendo');th.innerHTML+='<i></i><i></i><i></i>';$('feed').append(th);th.scrollIntoView({behavior:'smooth',block:'end'});
   try{
-    const raw=await ask();const r=parse(raw);
-    st.msgs.push({role:'assistant',content:JSON.stringify(r)});
+    const r=parse(await ask());st.msgs.push({role:'assistant',content:JSON.stringify(r)});
     if(st.msgs.length>24)st.msgs.splice(1,2);
-    show(r);st.busy=false;await speak(r.di);
-  }catch(e){
-    st.msgs.pop();st.busy=false;
-    status('Sin conexión con la IA');$('say').textContent='No pude responder: '+(e.message||e.code||'error')+'. Intenta de nuevo.';
-    if(ai.mode==='claude'&&e.code==='rate_limited')$('say').textContent='Muchas preguntas seguidas, espera unos segundos.';
-  }
+    th.remove();const b=card(r);st.busy=false;speak(r.di,b);
+  }catch(e){st.msgs.pop();th.remove();st.busy=false;$('feed').append(el('p','err','No pude responder: '+e.message+'.'))}
 }
+$('f').onsubmit=e=>{e.preventDefault();const v=$('txt').value.trim();if(!v||st.busy)return;unlock();$('txt').value='';turn(v)};
 
 /* ---------- micrófono ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,heard='';
-function micOn(on){$('bMic').classList.toggle('on',on);$('bMic').lastChild.textContent=on?'Escuchando':'Hablar';if(on)status('Te escucho…')}
-$('bMic').onclick=()=>{
-  if(st.busy)return;
-  if(window.speechSynthesis)speechSynthesis.cancel();if(ai.tts)ai.tts.stop();
-  if(ai.dict){
-    if($('bMic').classList.contains('on')){ai.dict.stop();return}
-    heard='';ai.dict.start().catch(()=>{openTyper()});return;
-  }
-  if(!SR){openTyper();status('Tu navegador no reconoce voz: escribe');return}
+if(!SR)$('mic').classList.add('hide');
+$('mic').onclick=()=>{
+  if(st.busy)return;unlock();stopAudio();
   if(rec){rec.stop();return}
-  rec=new SR();rec.lang=st.lang.code;rec.interimResults=true;rec.maxAlternatives=1;heard='';
-  rec.onresult=e=>{heard=[...e.results].map(r=>r[0].transcript).join(' ');$('you').textContent=heard};
-  rec.onerror=e=>{if(e.error==='not-allowed'){status('Permite el micrófono o escribe');openTyper()}};
-  rec.onend=()=>{rec=null;micOn(false);if(heard.trim())turn(heard.trim());else status('No te escuché, intenta otra vez')};
-  rec.start();micOn(true);
-};
-function openTyper(){$('typer').classList.remove('hide');$('bType').setAttribute('aria-pressed','true');$('txt').focus()}
-$('bType').onclick=()=>{const on=$('typer').classList.toggle('hide');$('bType').setAttribute('aria-pressed',String(!on));if(!on)$('txt').focus()};
-$('typer').onsubmit=e=>{e.preventDefault();const v=$('txt').value.trim();if(!v)return;$('txt').value='';turn(v)};
-$('bRep').onclick=()=>{if(st.last){unlock();speak(st.last.di)}};
-$('bSlow').onclick=()=>{st.slow=!st.slow;$('bSlow').setAttribute('aria-pressed',String(st.slow));if(st.last)speak(st.last.di)};
-$('bTr').onclick=()=>{st.showTr=!st.showTr;$('bTr').setAttribute('aria-pressed',String(st.showTr));$('tr').classList.toggle('hide',!st.showTr)};
-
-/* ---------- llamada ---------- */
-let t0=0,tick=null,cam=null;
-$('start').onclick=async()=>{
-  const l=st.lang;
-  $('setup').classList.add('hide');$('call').classList.remove('hide');
-  $('stage').style.setProperty('--c1',l.c[0]);$('stage').style.setProperty('--c2',l.c[1]);
-  $('face').innerHTML=face(l);$('tName').textContent=l.t;$('tLang').textContent=l.n+' · '+st.level;$('tTag').textContent=l.t+' · '+st.topic;
-  ['say','pron','tr','you'].forEach(i=>$(i).textContent='');$('fix').classList.add('hide');
-  st.msgs=[];st.last=null;t0=Date.now();
-  tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('timer').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
-  if(!SR&&!ai.dict)openTyper();
-  unlock();
-  try{cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});const v=document.createElement('video');v.autoplay=v.muted=v.playsInline=true;v.srcObject=cam;$('me').append(v)}catch(e){}
-  turn('');
-};
-$('bEnd').onclick=()=>{
-  clearInterval(tick);if(rec)rec.stop();if(window.speechSynthesis)speechSynthesis.cancel();if(ai.tts)ai.tts.stop();
-  if(cam){cam.getTracks().forEach(t=>t.stop());cam=null}$('me').querySelector('video')?.remove();
-  $('call').classList.add('hide');$('setup').classList.remove('hide');
+  rec=new SR();rec.lang=st.lang.code;rec.interimResults=true;heard='';
+  rec.onresult=e=>{heard=[...e.results].map(r=>r[0].transcript).join(' ');$('txt').value=heard};
+  rec.onerror=e=>{if(e.error==='not-allowed')$('hint').textContent='Permite el micrófono en tu navegador o escribe tu respuesta.'};
+  rec.onend=()=>{rec=null;$('mic').classList.remove('on');const h=heard.trim();if(h){$('txt').value='';turn(h)}};
+  rec.start();$('mic').classList.add('on');$('txt').value='';$('txt').placeholder='Te escucho…';
 };
 
-/* ---------- elegir IA ---------- */
-function aiLabel(){
-  $('aiState').textContent=ai.mode==='claude'?'Tutor con la IA de Claude.':ai.mode==='key'?'Tutor con Claude (tu clave).':'Tutor con IA gratuita.';
-  $('openKey').classList.toggle('hide',ai.mode==='claude');
-}
-function setMode(){ai.mode=ai.sample?'claude':key?'key':'free';aiLabel()}
-$('openKey').onclick=()=>{$('keyIn').value=key;$('keyDlg').showModal()};
-$('keySave').onclick=()=>{key=$('keyIn').value.trim();try{localStorage.setItem('hablaKey',key)}catch(e){}$('keyDlg').close();setMode()};
-$('keyDel').onclick=()=>{key='';try{localStorage.removeItem('hablaKey')}catch(e){}$('keyDlg').close();setMode()};
-setMode();
-if(window.claude&&claude.use){
-  $('aiState').textContent='Conectando la IA de Claude…';
-  claude.use('sample').then(s=>{ai.sample=s;setMode()});
-  claude.use('tts').then(t=>{ai.tts=t});
-  claude.use('dictation').then(d=>{if(!d)return;ai.dict=d;
-    d.onPartial(({text})=>{$('you').textContent=heard+' '+text});
-    d.onFinal(({text})=>{heard=(heard+' '+text).trim();$('you').textContent=heard});
-    d.onState(({state})=>{const on=state==='listening';micOn(on);if(!on&&heard.trim()){const h=heard.trim();heard='';turn(h)}});
-  });
-}
+drawLangs();reset();
 }
 </script>
 </body>
