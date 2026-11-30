@@ -52,6 +52,7 @@ h1{font-size:clamp(32px,7vw,46px);line-height:1.05;margin:4px 0 6px;text-wrap:ba
 .name{position:absolute;left:14px;bottom:12px;background:#0008;padding:4px 10px;border-radius:8px;font-size:14px}
 #me{position:absolute;right:12px;top:12px;width:28%;max-width:150px;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#0e1216;border:2px solid #fff3;display:grid;place-items:center;font-size:34px;font-weight:800;color:var(--mut)}
 #me video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+#status.tap{background:var(--mic);color:#1d1600;font-weight:700;cursor:pointer;animation:pulse 1s infinite}
 #status{position:absolute;left:50%;top:14px;translate:-50% 0;background:#000a;padding:5px 12px;border-radius:999px;font-size:13px;white-space:nowrap}
 .subs{margin:10px 12px 0;background:var(--tile);border-radius:18px;padding:14px 16px;max-height:38vh;overflow-y:auto}
 #say{font-size:clamp(19px,4.6vw,24px);font-weight:600;line-height:1.3}
@@ -191,7 +192,7 @@ Reglas:
 - "traduccion": traducción natural al español de México.
 Responde SOLO con JSON válido, sin texto extra: {"di":"","pronuncia":"","traduccion":"","correccion":""}`;
 }
-async function ask(){
+async function ask(retry){
   const m=st.msgs;
   if(ai.mode==='claude'){
     const input=m.map((x,i)=>i===0?{role:x.role,content:sys()+'\n\n'+x.content}:x);
@@ -202,8 +203,11 @@ async function ask(){
     if(!r.ok)throw new Error('Clave de Claude rechazada ('+r.status+')');
     const j=await r.json();return j.content.map(c=>c.text||'').join('');
   }
-  const r=await fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({model:'openai',messages:[{role:'system',content:sys()},...m],jsonMode:true,private:true})});
-  if(!r.ok)throw new Error('La IA gratuita no respondió ('+r.status+')');
+  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),25000);let r;
+  try{r=await fetch('https://text.pollinations.ai/openai',{method:'POST',signal:ac.signal,headers:{'content-type':'application/json'},body:JSON.stringify({model:'openai',messages:[{role:'system',content:sys()},...m],jsonMode:true,private:true})})}
+  catch(e){clearTimeout(to);if(!retry)return ask(true);throw new Error('la IA tardó demasiado, revisa tu internet')}
+  clearTimeout(to);
+  if(!r.ok){if(!retry){await new Promise(z=>setTimeout(z,3000));return ask(true)}throw new Error('la IA gratuita está ocupada ('+r.status+')')}
   const j=await r.json();return j.choices[0].message.content;
 }
 function parse(t){
@@ -216,15 +220,24 @@ let voices=[];const loadV=()=>{voices=speechSynthesis?speechSynthesis.getVoices(
 if(window.speechSynthesis){loadV();speechSynthesis.onvoiceschanged=loadV}
 function speaking(on){$('stage').classList.toggle('speaking',on);if(on)status('Hablando…');else status('Tu turno: toca Hablar')}
 async function speak(text){
-  if(!text)return;const rate=st.slow?.7:.95;
+  if(!text)return;const rate=st.slow?.7:.95;$('status').classList.remove('tap');
   if(ai.tts){speaking(true);try{await ai.tts.speak(text,{language:st.lang.code.startsWith('pt')?'pt-BR':st.lang.k,rate})}catch(e){}speaking(false);return}
   if(!window.speechSynthesis){status('Tu turno');return}
   speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(text);u.lang=st.lang.code;u.rate=rate;
   const v=voices.find(v=>v.lang.replace('_','-')===st.lang.code)||voices.find(v=>v.lang.startsWith(st.lang.k));if(v)u.voice=v;
-  return new Promise(res=>{u.onstart=()=>speaking(true);u.onend=u.onerror=()=>{speaking(false);res()};speechSynthesis.speak(u)});
+  return new Promise(res=>{let started=false;
+    u.onstart=()=>{started=true;speaking(true)};
+    u.onend=()=>{speaking(false);res()};
+    u.onerror=e=>{speaking(false);if(e.error==='not-allowed'||!started)needTap();res()};
+    speechSynthesis.speak(u);
+    setTimeout(()=>{if(!started&&!speechSynthesis.speaking){speechSynthesis.cancel();needTap();res()}},4000)});
 }
 function status(t){$('status').textContent=t}
+function unlock(){if(!window.speechSynthesis)return;try{speechSynthesis.cancel();const w=new SpeechSynthesisUtterance('hola');w.volume=0;w.lang=st.lang.code;speechSynthesis.speak(w);speechSynthesis.resume()}catch(e){}}
+function needTap(){status('Toca aquí para escucharla');$('status').classList.add('tap')}
+$('status').onclick=()=>{if($('status').classList.contains('tap')&&st.last){$('status').classList.remove('tap');speak(st.last.di)}};
+document.addEventListener('pointerdown',()=>{if(window.speechSynthesis&&speechSynthesis.paused)speechSynthesis.resume()});
 
 function show(r){
   st.last=r;$('say').textContent=r.di;$('pron').textContent=r.pronuncia?'Se pronuncia: '+r.pronuncia:'';
@@ -269,7 +282,7 @@ $('bMic').onclick=()=>{
 function openTyper(){$('typer').classList.remove('hide');$('bType').setAttribute('aria-pressed','true');$('txt').focus()}
 $('bType').onclick=()=>{const on=$('typer').classList.toggle('hide');$('bType').setAttribute('aria-pressed',String(!on));if(!on)$('txt').focus()};
 $('typer').onsubmit=e=>{e.preventDefault();const v=$('txt').value.trim();if(!v)return;$('txt').value='';turn(v)};
-$('bRep').onclick=()=>st.last&&speak(st.last.di);
+$('bRep').onclick=()=>{if(st.last){unlock();speak(st.last.di)}};
 $('bSlow').onclick=()=>{st.slow=!st.slow;$('bSlow').setAttribute('aria-pressed',String(st.slow));if(st.last)speak(st.last.di)};
 $('bTr').onclick=()=>{st.showTr=!st.showTr;$('bTr').setAttribute('aria-pressed',String(st.showTr));$('tr').classList.toggle('hide',!st.showTr)};
 
@@ -284,7 +297,7 @@ $('start').onclick=async()=>{
   st.msgs=[];st.last=null;t0=Date.now();
   tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('timer').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
   if(!SR&&!ai.dict)openTyper();
-  if(window.speechSynthesis){const w=new SpeechSynthesisUtterance('');speechSynthesis.speak(w)}
+  unlock();
   try{cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});const v=document.createElement('video');v.autoplay=v.muted=v.playsInline=true;v.srcObject=cam;$('me').append(v)}catch(e){}
   turn('');
 };
