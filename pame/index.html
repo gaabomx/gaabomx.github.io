@@ -90,6 +90,13 @@
   body.lit.off .glass{fill:#1c1c1c;stroke:rgba(255,247,242,.6);filter:none;animation:none}
   body.lit.off .glow{opacity:.06;animation:none}
 
+  .say{min-height:2.6em;margin-top:30px;font-style:italic;font-size:clamp(24px,7vw,34px);line-height:1.2;color:var(--album-soft)}
+  .say span{display:inline-block;opacity:0;transform:translateY(14px);filter:blur(6px);animation:letra .55s cubic-bezier(.2,1.3,.4,1) forwards}
+  .say.out span{animation:salir .4s ease forwards}
+  @keyframes letra{to{opacity:1;transform:none;filter:none}}
+  @keyframes salir{to{opacity:0;transform:translateY(-10px);filter:blur(6px)}}
+  body.asked .say{display:none}
+  .done span{display:inline-block;opacity:0;transform:translateY(14px);filter:blur(6px);animation:letra .55s cubic-bezier(.2,1.3,.4,1) forwards}
   .bubble{
     position:absolute;right:58%;top:calc(var(--cord) + 74px);width:max-content;max-width:158px;text-align:left;
     background:var(--ink);color:#1a0d08;border-radius:16px;padding:8px 13px;
@@ -156,27 +163,15 @@
   <div class="drop">
     <div class="lamp">
       <div class="cord"></div>
-      <div class="bubble" id="bubble">Hola, Pame</div>
-      <svg viewBox="0 0 200 222" aria-hidden="true">
+      <svg viewBox="0 0 200 60" aria-hidden="true">
         <!-- foco -->
         <rect x="92" y="0" width="16" height="16" rx="3" fill="#8a8580"/>
         <path class="glass" d="M92 16 h16 c0 8 10 12 10 24 a18 18 0 0 1 -36 0 c0 -12 10 -16 10 -24z"/>
-        <!-- mono de palitos colgado del foco con una mano -->
-        <g class="guy">
-        <path class="stick" d="M133 122 L112 9"/>
-        <circle class="stick" cx="137" cy="96" r="15" style="fill:#000"/>
-        <path class="stick" d="M134 111 L128 172"/>
-        <g class="wave"><path class="stick" d="M133 122 L158 130 L172 102"/><path d="M164 90 h18 l-2 16 h-14z" fill="#f2b57a" stroke="#fff7f2" stroke-width="2" stroke-linejoin="round"/><rect x="163" y="86" width="20" height="5" rx="2" fill="#fff7f2"/><path d="M169 82 q-3 -5 0 -10 M176 82 q-3 -5 0 -10" stroke="#fff7f2" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/></g>
-        <path class="stick leg-a" d="M128 172 L116 210"/>
-        <path class="stick leg-b" d="M128 172 L141 211"/>
-        <circle cx="132" cy="93" r="2.2" fill="#fff7f2"/>
-        <circle cx="143" cy="93" r="2.2" fill="#fff7f2"/>
-        <path d="M131 101 Q137 107 144 101" stroke="#fff7f2" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-        </g>
       </svg>
     </div>
   </div>
 
+  <p class="say" id="bubble" aria-live="polite"></p>
   <section class="ask">
     <p class="tiny">pregunta seria</p>
     <h1>Pame, ¿quieres ir conmigo al <em>The Coffee</em>?</h1>
@@ -192,48 +187,36 @@
 <script>
   var body = document.body, bubble = document.getElementById("bubble"), done = document.getElementById("done");
 
-  function say(t){ bubble.classList.remove("on"); setTimeout(function(){ bubble.textContent = t; bubble.classList.add("on"); }, 300); }
+  function letters(el, t){
+    el.textContent = "";
+    t.split("").forEach(function(ch, i){
+      var sp = document.createElement("span");
+      sp.textContent = ch === " " ? "\u00a0" : ch;
+      sp.style.animationDelay = (i * 0.045) + "s";
+      el.appendChild(sp);
+    });
+  }
+  function say(t){
+    bubble.classList.add("out");
+    setTimeout(function(){ bubble.classList.remove("out"); letters(bubble, t); }, bubble.textContent ? 420 : 0);
+  }
 
   document.getElementById("enter").addEventListener("click", function(){
     document.getElementById("intro").classList.add("gone");
     setTimeout(function(){ body.classList.add("hello"); }, 900);
     setTimeout(function(){ body.classList.add("lit"); }, 2600);
-    setTimeout(function(){ bubble.classList.add("on"); }, 3600);
+    setTimeout(function(){ say("Hola, Pame"); }, 3400);
     setTimeout(function(){ say("tengo una pregunta"); }, 6200);
-    setTimeout(function(){ body.classList.add("asked"); }, 7600);
+    setTimeout(function(){ body.classList.add("asked"); }, 8600);
   });
 
-  // El "No" se escapa; después de varios intentos se rinde
-  var no = document.getElementById("no"), tries = 0;
-  var lines = ["¿segura?", "piénsalo bien", "hay pan también", "ándale", "yo invito"];
-  function dodge(e){
+  function answer(t){
     if (body.classList.contains("answered")) return;
-    if (e) e.preventDefault();
-    tries++;
-    if (tries > 5){ no.textContent = "Bueno… sí"; no.style.transform = "none"; no.onclick = yes; return; }
-    var x = (Math.random() * 2 - 1) * Math.min(120, innerWidth / 3), y = (Math.random() * 2 - 1) * 70;
-    no.style.transform = "translate(" + x + "px," + y + "px)";
-    say(lines[(tries - 1) % lines.length]);
+    body.classList.add("answered");
+    letters(done, t);
   }
-  no.addEventListener("pointerdown", dodge);
-  no.addEventListener("click", function(e){ if (tries <= 5) e.preventDefault(); });
-
-  function confetti(){
-    var c = ["#f2b57a", "#fff7f2", "#c8662e", "#ffd08a", "#6b3a1e"];
-    for (var i = 0; i < 70; i++){
-      var d = document.createElement("i"); d.className = "confetti";
-      d.style.left = Math.random() * 100 + "vw"; d.style.background = c[i % c.length];
-      d.style.animationDuration = (2.4 + Math.random() * 2.4) + "s"; d.style.animationDelay = Math.random() * .8 + "s";
-      document.body.appendChild(d); setTimeout(function(n){ n.remove(); }.bind(null, d), 6000);
-    }
-  }
-  function yes(){
-    if (body.classList.contains("answered")) return;
-    done.textContent = "¡Va! Paso por ti. Yo invito el café.";
-    body.classList.add("answered", "flip"); say("¡siii!"); confetti();
-    setTimeout(function(){ bubble.classList.remove("on"); }, 1100);
-  }
-  document.getElementById("yes").addEventListener("click", yes);
+  document.getElementById("yes").addEventListener("click", function(){ answer("No es cierto, contigo ni a la esquina."); });
+  document.getElementById("no").addEventListener("click", function(){ answer("Mordido un perro."); body.classList.add("off"); });
 </script>
 </body>
 </html>
