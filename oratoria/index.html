@@ -383,6 +383,7 @@ function hud(){$("tEl").textContent=fmt(elapsed);
 /* posición, resaltado y señales del texto */
 function setPos(p,full){p=Math.max(0,Math.min(p,norm.length));const a=curSpan(pos),b=curSpan(p);
   if(full)spans.forEach((s,i)=>s.classList.toggle("read",i<b));else for(let i=a;i<b;i++){spans[i].classList.add("read");crossed(i)}
+  if(playing&&!full){lastAdv=now();gapCounted=false}
   spans[a]&&spans[a].classList.remove("cur");pos=p;spans[b]&&spans[b].classList.add("cur");aim();
   if(playing)paceHist.push([now(),b]);cueFor(b);hud()}
 /* el texto se mueve por renglones: solo cambia de destino cuando la palabra actual baja de línea */
@@ -429,7 +430,8 @@ function startVoice(){if(!rec){rec=new SR();rec.lang="es-MX";rec.continuous=true
       propose(bp,bs);lastRes=now();
       for(let i=e.resultIndex;i<R.length;i++)if(R[i].isFinal)countFillers(R[i][0].transcript,sess+":"+i)};
     rec.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"){msg("Necesito permiso del micrófono para seguir tu voz. Actívalo en tu navegador y vuelve a empezar.");pause()}
-      else if(e.error==="audio-capture"&&stream){stopAudio();audioDead=true;msg("Tu celular no deja usar el micrófono para dos cosas a la vez: te sigo la voz, pero sin medir tono ni volumen. Para medirlos, apaga “Seguir mi voz”.")}
+      else if(e.error==="audio-capture"){if(stream){stopAudio();audioDead=true;updateMeters();msg("Tu celular no deja usar el micrófono para seguir la voz y medirla al mismo tiempo. Sigo midiendo ritmo, pausas y muletillas; para ver volumen y tono, apaga “Seguir mi voz”.")}
+        else if(!audioDead)msg("No pude usar el micrófono para seguir tu voz. Cierra otras apps que lo usen y vuelve a empezar.")}
       else if(e.error!=="no-speech"&&e.error!=="aborted")msg("Problema con el micrófono ("+e.error+"). Reintentando…")};
     rec.onstart=()=>{sess++};
     rec.onend=()=>{if(listening)setTimeout(()=>{if(listening)try{rec.start()}catch(e){}},120)}}
@@ -439,15 +441,18 @@ function stopVoice(){listening=false;if(rec)try{rec.stop()}catch(e){}hud()}
 /* ---- coach de voz ---- */
 let stream=null,ac=null,an=null,buf=null,anT=0,audioDead=false,calib=null,noise=-60,
   lvH=[],ptH=[],stH=[],paceHist=[],speakRun=0,silRun=0,pauses=0,fillers=0,voiced=0,volOk=0,lowZero=0,
-  markTot=0,markOk=0,pendMark=0,tip={t:"",until:0},flashT=null,lastStd=null,wake=null;
+  markTot=0,markOk=0,pendMark=0,tip={t:"",until:0},flashT=null,lastStd=null,wake=null,src=null,rawH=[],lastAdv=0,gapCounted=true,liveLv=-100;
 function resetStats(){lvH=[];ptH=[];stH=[];paceHist=[];speakRun=0;silRun=0;pauses=0;fillers=0;voiced=0;volOk=0;markTot=0;markOk=0;pendMark=0;fillSeen.clear();flashT=null;lastStd=null;updateMeters()}
+/* el audio se activa dentro del toque (iPhone y Android lo exigen) y se reutiliza */
+function unlockAudio(){if(!coach||audioDead)return;try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}}
 async function startAudio(){if(!coach||stream||audioDead)return;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg("Este navegador no permite medir la voz. Ábrelo en Chrome o Safari.");return}
   try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
-  catch(e){msg("Sin permiso del micrófono no puedo darte consejos de voz.");return}
-  ac=new(window.AudioContext||window.webkitAudioContext)();try{await ac.resume()}catch(e){}
-  an=ac.createAnalyser();an.fftSize=2048;ac.createMediaStreamSource(stream).connect(an);buf=new Float32Array(an.fftSize);
-  clearInterval(anT);anT=setInterval(tick,50);hud()}
-function stopAudio(){clearInterval(anT);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}if(ac){ac.close().catch(()=>{});ac=null}an=null;hud()}
+  catch(e){try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e2){msg("Sin permiso del micrófono no puedo medir tu voz. Permite el micrófono en tu navegador y vuelve a empezar.");return}}
+  if(!ac)unlockAudio();try{await ac.resume()}catch(e){}
+  an=ac.createAnalyser();an.fftSize=2048;src=ac.createMediaStreamSource(stream);src.connect(an);buf=new Float32Array(an.fftSize);
+  lowZero=0;rawH=[];clearInterval(anT);anT=setInterval(tick,50);hud()}
+function stopAudio(){clearInterval(anT);if(src){try{src.disconnect()}catch(e){}src=null}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}an=null;hud()}
 function pitch(b,sr){const n=b.length/2,lo=Math.floor(sr/400),hi=Math.floor(sr/75);let e0=0;for(let i=0;i<n;i++)e0+=b[i]*b[i];if(e0<1e-5)return 0;
   const r=new Float32Array(hi+2);let best=0;for(let l=lo;l<=hi;l++){let s=0;for(let i=0;i<n;i++)s+=b[i]*b[i+l];r[l]=s;if(s>best)best=s}
   if(best/e0<.45)return 0;for(let l=lo+1;l<hi;l++)if(r[l]>=.88*best&&r[l]>=r[l-1]&&r[l]>=r[l+1])return sr/l;return 0}
@@ -455,10 +460,16 @@ const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y);return
 function std(a){if(a.length<2)return 0;const m=a.reduce((x,y)=>x+y,0)/a.length;return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/a.length)}
 function tick(){if(!an)return;an.getFloatTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i++)s+=buf[i]*buf[i];
   const lv=20*Math.log10(Math.sqrt(s/buf.length)+1e-9),t=now();
-  if(calib){calib.push(lv);return}
+  liveLv=lv;
+  if(calib){calib.push(lv);updateMeters();return}
   if(!playing)return;
-  if(lv<-100){if(++lowZero>60&&listening&&t-lastRes<3){audioDead=true;stopAudio();msg("Tu navegador silencia el micrófono del coach mientras sigue tu voz. Para medir tono y volumen, apaga “Seguir mi voz”.");return}}else lowZero=0;
-  const speaking=lv>noise+9;
+  if(ac&&ac.state==="suspended")ac.resume().catch(()=>{});
+  if(lv<-100){if(++lowZero>50){audioDead=true;stopAudio();
+      msg(voice?"Tu celular no deja usar el micrófono para seguir la voz y medirla al mismo tiempo. Sigo midiendo ritmo, pausas y muletillas; para ver volumen y tono, apaga “Seguir mi voz”.":"El micrófono no está mandando sonido. Revisa el permiso del micrófono y que ninguna otra app lo esté usando.");updateMeters();return}}else lowZero=0;
+  /* umbral que se adapta al ruido del lugar */
+  rawH.push(lv);if(rawH.length>120)rawH.shift();
+  const floor=[...rawH].sort((a,b)=>a-b)[Math.floor(rawH.length*.15)];
+  const speaking=lv>Math.max(-62,Math.min(noise+9,floor+8));
   if(speaking){if(silRun>=.45){pauses++;if(pendMark&&t-pendMark<3){markOk++;pendMark=0}}silRun=0;speakRun+=.05;voiced++;
     if(lv>-40&&lv<-5)volOk++;lvH.push([t,lv]);const f=pitch(buf,ac.sampleRate);if(f)ptH.push([t,12*Math.log2(f/100)])}
   else{silRun+=.05;if(silRun>=.45)speakRun=0}
@@ -470,10 +481,10 @@ function crossed(i){if(!playing)return;if(info[i]&&(info[i].pz||info[i].par)){ma
 function liveWpm(){if(paceHist.length<2)return null;const a=paceHist[0],b=paceHist[paceHist.length-1];const dt=b[0]-a[0];return dt>6?Math.round((b[1]-a[1])/(dt/60)):null}
 function flash(t,s){flashT={t,until:now()+s}}
 function coachTip(t){if(t<tip.until-0.01&&!(flashT&&t<flashT.until&&tip.t!==flashT.t))return;
-  const o=OBJ[obj],med=median(lvH.map(x=>x[1])),w=voice?liveWpm():null,talking=lvH.length>20;let n="";
+  const o=OBJ[obj],med=median(lvH.map(x=>x[1])),w=voice?liveWpm():null,noMic=audioDead||!stream,talking=lvH.length>20||(voice&&noMic&&t-lastAdv<2);let n="";
   if(flashT&&t<flashT.until)n=flashT.t;
-  else if(talking&&med>-6)n="Estás saturando el micrófono: aléjate un poco.";
-  else if(talking&&med<-42)n="Habla más fuerte: proyecta la voz hacia la última fila.";
+  else if(!noMic&&talking&&med>-6)n="Estás saturando el micrófono: aléjate un poco.";
+  else if(!noMic&&talking&&med<-42)n="Habla más fuerte: proyecta la voz hacia la última fila.";
   else if(w&&w>o.paceOk[1])n=`${o.fast} (${w} palabras/min)`;
   else if(speakRun>o.run)n="Respira: llevas mucho sin pausa.";
   else if(lastStd!==null&&lastStd<o.toneOk[0]&&talking)n=o.flat;
@@ -484,11 +495,12 @@ function coachTip(t){if(t<tip.until-0.01&&!(flashT&&t<flashT.until&&tip.t!==flas
   if(n!==tip.t){tip={t:n,until:t+3};const el=$("tip");el.textContent=n;el.classList.toggle("on",!!n);el.classList.toggle("good",n===o.good)}}
 function band(v,good,ok){return v===null||v===undefined?"":v>=good[0]&&v<=good[1]?"g":v>=ok[0]&&v<=ok[1]?"o":"b"}
 function updateMeters(){const o=OBJ[obj],med=median(lvH.map(x=>x[1])),w=voice?liveWpm():null;
-  if(med===null||audioDead){$("mVol").style.width="0%";$("mVolL").textContent=audioDead?"no disponible":"—";$("tVol").className="m"}
+  if(audioDead||!coach){$("mVol").style.width="0%";$("mVolL").textContent=audioDead?"No disponible":"—";$("tVol").className="m"}
+  else if(med===null){$("mVol").style.width=Math.max(0,Math.min(100,(liveLv+60)/58*100))+"%";$("mVolL").textContent=!stream?"—":calib?"Midiendo ruido…":liveLv<-100?"Sin señal":"Esperando tu voz";$("tVol").className="m"}
   else{$("mVol").style.width=Math.max(4,Math.min(100,(med+60)/58*100))+"%";$("mVolL").textContent=med<-42?"Bajo":med>-6?"Muy alto":"Bien";$("tVol").className="m "+band(med,[-38,-8],[-44,-5])}
-  $("mTon").textContent=lastStd===null||audioDead?"—":lastStd<o.toneOk[0]?"Plano":lastStd>o.toneOk[1]?"Exagerado":lastStd<o.tone[0]?"Algo plano":"Expresivo";
+  $("mTon").textContent=audioDead?"No disponible":lastStd===null?(stream&&lvH.length?"Midiendo…":"—"):lastStd<o.toneOk[0]?"Plano":lastStd>o.toneOk[1]?"Exagerado":lastStd<o.tone[0]?"Algo plano":"Expresivo";
   $("tTon").className="m "+(lastStd===null?"":band(lastStd,o.tone,o.toneOk));
-  $("mPace").textContent=w===null?(voice?"—":"auto"):w;$("tPace").className="m "+(w===null?"":band(w,o.pace,o.paceOk));
+  $("mPace").textContent=w===null?(voice?(playing&&pos>0?"Midiendo…":"—"):"auto"):w;$("tPace").className="m "+(w===null?"":band(w,o.pace,o.paceOk));
   $("mPau").textContent=pauses;$("mFil").textContent=fillers;$("tFil").className="m "+(fillers===0?"g":fillers<4?"o":"b")}
 function drawPitch(){const cv=$("pc");const W=cv.clientWidth,H=cv.clientHeight,r=devicePixelRatio||1;if(!W)return;
   if(cv.width!==Math.round(W*r)){cv.width=Math.round(W*r);cv.height=Math.round(H*r)}const g=cv.getContext("2d");g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,W,H);
@@ -532,6 +544,8 @@ function step(t){if(!playing)return;const dt=Math.min(.1,(t-last)/1000);last=t;e
   if(acc>=1){const n=Math.floor(acc);sc.scrollTop+=n;acc-=n}
   hud();if(sc.scrollTop>=max()-1){finish();return}raf=requestAnimationFrame(step)}
 function vstep(t){if(!playing)return;const dt=Math.min(.1,(t-last)/1000);last=t;elapsed+=dt;
+  if(coach&&(audioDead||!stream)){const tn=now();if(!gapCounted&&pos>0&&tn-lastAdv>.9){pauses++;gapCounted=true}
+    if(tn-(vstep.l||0)>.5){vstep.l=tn;updateMeters();coachTip(tn)}}
   const d=target-y;y+=d*Math.min(1,dt*3.2);if(Math.abs(d)<.5)y=target;sc.scrollTop=y;hud();cueFor(curSpan(pos));
   if(pos>=norm.length&&Math.abs(target-y)<2){finish();return}raf=requestAnimationFrame(vstep)}
 function finish(){const show=elapsed>=10;pause();setPL("again");if(show)report()}
@@ -543,6 +557,7 @@ function pause(){const was=playing;playing=false;cancelAnimationFrame(raf);clear
   if(was)setPL("resume");$("tip").classList.remove("on");tip={t:"",until:0}}
 let cdT=0;
 async function play(){if(playing){pause();return}
+  unlockAudio();
   if(elapsed===0)resetStats();
   const c=$("count");playing=true;setPL("pause");
   await startAudio();if(!playing){stopAudio();return}
