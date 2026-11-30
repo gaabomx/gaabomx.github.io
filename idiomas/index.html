@@ -66,6 +66,36 @@ h1 span{color:var(--ac);transition:color .4s}
 .send{background:var(--ac);color:#fff}
 .mic svg,.send svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .hint{font-size:12px;color:var(--mut);text-align:center;margin-top:6px}
+.call{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;color:#fff;padding:calc(22px + env(safe-area-inset-top)) 20px calc(26px + env(safe-area-inset-bottom));background:radial-gradient(120% 80% at 50% 30%,color-mix(in srgb,var(--ac) 82%,#fff),color-mix(in srgb,var(--ac) 55%,#05060a) 75%);text-align:center}
+.call h2{font:600 30px/1.1 Fraunces,Georgia,serif;margin:6px 0 0}
+.ctime{opacity:.75;font-variant-numeric:tabular-nums;font-size:15px}
+.orbw{flex:1;display:grid;place-items:center;width:100%;min-height:220px}
+.orb{position:relative;width:min(62vw,250px);aspect-ratio:1;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 35% 30%,#fff,color-mix(in srgb,var(--ac) 35%,#fff) 35%,color-mix(in srgb,var(--ac) 80%,#000) 100%);box-shadow:0 30px 60px #0005,inset 0 -20px 40px #0003;transition:transform .4s}
+.orb::before,.orb::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid #fff6;opacity:0}
+[data-s=speak] .orb{animation:talk .5s ease-in-out infinite alternate}
+[data-s=speak] .orb::before{animation:wave 1.4s ease-out infinite}[data-s=speak] .orb::after{animation:wave 1.4s ease-out .7s infinite}
+[data-s=listen] .orb{transform:scale(.88)}
+[data-s=listen] .orb::before{opacity:1;inset:-22px;border-style:dashed;animation:spin 6s linear infinite}
+[data-s=think] .orb{animation:breath 1.2s ease-in-out infinite}
+@keyframes talk{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes wave{from{opacity:.9;transform:scale(.95)}to{opacity:0;transform:scale(1.35)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes breath{50%{transform:scale(.94);filter:brightness(1.15)}}
+.cst{font-weight:700;font-size:15px;background:#0003;padding:6px 14px;border-radius:999px;margin-bottom:12px}
+.csay{font:600 clamp(20px,5.6vw,26px)/1.3 Fraunces,Georgia,serif;max-width:560px;min-height:1.3em}
+.cpron{opacity:.85;font-size:15px;margin-top:6px;max-width:560px}
+.cfix{margin-top:10px;background:#fff;color:#16181b;border-radius:14px;padding:8px 12px;font-size:14px;max-width:560px}
+.cyou{margin-top:10px;opacity:.8;font-size:15px;min-height:1.4em;font-style:italic}
+.cctl{display:flex;gap:22px;margin-top:18px}
+.cb{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;color:#fffc}
+.cb span{width:58px;height:58px;border-radius:50%;background:#fff2;display:grid;place-items:center;backdrop-filter:blur(6px)}
+.cb[aria-pressed=true] span{background:#fff;color:#16181b}
+.cb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cb.end span{background:#e0452f}
+.callgo{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.go.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.phone{flex:none;width:50px;height:50px;border-radius:16px;display:grid;place-items:center;background:#1f9d5c;color:#fff}
+.phone svg{width:22px;height:22px;fill:currentColor}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -84,12 +114,29 @@ h1 span{color:var(--ac);transition:color .4s}
 </div>
 <div class="bar">
   <div class="wrap">
-    <form id="f"><button type="button" class="mic" id="mic" aria-label="Hablar"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <form id="f"><button type="button" class="phone" id="phone" aria-label="Llamar"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></button><button type="button" class="mic" id="mic" aria-label="Hablar"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
     <input id="txt" placeholder="Escribe o toca el micrófono…" autocomplete="off" enterkeyhint="send">
     <button class="send" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
     <div class="hint" id="hint">Puedes contestar en el idioma o en español si no sabes cómo decirlo.</div>
   </div>
 </div>
+
+<section class="call hide" id="call" data-s="idle" aria-label="Llamada">
+  <div class="ctime" id="ctime">00:00</div>
+  <h2 id="cname">Emma</h2>
+  <div class="orbw"><div class="orb" id="orb" role="button" aria-label="Hablar"></div></div>
+  <div class="cst" id="cst">Conectando…</div>
+  <div class="csay" id="csay"></div>
+  <div class="cpron" id="cpron"></div>
+  <div class="cfix hide" id="cfix"></div>
+  <div class="cyou" id="cyou"></div>
+  <div class="cctl">
+    <button class="cb" id="cmute" aria-pressed="false"><span><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>Silenciar</button>
+    <button class="cb" id="cslow" aria-pressed="false"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Lento</button>
+    <button class="cb" id="ctr" aria-pressed="false"><span><svg viewBox="0 0 24 24"><path d="M4 5h8M8 3v2M6 5c0 4 3 7 6 8M10 5c-1 4-3 6-6 7M13 21l4-9 4 9M14.5 18h5"/></svg></span>Traducción</button>
+    <button class="cb end" id="cend"><span><svg viewBox="0 0 24 24"><path d="M3 14c5-5 13-5 18 0l-2 3-4-1v-3a10 10 0 0 0-6 0v3l-4 1z"/></svg></span>Colgar</button>
+  </div>
+</section>
 
 <script>
 {
@@ -122,8 +169,9 @@ $('level').onchange=$('topic').onchange=reset;
 
 function reset(){
   stopAudio();st.msgs=[];st.started=false;
-  const l=st.lang;$('feed').innerHTML=`<div class="empty"><p>${l.t} te va a enseñar ${l.n.toLowerCase()} platicando. Sube el volumen.</p><button class="go" id="go">Empezar con ${l.t}</button></div>`;
+  const l=st.lang;$('feed').innerHTML=`<div class="empty"><p>${l.t} te va a enseñar ${l.n.toLowerCase()} platicando. Sube el volumen.</p><div class="callgo"><button class="go" id="callgo">Llamar a ${l.t}</button><button class="go alt" id="go">Escribir</button></div></div>`;
   $('go').onclick=()=>{unlock();st.started=true;$('feed').innerHTML='';turn('')};
+  $('callgo').onclick=startCall;
 }
 
 /* ---------- audio: voz de Google con respaldo del celular ---------- */
@@ -149,15 +197,15 @@ function synth(text,rate){return new Promise((res,rej)=>{
   setTimeout(()=>{if(!ok&&!speechSynthesis.speaking){speechSynthesis.cancel();rej(new Error('mute'))}},4000)})}
 async function speak(text,btn,slow){
   stopAudio();cur=btn;if(btn)btn.classList.add('on');const rate=slow?.72:1;
-  try{for(const c of chunks(text)){if(cur!==btn)return;await playUrl(`https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${st.lang.tl}&q=${encodeURIComponent(c)}`,rate)}}
-  catch(e){try{await synth(text,slow?.7:.95)}catch(e2){if(btn)btn.closest('.t').querySelector('.tap').classList.remove('hide')}}
+  try{for(const c of chunks(text)){if(cur!==btn&&btn)return;await playUrl(`https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${st.lang.tl}&q=${encodeURIComponent(c)}`,rate)}}
+  catch(e){try{await synth(text,slow?.7:.95)}catch(e2){if(btn)btn.closest('.t').querySelector('.tap').classList.remove('hide');if(call.on)$('cyou').textContent='No sonó la voz: revisa que el celular no esté en silencio.'}}
   if(btn&&cur===btn){btn.classList.remove('on');cur=null}
 }
 
 /* ---------- IA ---------- */
 function sys(){
   const l=st.lang,lv=$('level').value,tp=$('topic').value,asian=['ja','ko','zh','ru'].includes(l.k);
-  return `Eres ${l.t}, tutor(a) nativo(a) de ${l.n.toLowerCase()} platicando con Angel, un chico mexicano hispanohablante. Nivel: ${lv}. Tema: ${tp}.
+  return `Eres ${l.t}, tutor(a) nativo(a) de ${l.n.toLowerCase()} platicando por llamada con Angel, un chico mexicano hispanohablante. Habla natural y cálido, como un amigo nativo, con expresiones reales del día a día. Nivel: ${lv}. Tema: ${tp}.
 Reglas:
 - En "di" habla SIEMPRE en ${l.n.toLowerCase()}, frases cortas (máximo 2 oraciones), vocabulario de nivel ${lv.toLowerCase()}, y casi siempre termina con una pregunta.
 - Si Angel comete un error, explícalo en "correccion" en español con la forma correcta en ${l.n.toLowerCase()}. Si lo dijo bien, felicítalo en una frase corta o déjalo vacío.
@@ -203,15 +251,17 @@ function card(r){
 async function turn(text){
   if(st.busy)return;
   if(!st.started){unlock();st.started=true;$('feed').innerHTML=''}
-  st.busy=true;
+  st.busy=true;if(call.on)cstate('think','Pensando…');
   if(text){$('feed').append(el('div','u',text))}
   st.msgs.push({role:'user',content:text||'(Empezamos. Salúdame, preséntate en una frase y hazme una primera pregunta sencilla.)'});
   const th=el('div','think',st.lang.t+' está escribiendo');th.innerHTML+='<i></i><i></i><i></i>';$('feed').append(th);th.scrollIntoView({behavior:'smooth',block:'end'});
   try{
     const r=parse(await ask());st.msgs.push({role:'assistant',content:JSON.stringify(r)});
     if(st.msgs.length>24)st.msgs.splice(1,2);
-    th.remove();const b=card(r);st.busy=false;speak(r.di,b);
-  }catch(e){st.msgs.pop();th.remove();st.busy=false;$('feed').append(el('p','err','No pude responder: '+e.message+'.'))}
+    th.remove();const b=card(r);st.busy=false;
+    if(call.on){showSub(r);cstate('speak','Hablando');await speak(r.di,b,call.slow);if(call.on)listen()}
+    else speak(r.di,b);
+  }catch(e){st.msgs.pop();th.remove();st.busy=false;$('feed').append(el('p','err','No pude responder: '+e.message+'.'));if(call.on)cstate('idle','No pude responder. Toca el círculo y vuelve a hablar')}
 }
 $('f').onsubmit=e=>{e.preventDefault();const v=$('txt').value.trim();if(!v||st.busy)return;unlock();$('txt').value='';turn(v)};
 
@@ -227,6 +277,48 @@ $('mic').onclick=()=>{
   rec.onend=()=>{rec=null;$('mic').classList.remove('on');const h=heard.trim();if(h){$('txt').value='';turn(h)}};
   rec.start();$('mic').classList.add('on');$('txt').value='';$('txt').placeholder='Te escucho…';
 };
+
+/* ---------- llamada ---------- */
+const call={on:false,slow:false,muted:false,tr:false,tick:null,rec:null,misses:0,last:null};
+function cstate(s,t){$('call').dataset.s=s;$('cst').textContent=t}
+function showSub(r){call.last=r;$('csay').textContent=r.di;$('cpron').textContent=call.tr?(r.traduccion||''):(r.pronuncia?'Se pronuncia: '+r.pronuncia:'');
+  const f=$('cfix');if(r.correccion){f.textContent=r.correccion;f.classList.remove('hide')}else f.classList.add('hide');$('cyou').textContent=''}
+function startCall(){
+  unlock();call.on=true;call.misses=0;$('call').classList.remove('hide');$('cname').textContent=st.lang.t;
+  ['csay','cpron','cyou'].forEach(i=>$(i).textContent='');$('cfix').classList.add('hide');
+  const t0=Date.now();clearInterval(call.tick);call.tick=setInterval(()=>{const s=(Date.now()-t0)/1000|0;$('ctime').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
+  if(!st.started){st.started=true;$('feed').innerHTML=''}
+  if(!SR)$('cyou').textContent='Para hablar por voz abre esta página en Chrome.';
+  if(st.msgs.length&&call.last==null){const a=[...st.msgs].reverse().find(m=>m.role==='assistant');if(a){const r=JSON.parse(a.content);showSub(r);cstate('speak','Hablando');speak(r.di,null,call.slow).then(()=>call.on&&listen());return}}
+  if(!st.msgs.length)turn('');else listen();
+}
+function listen(){
+  if(!call.on||st.busy)return;
+  if(call.muted){cstate('idle','Micrófono silenciado');return}
+  if(!SR){cstate('idle','Tu navegador no reconoce voz');return}
+  if(call.rec)return;
+  const r=new SR();call.rec=r;r.lang=st.lang.code;r.interimResults=true;let said='';
+  r.onresult=e=>{said=[...e.results].map(x=>x[0].transcript).join(' ');$('cyou').textContent='Tú: '+said};
+  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){call.muted=true;cstate('idle','Permite el micrófono y toca el círculo')}};
+  r.onend=()=>{call.rec=null;if(!call.on)return;const s=said.trim();
+    if(s){call.misses=0;turn(s)}
+    else if(!call.muted&&++call.misses<4)listen();
+    else cstate('idle','Toca el círculo para hablar')};
+  try{r.start();cstate('listen','Te escucho…')}catch(e){call.rec=null;cstate('idle','Toca el círculo para hablar')}
+}
+$('orb').onclick=()=>{
+  if(!call.on)return;unlock();
+  const s=$('call').dataset.s;
+  if(s==='listen'&&call.rec){call.rec.stop();return}
+  if(s==='speak'){stopAudio();}
+  call.misses=0;if(call.muted){call.muted=false;$('cmute').setAttribute('aria-pressed','false')}
+  listen();
+};
+$('cmute').onclick=()=>{call.muted=!call.muted;$('cmute').setAttribute('aria-pressed',String(call.muted));if(call.muted){if(call.rec)call.rec.abort();cstate('idle','Micrófono silenciado')}else{call.misses=0;listen()}};
+$('cslow').onclick=()=>{call.slow=!call.slow;$('cslow').setAttribute('aria-pressed',String(call.slow));if(call.last&&!st.busy){if(call.rec)call.rec.abort();cstate('speak','Hablando');speak(call.last.di,null,call.slow).then(()=>call.on&&listen())}};
+$('ctr').onclick=()=>{call.tr=!call.tr;$('ctr').setAttribute('aria-pressed',String(call.tr));if(call.last){const r=call.last;$('cpron').textContent=call.tr?(r.traduccion||''):(r.pronuncia?'Se pronuncia: '+r.pronuncia:'')}};
+$('cend').onclick=()=>{call.on=false;clearInterval(call.tick);if(call.rec)call.rec.abort();call.rec=null;stopAudio();$('call').classList.add('hide');call.last=null};
+$('phone').onclick=startCall;
 
 drawLangs();reset();
 }
