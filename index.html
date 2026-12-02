@@ -89,7 +89,7 @@ em{font-style:normal}
 .nm .ln-m{display:inline-block}
 .go .nm .ch{transform:none}
 .frame{position:relative;z-index:2;width:100vw;height:100svh;clip-path:inset(50% 50%);will-change:clip-path}
-.frame img{width:100%;height:100%;object-fit:cover;object-position:50% 34%;will-change:transform}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;will-change:transform}
 .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,6,.35),transparent 30%,transparent 45%,rgba(10,8,6,.82));opacity:var(--sh,0)}
 .over{position:absolute;z-index:3;left:22px;right:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 44px);color:var(--cream)}
 .over .serif{font-size:clamp(30px,8vw,96px)}
@@ -100,6 +100,30 @@ em{font-style:normal}
 .meta .sc{display:inline-flex;gap:8px;align-items:center}
 .meta .sc i{width:1px;height:26px;background:var(--mute);transform-origin:top;animation:sl 1.8s var(--e) infinite}
 @keyframes sl{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* entrada animada del héroe */
+.chips{position:absolute;inset:0;z-index:3;pointer-events:none}
+.chip{position:absolute;font:600 12px/1 var(--sans);letter-spacing:.02em;padding:9px 13px;border-radius:99px;background:var(--bg);color:var(--ink);
+  border:1px solid var(--line);box-shadow:0 8px 24px rgba(20,18,16,.12);opacity:0;transform:translateY(14px) scale(.9);
+  transition:opacity .9s var(--e),transform .9s var(--e)}
+.chip b{color:var(--acc);font-weight:700}
+.go .chip{opacity:1;transform:none}
+.chip.c1{left:5%;top:36%;transition-delay:1.1s}
+.chip.c2{right:5%;top:47%;transition-delay:1.3s}
+.chip.c3{left:8%;top:60%;transition-delay:1.5s}
+.chip i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2fbf71;margin-right:7px;box-shadow:0 0 0 0 rgba(47,191,113,.6);animation:live 1.8s infinite}
+@keyframes live{70%{box-shadow:0 0 0 8px rgba(47,191,113,0)}100%{box-shadow:0 0 0 0 rgba(47,191,113,0)}}
+.badge{position:absolute;z-index:3;right:calc(50% - 32vw);top:calc(73% - 46px);width:92px;height:92px;opacity:0;transform:scale(.4) rotate(-90deg);
+  transition:opacity .8s var(--e) 1.6s,transform 1.2s var(--e) 1.6s}
+.go .badge{opacity:1;transform:none}
+.badge::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--bg);box-shadow:0 10px 30px rgba(20,18,16,.18)}
+.badge .ring{position:absolute;inset:0;animation:spin 12s linear infinite}
+.badge .ring text{font:700 8.4px var(--sans);letter-spacing:.08em;fill:var(--ink);text-transform:uppercase}
+.badge .core{position:absolute;inset:22px;border-radius:50%;background:var(--acc);color:var(--cream);display:grid;place-items:center;font:400 20px/1 var(--sans)}
+.badge .core span{animation:nudge 1.6s var(--e) infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes nudge{50%{transform:translateY(4px)}}
+@media (min-width:860px){.chip.c1{left:14%}.chip.c2{right:14%}.chip.c3{left:18%}.badge{right:calc(34% - 55px);top:calc(34% - 55px);width:110px;height:110px}}
 
 /* 2 · sobre mí */
 #yo{height:260vh}
@@ -271,6 +295,16 @@ footer .giant em{color:var(--acc-l)}
     <div class="frame" id="frame"><img id="himg" src="angel.jpg" alt="Ángel Velásquez"></div>
     <h1 class="serif nm a" id="nA" aria-label="Ángel Velásquez"><span class="ln-m" data-split>Ángel</span></h1>
     <p class="serif nm b" id="nB" aria-hidden="true"><em class="ln-m" data-split>Velásquez</em></p>
+    <div class="chips" id="chips" aria-hidden="true">
+      <span class="chip c1">Derecho · <b>UABJO</b></span>
+      <span class="chip c2"><i></i>Consejero electoral</span>
+      <span class="chip c3">San Martín <b>Mexicapan</b></span>
+    </div>
+    <div id="bwrap" style="position:absolute;inset:0;z-index:3;pointer-events:none"><div class="badge" aria-hidden="true">
+      <svg class="ring" viewBox="0 0 100 100"><defs><path id="cr" d="M50 50m-40 0a40 40 0 1 1 80 0a40 40 0 1 1-80 0"/></defs>
+        <text><textPath href="#cr" textLength="248" lengthAdjust="spacing">Desliza · Conóceme · Desliza · Conóceme ·</textPath></text></svg>
+      <div class="core"><span>↓</span></div>
+    </div></div>
     <div class="meta" id="meta"><span>Oaxaca de Juárez</span><span class="sc">Desliza <i></i></span></div>
     <div class="over" id="over" style="opacity:0"><p class="lab">Oaxaca de Juárez · Derecho · UABJO</p>
       <p class="serif">Derecho, comunidad<br>y <em>servicio público.</em></p></div>
@@ -298,8 +332,9 @@ footer .giant em{color:var(--acc-l)}
   <h2 class="serif h2 rv"><span class="ln-m"><span>Mi <em>camino</em></span></span></h2>
   <div class="rows">
     <div class="row fade"><span class="yr">2027</span><h3>Agente Municipal, <em>San Martín</em></h3><p>Próximo proyecto: escuchar a los vecinos y trabajar de cerca por mi comunidad.</p></div>
+    <div class="row fade"><span class="yr">Actual</span><h3>Integrante de la Comisión <em>Distrital Federal</em></h3><p>Movimiento Ciudadano.</p></div>
     <div class="row fade"><span class="yr">Actual</span><h3>Consejero Electoral</h3><p>IEEPCO · Consejo Distrital 13, Oaxaca de Juárez. Procesos electorales transparentes y confiables.</p></div>
-    <div class="row fade"><span class="yr">2026</span><h3>Sub delegado municipal</h3><p>Movimiento Ciudadano. Coordinación de actividades con jóvenes en el municipio.</p></div>
+    <div class="row fade"><span class="yr">2026</span><h3>Sub delegado distrital</h3><p>Movimiento Ciudadano. Coordinación de actividades con jóvenes en el distrito.</p></div>
     <div class="row fade"><span class="yr">2026</span><h3>Activista juvenil</h3><p>Participación ciudadana y juventudes en Oaxaca de Juárez.</p></div>
     <div class="row fade"><span class="yr">Formación</span><h3>Licenciatura en <em>Derecho</em></h3><p>UABJO. La base de mi interés por las instituciones y el servicio público.</p></div>
   </div>
@@ -393,8 +428,9 @@ footer .giant em{color:var(--acc-l)}
   /* precarga */
   var pc=$("pc"),pli=$("pli"),t0=performance.now(),dur=reduce?200:1500;
   (function load(now){var k=Math.min((now-t0)/dur,1),v=Math.round(ez(k)*100);pc.textContent=(v<10?"0":"")+v;pli.style.transform="scaleX("+ez(k)+")";
-    if(k<1)requestAnimationFrame(load);else{$("pre").classList.add("out");document.body.classList.remove("loading");setTimeout(function(){document.body.classList.add("go")},250)}})(t0);
+    if(k<1)requestAnimationFrame(load);else{$("pre").classList.add("out");document.body.classList.remove("loading");setTimeout(function(){document.body.classList.add("go");introT=performance.now()},250)}})(t0);
 
+  var introT=0;
   /* scroll suave (solo computadora) */
   var lenis=null;
   addEventListener("load",function(){ if(window.Lenis&&fine&&!reduce){lenis=new Lenis({lerp:.09});(function r(t){lenis.raf(t);requestAnimationFrame(r)})(performance.now())} });
@@ -446,7 +482,7 @@ footer .giant em{color:var(--acc-l)}
   // tramos de scroll por capítulo
   var SEG=[[0,.12],[.12,.34],[.34,.52],[.52,.72],[.72,.86],[.86,1]];
 
-  var hero=$("hero"),frame=$("frame"),himg=$("himg"),nA=$("nA"),nB=$("nB"),over=$("over"),meta=$("meta"),yo=$("yo"),
+  var chips=$("chips"),badge=$("bwrap"),hero=$("hero"),frame=$("frame"),himg=$("himg"),nA=$("nA"),nB=$("nB"),over=$("over"),meta=$("meta"),yo=$("yo"),
       mapa=$("mapa"),ideas=$("ideas"),track=$("track"),cnt=$("cnt"),pbar=$("pbar"),cards=track.children,
       mq=document.querySelectorAll(".mq"),mqs=$("mqs"),gal=document.querySelectorAll(".gal img"),bar=$("bar"),top=$("top"),
       ths=document.querySelectorAll("[data-th]"),lastY=scrollY,vel=0;
@@ -463,8 +499,13 @@ footer .giant em{color:var(--acc-l)}
     /* héroe */
     var g=io2(sg(hp,.0,.6)),o=ez(sg(hp,.58,.82));
     var w0=innerWidth<860?24:34, h0=innerWidth<860?27:34; // tamaño inicial de la ventana (en %)
-    frame.style.clipPath="inset("+lerp(h0,0,g)+"% "+lerp(w0,0,g)+"% round "+lerp(3,0,g)+"px)";
-    himg.style.transform="scale("+lerp(1.3,1,g)+") translateY("+(hp*-4)+"%)";
+    var now=performance.now(),ik=introT?io2(cl((now-introT-150)/1500,0,1)):0;   // la ventana se abre sola al entrar
+    var hI=lerp(50,h0,ik),wI=lerp(50,w0,ik);
+    frame.style.clipPath="inset("+lerp(hI,0,g)+"% "+lerp(wI,0,g)+"% round "+lerp(3,0,g)+"px)";
+    var kb=reduce?0:Math.sin(now/2600)*.025;                                   // respiración lenta de la foto
+    var mob=innerWidth<860,fx=mob?-7:0,fy=mob?-17:-4;                          // centra la cara en la ventana
+    himg.style.transform="scale("+(lerp(1.45,mob?1.22:1.02,ik)*lerp(1,1/(mob?1.22:1.02),g)+kb*(1-g))+") translate("+(fx*(1-g)+Math.cos(now/3100)*1.2*(1-g))+"%,"+(fy*(1-g)+hp*-4)+"%)";
+    var hide=1-sg(hp,0,.1);chips.style.opacity=hide;badge.style.opacity=hide;chips.style.transform="translateY("+(-hp*120)+"px)";
     frame.style.setProperty("--sh",Math.max(g*.5,o));
     nA.style.transform="translateY("+(-g*45)+"vh)";nB.style.transform="translateY("+(g*45)+"vh)";
     meta.style.opacity=1-sg(hp,0,.08);
@@ -523,7 +564,7 @@ footer .giant em{color:var(--acc-l)}
     if(el.dataset.c){var to=+el.dataset.c,s0=performance.now();(function tk(now){var x=Math.min((now-s0)/1800,1);el.textContent=Math.round(to*ez(x));if(x<1)requestAnimationFrame(tk)})(s0)}
     else el.classList.add("in")})},{threshold:.2,rootMargin:"0px 0px -8% 0px"});
   document.querySelectorAll(".fade,.rv,.gal figure,[data-c]").forEach(function(el,i){ob.observe(el)});
-  document.querySelectorAll(".rows .row").forEach(function(el,i){el.style.transitionDelay=(i%5)*.06+"s"});
+  document.querySelectorAll(".rows .row").forEach(function(el,i){el.style.transitionDelay=(i%6)*.06+"s"});
 })();
 </script>
 <script>
