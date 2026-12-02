@@ -167,7 +167,7 @@ em{font-style:normal}
 .gal figcaption{font:500 12px/1 var(--sans);color:var(--mute);margin-top:12px;display:flex;justify-content:space-between}
 
 /* 6 · mapa */
-#mapa{height:900vh;background:#05070c;color:var(--cream)}
+#mapa{height:100vh;height:100svh;background:#05070c;color:var(--cream)}
 #mapa .stick{display:grid;grid-template-rows:auto 1fr auto;padding:calc(env(safe-area-inset-top,0px) + 78px) 22px calc(env(safe-area-inset-bottom,0px) + 26px)}
 .mh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
 .mh .serif{font-size:clamp(30px,8vw,90px)}
@@ -197,16 +197,33 @@ em{font-style:normal}
 #mapa .stick>*:not(.aurora){position:relative;z-index:1}
 .trip{display:none;fill:none;stroke:rgba(255,255,255,.75);stroke-width:.9;stroke-linecap:round;stroke-linejoin:round}
 .trip-ghost{display:none}
-.pn{opacity:.35;transition:opacity .8s var(--e)}
+.pn{opacity:.3;transition:opacity .8s var(--e)}
 .pn.on{opacity:1}
-.pn .gl{fill:#fff;opacity:.35;filter:url(#starglow)}
-.pn .c{fill:#fff;transform-box:fill-box;transform-origin:center;transform:scale(.6);transition:transform 1s var(--e)}
+.pn .drop{transform-box:fill-box;transform-origin:50% 100%;transform:translateY(-6px) scale(.7);opacity:.7;transition:transform .9s cubic-bezier(.34,1.6,.5,1),opacity .6s}
+.pn.on .drop{transform:none;opacity:1}
+.pn .body{fill:var(--cream)}
+.pn .eye{fill:#0b0d14}
+.pn.cur .body{fill:var(--acc-l)}
+.pn.cur .eye{fill:#fff}
+.pn .gnd{fill:none;stroke:var(--acc-l);stroke-width:.8;opacity:0}
+.pn.cur .gnd{animation:gnd 1.8s ease-out infinite}
+@keyframes gnd{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(1.6)}}
+.pn .gnd{transform-box:fill-box;transform-origin:center}
+.tag{opacity:0;transform:translateY(4px);transition:opacity .5s var(--e),transform .6s var(--e)}
+.pn.cur .tag{opacity:1;transform:none}
+.tag rect{fill:rgba(11,13,20,.82);stroke:rgba(255,255,255,.25);stroke-width:.5}
+.tag text{font:600 6.6px/1 var(--sans);fill:#fff;letter-spacing:.08em}
+.ticks{display:flex;gap:4px;margin-top:14px;grid-column:1/-1}
+.ticks i{flex:1;height:2px;border-radius:2px;background:rgba(243,237,228,.18);transition:background .5s}
+.ticks i.on{background:var(--cream)}.ticks i.cur{background:var(--acc-l)}
+.pn .gl{display:none;fill:#fff;opacity:.35;filter:url(#starglow)}
+.pn .c{display:none;fill:#fff;transform-box:fill-box;transform-origin:center;transform:scale(.6);transition:transform 1s var(--e)}
 .pn.on .c{transform:scale(1);animation:tw2 2.8s ease-in-out infinite;animation-delay:var(--o,0s)}
 @keyframes tw2{0%,100%{opacity:1}50%{opacity:.55}}
-.pn .fx{fill:#fff;opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.3) rotate(0);transition:opacity .6s,transform 1.2s var(--e)}
+.pn .fx{display:none;fill:#fff;opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.3) rotate(0);transition:opacity .6s,transform 1.2s var(--e)}
 .pn.cur .fx{opacity:.95;transform:scale(1) rotate(45deg)}
 .pn .r{display:none}
-.pl{font:500 7.5px/1 var(--sans);fill:#fff;letter-spacing:.12em;text-transform:uppercase;opacity:0;transition:opacity .8s var(--e)}
+.pl{display:none;font:500 7.5px/1 var(--sans);fill:#fff;letter-spacing:.12em;text-transform:uppercase;opacity:0;transition:opacity .8s var(--e)}
 .pl.on{opacity:.5}.pl.dim{opacity:.5}.pl.cur{opacity:1;font-size:6px;letter-spacing:.18em}
 .hm .c{fill:#fff;stroke:none}
 .hml{font:600 7px/1 var(--sans);fill:#fff;letter-spacing:.24em;opacity:.9}
@@ -382,7 +399,7 @@ footer .giant em{color:var(--acc-l)}
           <path class="trip-ghost" id="ghost"/>
           <path class="trip" id="trip"/>
           <g id="pins"></g>
-          <g class="hm" id="hm" transform="translate(239 216.7)" style="opacity:0"><circle r="5" fill="#fff" opacity=".35" filter="url(#starglow)"/><path class="c" d="M0-6 L1.1-1.1 6 0 1.1 1.1 0 6-1.1 1.1-6 0-1.1-1.1Z"/></g>
+          <g class="hm" id="hm" transform="translate(239 216.7)" style="opacity:0"><circle r="4.2" fill="#0b0d14" stroke="#fff" stroke-width="1.4"/><circle r="1.8" fill="#ff9a5c"/></g>
           <text class="hml" id="hml" x="246" y="228" style="opacity:0">CASA</text>
           <g class="trav" id="trav" style="opacity:0"><circle class="h" r="9"/><circle class="c" r="3.4"/></g>
         </g>
@@ -390,7 +407,7 @@ footer .giant em{color:var(--acc-l)}
       <span class="mapn" aria-hidden="true">N<i></i></span>
       <span class="mapnote" aria-hidden="true">Oaxaca · México</span>
     </div>
-    <div class="chap" id="chap"><span class="no" id="cno">00</span><h3 id="ch3">Oaxaca</h3><p id="cp">Desde mi casa en el Distrito 13 he caminado buena parte del estado.</p></div>
+    <div class="chap" id="chap"><span class="no" id="cno">00</span><h3 id="ch3">Oaxaca</h3><p id="cp">Desde mi casa en el Distrito 13 he caminado buena parte del estado.</p><div class="ticks" id="ticks" aria-hidden="true"></div></div>
   </div>
 </section>
 
@@ -518,11 +535,11 @@ footer .giant em{color:var(--acc-l)}
     var best=from,bd=1e9;for(var s1=from;s1<=NSM;s1++){var dd=Math.hypot(SMP[s1][0]-d[1],SMP[s1][1]-d[2]);if(dd<bd){bd=dd;best=s1}if(dd<.6)break}
     from=best;
     var g=document.createElementNS(NS,"g");g.setAttribute("class","pn");g.setAttribute("transform","translate("+d[1]+" "+d[2]+")");
-    g.style.setProperty('--o',(-Math.random()*3).toFixed(2)+'s');g.innerHTML='<circle class="gl" r="4"/><path class="fx" d="M0-9 L.8-.8 9 0 .8.8 0 9-.8.8-9 0-.8-.8Z"/><circle class="c" r="1.7"/>';PG.appendChild(g);
+    g.innerHTML='<ellipse class="gnd" rx="5" ry="2"/><g class="drop"><path class="body" d="M0 0C-1.4-2.6-4.2-5.4-4.2-8.4a4.2 4.2 0 1 1 8.4 0C4.2-5.4 1.4-2.6 0 0Z"/><circle class="eye" cy="-8.4" r="1.6"/></g><g class="tag"><rect y="-24" height="10" rx="5"/><text y="-17" text-anchor="middle">'+d[0].toUpperCase()+'</text></g>';PG.appendChild(g);
     var t=document.createElementNS(NS,"text");t.setAttribute("class","pl");t.textContent=d[0];
     var o={e:[6,3,"start"],w:[-6,3,"end"],s:[0,11,"middle"],n:[0,-7,"middle"]}[d[4]];
     t.setAttribute("x",d[1]+o[0]);t.setAttribute("y",d[2]+o[1]);t.setAttribute("text-anchor",o[2]);PG.appendChild(t);
-    pins.push({d:d,at:best/NSM,g:g,t:t});
+    pins.push({d:d,at:best/NSM,g:g,t:t});var tx=g.querySelector(".tag text"),rc=g.querySelector(".tag rect");requestAnimationFrame(function(){var w=tx.getComputedTextLength()+12;rc.setAttribute("x",-w/2);rc.setAttribute("width",w)});
   });
   // cielo estrellado de fondo
   (function(){var S=$("sky"),h="",rnd=function(a,b){return a+Math.random()*(b-a)};
@@ -533,10 +550,11 @@ footer .giant em{color:var(--acc-l)}
     [-98,-97,-96,-95,-94].forEach(function(v){var x=lon(v);h+='<line x1="'+x+'" y1="-60" x2="'+x+'" y2="470"/><text x="'+(x+3)+'" y="'+(b.y-6)+'">'+(-v)+'°O</text>'});
     [16,17,18].forEach(function(v){var y=lat(v);h+='<line x1="-60" y1="'+y+'" x2="660" y2="'+y+'"/><text x="'+(b.x-4)+'" y="'+(y-3)+'" text-anchor="end">'+v+'°N</text>'});
     G.innerHTML=h})();
-  var aur=document.querySelector(".aurora"),cam=$("cam"),stl=$("stl"),hm=$("hm"),hml=$("hml"),mct=$("mct"),chapEl=$("chap"),cno=$("cno"),ch3=$("ch3"),cp=$("cp"),curCh=-1,camS=[300,206,1],Js=0;
+  var mapOn=false,mapLast=0,mapT=0,aur=document.querySelector(".aurora"),cam=$("cam"),stl=$("stl"),hm=$("hm"),hml=$("hml"),mct=$("mct"),chapEl=$("chap"),cno=$("cno"),ch3=$("ch3"),cp=$("cp"),curCh=-1,camS=[300,206,1],Js=0;
   function setTxt(key,no,t,pp){if(key===curCh)return;curCh=key;chapEl.classList.add("sw");setTimeout(function(){cno.innerHTML=no;ch3.textContent=t;cp.textContent=pp;chapEl.classList.remove("sw")},300)}
   // paradas de la cámara: vista general, casa, cada lugar y vista general otra vez
-  var STOPS=[[300,206,1]].concat([[HOME[0],HOME[1],2.6]]).concat(P.map(function(d){return[d[1],d[2],3]})).concat([[300,206,1]]);
+  var TK=$("ticks");for(var tq=0;tq<15;tq++)TK.appendChild(document.createElement("i"));var ticks=TK.children;
+  var STOPS=[[300,206,1]].concat([[HOME[0],HOME[1],2.6]]).concat(P.map(function(d){return[d[1],d[2],innerWidth<860?3.6:3.2]})).concat([[300,206,1]]);
 
   var chips=$("chips"),badge=$("bwrap"),hero=$("hero"),frame=$("frame"),himg=$("himg"),nA=$("nA"),nB=$("nB"),over=$("over"),meta=$("meta"),yo=$("yo"),
       mapa=$("mapa"),ideas=$("ideas"),track=$("track"),cnt=$("cnt"),pbar=$("pbar"),cards=track.children,
@@ -575,25 +593,31 @@ footer .giant em{color:var(--acc-l)}
     for(var a=0;a<gal.length;a++){var rr=gal[a].parentNode.getBoundingClientRect(),c=(rr.top+rr.height/2-innerHeight/2)/innerHeight;
       gal[a].style.transform="scale(1.25) translateY("+(c*-10*(a%2?1.5:1))+"%)"}
 
-    /* mapa: la cámara vuela de lugar en lugar y se acerca a cada uno */
-    var m=pr(mapa);
-    stl.setAttribute("stroke-dashoffset",1-io2(sg(m,0,.06)));
-    var hv=ez(sg(m,.03,.08));hm.style.opacity=hv;hml.style.opacity=hv;
-    var NSg=STOPS.length-1,J=sg(m,.04,.96)*NSg;Js=lerp(Js,J,.12);if(Math.abs(Js-J)<.001)Js=J;
-    var si=Math.min(Math.floor(Js),NSg-1),fr=Js-si,tv=io2(sg(fr,.5,1));
-    var A=STOPS[si],B=STOPS[si+1],dist=Math.hypot(B[0]-A[0],B[1]-A[1]);
-    var zz=lerp(A[2],B[2],tv)-Math.min(1.6,dist/110)*Math.sin(Math.PI*tv)*Math.min(A[2],B[2])*.45;
-    camS[0]=lerp(A[0],B[0],tv);camS[1]=lerp(A[1],B[1],tv);camS[2]=Math.max(1,zz);
-    var here=Math.round(Js),pi=here-2;
-    pins.forEach(function(pn,i){var on=here>NSg-1||i<=pi;
-      pn.g.classList.toggle("on",on);pn.g.classList.toggle("cur",i===pi);
-      pn.t.classList.toggle("on",on&&i!==pi);pn.t.classList.toggle("cur",i===pi);pn.t.classList.remove("dim")});
+    /* mapa: recorrido automático; se aleja, viaja y se vuelve a enfocar en cada lugar */
+    var mr=mapa.getBoundingClientRect(),vis=mr.top<innerHeight*.6&&mr.bottom>innerHeight*.4;
+    if(vis&&!mapOn){mapOn=true;mapLast=performance.now()}
+    if(!vis)mapOn=false;
+    if(mapOn){var nw=performance.now();mapT+=Math.min(nw-mapLast,60);mapLast=nw}
+    var HOLD=2100,MOVE=1700,FIRST=1400,LAST=3200,NSg=STOPS.length-1;
+    var tl=mapT,si=0,tv=0;
+    if(tl<FIRST){si=0;tv=0}else{tl-=FIRST;var cyc=HOLD+MOVE;si=Math.floor(tl/cyc);var rem=tl-si*cyc;
+      if(si>=NSg){si=NSg-1;tv=1;if(tl-(NSg*cyc)>LAST)mapT=0}else tv=rem<MOVE?io2(rem/MOVE):1}
+    var A=STOPS[si],B=STOPS[Math.min(si+1,NSg)];
+    var lo=Math.min(A[2],B[2]),dip=Math.max(0,lo-1.25)*Math.sin(Math.PI*tv);
+    camS[0]=lerp(A[0],B[0],tv);camS[1]=lerp(A[1],B[1],tv);camS[2]=Math.max(1,lerp(A[2],B[2],tv)-dip);
+    var here=tv>.85?si+1:si,pi=here-2;
+    stl.setAttribute("stroke-dashoffset",1-io2(Math.min(1,mapT/1200)));
+    var hv=Math.min(1,mapT/1000);hm.style.opacity=hv;hml.style.opacity=hv;hm.setAttribute("transform","translate(239 216.7) scale("+(1.8/Math.sqrt(camS[2]))+")");hml.setAttribute("font-size",(7*1.6/Math.sqrt(camS[2])).toFixed(2));hml.setAttribute("x",239+9/Math.sqrt(camS[2]));hml.setAttribute("y",216.7+3/Math.sqrt(camS[2]));
+    pins.forEach(function(pn,i){var on=here>=NSg||i<=pi;
+      pn.g.classList.toggle("on",on);pn.g.classList.toggle("cur",i===pi&&here<NSg)});
+    for(var tk=0;tk<15;tk++){ticks[tk].className=(tk<pi||here>=NSg)?"on":(tk===pi?"cur":"")}
     mct.textContent=here>=NSg?15:Math.max(0,Math.min(15,pi+1));
     if(here===0)setTxt("o",'00','Oaxaca','Desde mi casa en el Distrito 13 he caminado buena parte del estado.');
     else if(here===1)setTxt("h",'✦','Casa','San Martín Mexicapan · Distrito 13, Oaxaca de Juárez.');
-    else if(pi>=0&&pi<15)setTxt("p"+pi,(pi<9?'0':'')+(pi+1)+' <small>/ 15</small>',P[pi][0],REG[P[pi][3]]);
+    else if(pi>=0&&pi<15&&here<NSg)setTxt("p"+pi,(pi<9?'0':'')+(pi+1)+' <small>/ 15</small>',P[pi][0],REG[P[pi][3]]);
     else setTxt("f",'✦','7 de 8 regiones','15 lugares recorridos, escuchando a la gente en cada uno.');
-    var sc=camS[2];trip.style.strokeWidth=.9/sc;stl.style.strokeWidth=.8/sc;$("sky").setAttribute("transform","translate("+((300-camS[0])*.06)+" "+((206-camS[1])*.06)+")");cam.setAttribute("transform","translate("+(300-camS[0]*sc)+" "+(206-camS[1]*sc)+") scale("+sc+")");
+    var sc=camS[2];trip.style.strokeWidth=.9/sc;
+    pins.forEach(function(pn){pn.g.setAttribute("transform","translate("+pn.d[1]+" "+pn.d[2]+") scale("+(2.3/Math.sqrt(sc))+")")});stl.style.strokeWidth=.8/sc;$("sky").setAttribute("transform","translate("+((300-camS[0])*.06)+" "+((206-camS[1])*.06)+")");cam.setAttribute("transform","translate("+(300-camS[0]*sc)+" "+(206-camS[1]*sc)+") scale("+sc+")");
     aur.style.transform="translateX("+((camS[0]-300)*-.08)+"px)";
 
     /* ideas */
