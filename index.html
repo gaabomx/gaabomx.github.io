@@ -212,10 +212,14 @@ html.lock,html.lock body{overflow:hidden;overscroll-behavior:none}
 .rhead{fill:#fff;opacity:0;transition:opacity .3s}
 .pn{transition:opacity .6s var(--e)}
 .pn .dot{fill:transparent;stroke:rgba(255,255,255,.35);stroke-width:.8;transition:fill .5s,stroke .5s}
+.pn .stem{stroke:rgba(255,255,255,.3);stroke-width:.9;transition:stroke .5s}
+.pn.on .stem{stroke:#fff}
+.pn .gnd2{fill:#fff;opacity:.12;transition:opacity .5s}
+.pn.on .gnd2{opacity:.4}
 .pn .num{font:700 4.6px/1 var(--sans);fill:rgba(255,255,255,.45);text-anchor:middle;dominant-baseline:central;transition:fill .5s,opacity .4s}
 .pn.on .dot{fill:rgba(255,255,255,.92);stroke:#fff}
 .pn.on .num{fill:#0b0d14}
-.pn.act .dot{fill:#fff;stroke:#fff;stroke-width:1.6}
+.pn.act .dot{fill:#fff;stroke:#fff;stroke-width:1.2}
 .pn .aura{fill:#fff;opacity:0;transition:opacity .5s}
 .pn.act .aura{opacity:.22}
 .pn.act .num{fill:#0b0d14}
@@ -571,16 +575,16 @@ footer .giant em{color:var(--acc-l)}
     var best=from,bd=1e9;for(var s1=from;s1<=NSM;s1++){var dd=Math.hypot(SMP[s1][0]-d[1],SMP[s1][1]-d[2]);if(dd<bd){bd=dd;best=s1}if(dd<.6)break}
     from=best;
     var g=document.createElementNS(NS,"g");g.setAttribute("class","pn");g.setAttribute("transform","translate("+d[1]+" "+d[2]+")");
-    g.innerHTML='<circle class="aura" r="8"/><circle class="halo" r="4.6"><animate attributeName="r" values="4.6;11" dur="1.6s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".9;0" dur="1.6s" repeatCount="indefinite"/></circle><g class="mk"><circle class="dot" r="4.6"/><text class="num">'+String(pins.length+1).padStart(2,"0")+'</text></g><g class="tag"><rect height="10" rx="5"/><text y="0">'+TAGTXT(d[0]).toUpperCase()+'</text></g>';PG.appendChild(g);
+    g.innerHTML='<circle class="aura" cy="-12" r="6.5"/><circle class="halo" cy="-12" r="3.2"><animate attributeName="r" values="3.2;9" dur="1.6s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".9;0" dur="1.6s" repeatCount="indefinite"/></circle><g class="mk"><ellipse class="gnd2" rx="3.6" ry="1.2"/><path class="stem" d="M0 0V-9.5"/><circle class="dot" cy="-12" r="3"/></g><g class="tag"><rect height="10" rx="5"/><text y="0">'+TAGTXT(d[0]).toUpperCase()+'</text></g>';PG.appendChild(g);
     var t=document.createElementNS(NS,"text");t.setAttribute("class","pl");t.textContent=d[0];
     var o={e:[6,3,"start"],w:[-6,3,"end"],s:[0,11,"middle"],n:[0,-7,"middle"]}[d[4]];
     t.setAttribute("x",d[1]+o[0]);t.setAttribute("y",d[2]+o[1]);t.setAttribute("text-anchor",o[2]);PG.appendChild(t);
     pins.push({d:d,at:best/NSM,g:g,t:t});var tx=g.querySelector(".tag text"),rc=g.querySelector(".tag rect");(function(side,tx,rc){requestAnimationFrame(function(){var w=tx.getComputedTextLength()+11;rc.setAttribute("width",w);
       if(side==="none"){rc.parentNode.style.display="none";return}
-      if(side==="w"){rc.setAttribute("x",-9-w);rc.setAttribute("y",-5);tx.setAttribute("x",-9-w+5.5)}
-      else if(side==="n"){rc.setAttribute("x",-w/2);rc.setAttribute("y",-18);tx.setAttribute("x",-w/2+5.5);tx.setAttribute("y",-13)}
-      else if(side==="s"){rc.setAttribute("x",-w/2);rc.setAttribute("y",8);tx.setAttribute("x",-w/2+5.5);tx.setAttribute("y",13)}
-      else{rc.setAttribute("x",9);rc.setAttribute("y",-5);tx.setAttribute("x",14.5)}})})(TAGSIDE[d[0]]||"e",tx,rc);
+      if(side==="w"){rc.setAttribute("x",-8-w);rc.setAttribute("y",-17);tx.setAttribute("x",-8-w+5.5);tx.setAttribute("y",-12)}
+      else if(side==="n"){rc.setAttribute("x",-w/2);rc.setAttribute("y",-30);tx.setAttribute("x",-w/2+5.5);tx.setAttribute("y",-25)}
+      else if(side==="s"){rc.setAttribute("x",-w/2);rc.setAttribute("y",4);tx.setAttribute("x",-w/2+5.5);tx.setAttribute("y",9)}
+      else{rc.setAttribute("x",8);rc.setAttribute("y",-17);tx.setAttribute("x",13.5);tx.setAttribute("y",-12)}})})(TAGSIDE[d[0]]||"e",tx,rc);
   });
   // cielo estrellado de fondo
   (function(){var S=$("sky"),h="",rnd=function(a,b){return a+Math.random()*(b-a)};
