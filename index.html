@@ -167,7 +167,7 @@ em{font-style:normal}
 .gal figcaption{font:500 12px/1 var(--sans);color:var(--mute);margin-top:12px;display:flex;justify-content:space-between}
 
 /* 6 · mapa */
-#mapa{height:560vh;background:radial-gradient(120% 80% at 50% 40%,#17151f 0%,#0b0a0d 70%);color:var(--cream)}
+#mapa{height:900vh;background:#05070c;color:var(--cream)}
 #mapa .stick{display:grid;grid-template-rows:auto 1fr auto;padding:calc(env(safe-area-inset-top,0px) + 78px) 22px calc(env(safe-area-inset-bottom,0px) + 26px)}
 .mh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
 .mh .serif{font-size:clamp(30px,8vw,90px)}
@@ -183,19 +183,31 @@ em{font-style:normal}
 @keyframes tw{0%,100%{opacity:var(--a,.5)}50%{opacity:calc(var(--a,.5)*.2)}}
 .st-f{fill:rgba(255,255,255,.015)}
 .st-l{fill:none;stroke:rgba(255,255,255,.36);stroke-width:.8;stroke-linejoin:round}
-.trip{fill:none;stroke:rgba(255,255,255,.75);stroke-width:.9;stroke-linecap:round;stroke-linejoin:round}
+.aurora{position:absolute;inset:-25% -30%;z-index:0;pointer-events:none;filter:blur(42px) saturate(1.2);opacity:.5;mix-blend-mode:screen;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 85%);mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 85%)}
+.aurora i{position:absolute;border-radius:50%;will-change:transform}
+.aurora .a1{left:5%;top:16%;width:90%;height:26%;background:linear-gradient(90deg,transparent,#1fe6a0 25%,#12c7b8 55%,transparent);animation:au1 16s ease-in-out infinite alternate}
+.aurora .a2{left:20%;top:27%;width:80%;height:22%;background:linear-gradient(90deg,transparent,#7b5cff 30%,#c24bd6 60%,transparent);opacity:.7;animation:au2 21s ease-in-out infinite alternate}
+.aurora .a3{left:-5%;top:32%;width:75%;height:18%;background:linear-gradient(90deg,transparent,#2be0d0 35%,#5effa8 60%,transparent);opacity:.55;animation:au3 13s ease-in-out infinite alternate}
+.aurora .rays{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(5,7,12,0) 0 14px,rgba(5,7,12,.55) 14px 22px);mix-blend-mode:multiply;animation:rays 9s linear infinite}
+@keyframes au1{0%{transform:translate(-8%,0) rotate(-6deg) scaleY(.8)}50%{transform:translate(6%,6%) rotate(3deg) scaleY(1.25)}100%{transform:translate(12%,-4%) rotate(-2deg) scaleY(.9)}}
+@keyframes au2{0%{transform:translate(10%,4%) rotate(8deg)}100%{transform:translate(-14%,-6%) rotate(-5deg) scaleY(1.3)}}
+@keyframes au3{0%{transform:translate(0,-6%) rotate(-10deg) scaleX(.9)}100%{transform:translate(18%,8%) rotate(4deg) scaleX(1.2)}}
+@keyframes rays{to{background-position:220px 0}}
+#mapa .stick>*:not(.aurora){position:relative;z-index:1}
+.trip{display:none;fill:none;stroke:rgba(255,255,255,.75);stroke-width:.9;stroke-linecap:round;stroke-linejoin:round}
 .trip-ghost{display:none}
-.pn{opacity:0;transition:opacity .8s var(--e)}
+.pn{opacity:.35;transition:opacity .8s var(--e)}
 .pn.on{opacity:1}
 .pn .gl{fill:#fff;opacity:.35;filter:url(#starglow)}
-.pn .c{fill:#fff;transform-box:fill-box;transform-origin:center;transform:scale(.2);transition:transform 1s var(--e)}
+.pn .c{fill:#fff;transform-box:fill-box;transform-origin:center;transform:scale(.6);transition:transform 1s var(--e)}
 .pn.on .c{transform:scale(1);animation:tw2 2.8s ease-in-out infinite;animation-delay:var(--o,0s)}
 @keyframes tw2{0%,100%{opacity:1}50%{opacity:.55}}
 .pn .fx{fill:#fff;opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.3) rotate(0);transition:opacity .6s,transform 1.2s var(--e)}
 .pn.cur .fx{opacity:.95;transform:scale(1) rotate(45deg)}
 .pn .r{display:none}
 .pl{font:500 7.5px/1 var(--sans);fill:#fff;letter-spacing:.12em;text-transform:uppercase;opacity:0;transition:opacity .8s var(--e)}
-.pl.on{opacity:.85}.pl.dim{opacity:.35}
+.pl.on{opacity:.5}.pl.dim{opacity:.5}.pl.cur{opacity:1;font-size:6px;letter-spacing:.18em}
 .hm .c{fill:#fff;stroke:none}
 .hml{font:600 7px/1 var(--sans);fill:#fff;letter-spacing:.24em;opacity:.9}
 .trav .h{fill:#fff;opacity:.25;filter:url(#starglow)}
@@ -206,6 +218,7 @@ em{font-style:normal}
 .mapn i{width:1px;height:16px;background:currentColor}
 .chap{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;min-height:96px}
 .chap .no{font:800 16px/1 var(--serif);font-stretch:125%;font-variation-settings:"wdth" 125;color:var(--acc-l)}
+.chap .no small{font-size:11px;opacity:.6}
 .chap h3{font:800 clamp(22px,5.4vw,40px)/1 var(--serif);font-stretch:125%;font-variation-settings:"wdth" 125}
 .chap p{grid-column:2;font-size:15px;color:var(--cream-m)}
 .chap>*{transition:opacity .5s var(--e),transform .7s var(--e)}
@@ -354,6 +367,7 @@ footer .giant em{color:var(--acc-l)}
 <!-- 6 · MAPA -->
 <section id="mapa" class="pin dark" data-th="dark">
   <div class="stick">
+    <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><div class="rays"></div></div>
     <div class="mh"><h2 class="serif">Mi <em>recorrido</em></h2><div class="ct"><span id="mct">0</span><small id="mreg">de 15 lugares</small></div></div>
     <div class="mapbox">
       <svg viewBox="0 0 600 412" role="img" aria-labelledby="mt">
@@ -483,6 +497,7 @@ footer .giant em{color:var(--acc-l)}
     ["Puerto Escondido",197.7,366.7,2,"s"],["Pochutla",270,381.2,2,"s"],["Huatulco",310.2,377.9,2,"e"],
     ["Salina Cruz",421.4,327.9,3,"s"],["Tehuantepec",416.6,309.2,3,"w"],["Juchitán",442.9,294.8,3,"e"],["Ixtepec",433.3,279.2,3,"e"],["Matías Romero",440.5,239.2,3,"e"],
     ["Tuxtepec",310.7,87.8,4,"e"],["Tlaxiaco",124.8,190.4,4,"w"]];
+  var REG={1:"Valles y Sierras",2:"La Costa",3:"El Istmo",4:"Papaloapan y Mixteca"};
   var CH=[
     {n:"00",t:"Oaxaca",p:"Desde mi casa en el Distrito 13 he caminado buena parte del estado."},
     {n:"01",t:"Valles y Sierras",p:"Etla, Huitzo, Ixtlán de Juárez, Guelatao y Miahuatlán."},
@@ -518,8 +533,10 @@ footer .giant em{color:var(--acc-l)}
     [-98,-97,-96,-95,-94].forEach(function(v){var x=lon(v);h+='<line x1="'+x+'" y1="-60" x2="'+x+'" y2="470"/><text x="'+(x+3)+'" y="'+(b.y-6)+'">'+(-v)+'°O</text>'});
     [16,17,18].forEach(function(v){var y=lat(v);h+='<line x1="-60" y1="'+y+'" x2="660" y2="'+y+'"/><text x="'+(b.x-4)+'" y="'+(y-3)+'" text-anchor="end">'+v+'°N</text>'});
     G.innerHTML=h})();
-  var cam=$("cam"),stl=$("stl"),hm=$("hm"),hml=$("hml"),mct=$("mct"),chapEl=$("chap"),cno=$("cno"),ch3=$("ch3"),cp=$("cp"),curCh=-1,camS=[300,206,1],Js=0;
-  function setCh(i){if(i===curCh)return;curCh=i;chapEl.classList.add("sw");setTimeout(function(){cno.textContent=CH[i].n;ch3.textContent=CH[i].t;cp.textContent=CH[i].p;chapEl.classList.remove("sw")},300)}
+  var aur=document.querySelector(".aurora"),cam=$("cam"),stl=$("stl"),hm=$("hm"),hml=$("hml"),mct=$("mct"),chapEl=$("chap"),cno=$("cno"),ch3=$("ch3"),cp=$("cp"),curCh=-1,camS=[300,206,1],Js=0;
+  function setTxt(key,no,t,pp){if(key===curCh)return;curCh=key;chapEl.classList.add("sw");setTimeout(function(){cno.innerHTML=no;ch3.textContent=t;cp.textContent=pp;chapEl.classList.remove("sw")},300)}
+  // paradas de la cámara: vista general, casa, cada lugar y vista general otra vez
+  var STOPS=[[300,206,1]].concat([[HOME[0],HOME[1],2.6]]).concat(P.map(function(d){return[d[1],d[2],3]})).concat([[300,206,1]]);
 
   var chips=$("chips"),badge=$("bwrap"),hero=$("hero"),frame=$("frame"),himg=$("himg"),nA=$("nA"),nB=$("nB"),over=$("over"),meta=$("meta"),yo=$("yo"),
       mapa=$("mapa"),ideas=$("ideas"),track=$("track"),cnt=$("cnt"),pbar=$("pbar"),cards=track.children,
@@ -558,25 +575,26 @@ footer .giant em{color:var(--acc-l)}
     for(var a=0;a<gal.length;a++){var rr=gal[a].parentNode.getBoundingClientRect(),c=(rr.top+rr.height/2-innerHeight/2)/innerHeight;
       gal[a].style.transform="scale(1.25) translateY("+(c*-10*(a%2?1.5:1))+"%)"}
 
-    /* mapa: la ruta se dibuja siguiendo el scroll, con suavizado */
+    /* mapa: la cámara vuela de lugar en lugar y se acerca a cada uno */
     var m=pr(mapa);
-    stl.setAttribute("stroke-dashoffset",1-io2(sg(m,0,.09)));
-    var hv=ez(sg(m,.05,.1));hm.style.opacity=hv;hml.style.opacity=hv;
-    var J=sg(m,.1,.88);Js=lerp(Js,J,.1);if(Math.abs(Js-J)<.0004)Js=J;
-    trip.style.strokeDashoffset=TL*(1-Js);
-    var tp=trip.getPointAtLength(TL*Js);trav.setAttribute("transform","translate("+tp.x+" "+tp.y+")");
-    trav.style.opacity=Js>.002&&Js<.998?1:0;
-    var seen=0,last=-1;pins.forEach(function(pn,i){if(Js>=pn.at-.002){seen++;last=i}});
-    var ci=last<0?0:pins[last].d[3];if(m>.93)ci=5;setCh(ci);
-    pins.forEach(function(pn,i){var on=i<=last,act=pn.d[3]===ci||ci===5;
-      pn.g.classList.toggle("on",on);pn.g.classList.toggle("cur",i===last&&ci!==5);
-      pn.t.classList.toggle("on",on);pn.t.classList.toggle("dim",on&&!act)});
-    mct.textContent=seen;
-    /* cámara: sigue al punto viajero; se aleja al inicio, en el último tramo y al final */
-    var zT=(ci>=1&&ci<=3)?(innerWidth<860?2.1:1.9):(ci===4?1.15:1),wf=(zT-1)/1.1;
-    var cxT=lerp(300,tp.x,Math.min(1,wf)),cyT=lerp(206,tp.y,Math.min(1,wf));
-    camS[0]=lerp(camS[0],cxT,.07);camS[1]=lerp(camS[1],cyT,.07);camS[2]=lerp(camS[2],zT,.05);
+    stl.setAttribute("stroke-dashoffset",1-io2(sg(m,0,.06)));
+    var hv=ez(sg(m,.03,.08));hm.style.opacity=hv;hml.style.opacity=hv;
+    var NSg=STOPS.length-1,J=sg(m,.04,.96)*NSg;Js=lerp(Js,J,.12);if(Math.abs(Js-J)<.001)Js=J;
+    var si=Math.min(Math.floor(Js),NSg-1),fr=Js-si,tv=io2(sg(fr,.5,1));
+    var A=STOPS[si],B=STOPS[si+1],dist=Math.hypot(B[0]-A[0],B[1]-A[1]);
+    var zz=lerp(A[2],B[2],tv)-Math.min(1.6,dist/110)*Math.sin(Math.PI*tv)*Math.min(A[2],B[2])*.45;
+    camS[0]=lerp(A[0],B[0],tv);camS[1]=lerp(A[1],B[1],tv);camS[2]=Math.max(1,zz);
+    var here=Math.round(Js),pi=here-2;
+    pins.forEach(function(pn,i){var on=here>NSg-1||i<=pi;
+      pn.g.classList.toggle("on",on);pn.g.classList.toggle("cur",i===pi);
+      pn.t.classList.toggle("on",on&&i!==pi);pn.t.classList.toggle("cur",i===pi);pn.t.classList.remove("dim")});
+    mct.textContent=here>=NSg?15:Math.max(0,Math.min(15,pi+1));
+    if(here===0)setTxt("o",'00','Oaxaca','Desde mi casa en el Distrito 13 he caminado buena parte del estado.');
+    else if(here===1)setTxt("h",'✦','Casa','San Martín Mexicapan · Distrito 13, Oaxaca de Juárez.');
+    else if(pi>=0&&pi<15)setTxt("p"+pi,(pi<9?'0':'')+(pi+1)+' <small>/ 15</small>',P[pi][0],REG[P[pi][3]]);
+    else setTxt("f",'✦','7 de 8 regiones','15 lugares recorridos, escuchando a la gente en cada uno.');
     var sc=camS[2];trip.style.strokeWidth=.9/sc;stl.style.strokeWidth=.8/sc;$("sky").setAttribute("transform","translate("+((300-camS[0])*.06)+" "+((206-camS[1])*.06)+")");cam.setAttribute("transform","translate("+(300-camS[0]*sc)+" "+(206-camS[1]*sc)+") scale("+sc+")");
+    aur.style.transform="translateX("+((camS[0]-300)*-.08)+"px)";
 
     /* ideas */
     var h=pr(ideas),mx3=track.scrollWidth-innerWidth+60;
