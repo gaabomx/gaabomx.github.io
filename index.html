@@ -68,14 +68,6 @@ em{font-style:normal}
 .top .ln:hover{background:currentColor}
 .top .ln:hover span{color:var(--bg)}
 .top.inv .ln:hover span{color:var(--ink)}
-/* música */
-.tr{display:flex;align-items:center;gap:10px}
-.snd{width:40px;height:40px;border-radius:50%;border:1px solid currentColor;background:none;color:inherit;display:grid;place-items:center;cursor:pointer;padding:0}
-.snd span{display:flex;align-items:flex-end;gap:2px;height:14px}
-.snd i{width:2px;height:3px;background:currentColor;border-radius:1px;transition:height .3s}
-.snd.on i{animation:eq 1s ease-in-out infinite}
-.snd.on i:nth-child(2){animation-delay:-.4s}.snd.on i:nth-child(3){animation-delay:-.7s}.snd.on i:nth-child(4){animation-delay:-.2s}
-@keyframes eq{0%,100%{height:3px}50%{height:14px}}
 .bar{position:fixed;left:0;top:0;height:2px;width:100%;z-index:85;background:var(--acc);transform-origin:0;transform:scaleX(0)}
 
 /* revelado por líneas */
@@ -175,7 +167,7 @@ em{font-style:normal}
 .gal figcaption{font:500 12px/1 var(--sans);color:var(--mute);margin-top:12px;display:flex;justify-content:space-between}
 
 /* 6 · mapa */
-#mapa{height:560vh;background:var(--ink);color:var(--cream)}
+#mapa{height:560vh;background:radial-gradient(120% 80% at 50% 40%,#17151f 0%,#0b0a0d 70%);color:var(--cream)}
 #mapa .stick{display:grid;grid-template-rows:auto 1fr auto;padding:calc(env(safe-area-inset-top,0px) + 78px) 22px calc(env(safe-area-inset-bottom,0px) + 26px)}
 .mh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
 .mh .serif{font-size:clamp(30px,8vw,90px)}
@@ -186,26 +178,29 @@ em{font-style:normal}
 .mapbox svg{width:100%;height:100%;max-height:62svh;overflow:hidden}
 .mapbox svg{-webkit-mask-image:radial-gradient(ellipse 54% 54% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 54% 54% at 50% 50%,#000 62%,transparent 100%)}
 #cam{will-change:transform}
-.grat line{stroke:rgba(243,237,228,.07);stroke-width:.6;vector-effect:non-scaling-stroke}
-.grat text{font:500 7px var(--sans);fill:rgba(243,237,228,.32);letter-spacing:.08em}
-.st-f{fill:#1d1a17}
-.st-l{fill:none;stroke:rgba(243,237,228,.75);stroke-width:1;stroke-linejoin:round}
-.trip{fill:none;stroke:var(--acc-l);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.trip-ghost{fill:none;stroke:rgba(243,237,228,.13);stroke-width:1;stroke-dasharray:2 4;vector-effect:non-scaling-stroke}
-.pn{opacity:0;transition:opacity .6s var(--e)}
+.grat{display:none}
+.sky circle{fill:#fff;animation:tw var(--d,3s) ease-in-out infinite;animation-delay:var(--o,0s)}
+@keyframes tw{0%,100%{opacity:var(--a,.5)}50%{opacity:calc(var(--a,.5)*.2)}}
+.st-f{fill:rgba(255,255,255,.015)}
+.st-l{fill:none;stroke:rgba(255,255,255,.36);stroke-width:.8;stroke-linejoin:round}
+.trip{fill:none;stroke:rgba(255,255,255,.75);stroke-width:.9;stroke-linecap:round;stroke-linejoin:round}
+.trip-ghost{display:none}
+.pn{opacity:0;transition:opacity .8s var(--e)}
 .pn.on{opacity:1}
-.pn .c{fill:var(--cream);transform-box:fill-box;transform-origin:center;transform:scale(.2);transition:transform .9s var(--e),fill .6s}
-.pn.on .c{transform:scale(1)}
-.pn.cur .c{fill:var(--acc-l)}
-.pn .r{fill:none;stroke:var(--acc-l);stroke-width:.8;opacity:0;transition:opacity .6s;vector-effect:non-scaling-stroke}
-.pn.cur .r{opacity:.9}
-.pl{font:500 8.5px/1 var(--sans);fill:var(--cream);letter-spacing:.02em;opacity:0;transition:opacity .7s var(--e)}
-.pl.on{opacity:1}.pl.dim{opacity:.38}
-.hm .c{fill:var(--ink);stroke:var(--cream);stroke-width:1.2;vector-effect:non-scaling-stroke}
-.hml{font:600 7.5px/1 var(--sans);fill:var(--cream);letter-spacing:.14em}
-.trav .h{fill:var(--acc-l);opacity:.18}
-.trav .c{fill:var(--acc-l);stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
-.ocean{font:italic 400 9px var(--sans);fill:rgba(243,237,228,.35);letter-spacing:.3em;text-transform:uppercase}
+.pn .gl{fill:#fff;opacity:.35;filter:url(#starglow)}
+.pn .c{fill:#fff;transform-box:fill-box;transform-origin:center;transform:scale(.2);transition:transform 1s var(--e)}
+.pn.on .c{transform:scale(1);animation:tw2 2.8s ease-in-out infinite;animation-delay:var(--o,0s)}
+@keyframes tw2{0%,100%{opacity:1}50%{opacity:.55}}
+.pn .fx{fill:#fff;opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.3) rotate(0);transition:opacity .6s,transform 1.2s var(--e)}
+.pn.cur .fx{opacity:.95;transform:scale(1) rotate(45deg)}
+.pn .r{display:none}
+.pl{font:500 7.5px/1 var(--sans);fill:#fff;letter-spacing:.12em;text-transform:uppercase;opacity:0;transition:opacity .8s var(--e)}
+.pl.on{opacity:.85}.pl.dim{opacity:.35}
+.hm .c{fill:#fff;stroke:none}
+.hml{font:600 7px/1 var(--sans);fill:#fff;letter-spacing:.24em;opacity:.9}
+.trav .h{fill:#fff;opacity:.25;filter:url(#starglow)}
+.trav .c{fill:#fff;stroke:none}
+.ocean{font:400 7.5px var(--sans);fill:rgba(255,255,255,.3);letter-spacing:.4em;text-transform:uppercase}
 .mapnote{position:absolute;left:0;bottom:2px;font:500 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(243,237,228,.4)}
 .mapn{position:absolute;right:2px;top:4px;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 10px/1 var(--sans);color:rgba(243,237,228,.55)}
 .mapn i{width:1px;height:16px;background:currentColor}
@@ -308,8 +303,7 @@ footer .giant em{color:var(--acc-l)}
 
 <header class="top" id="top">
   <a class="mk" href="#hero">Á. Velásquez</a>
-  <div class="tr"><button class="snd" id="snd" type="button" aria-label="Activar música" aria-pressed="false"><span><i></i><i></i><i></i><i></i></span></button>
-  <a class="ln" href="mensaje"><span>Escríbeme</span></a></div>
+  <a class="ln" href="mensaje"><span>Escríbeme</span></a>
 </header>
 
 <!-- 1 -->
@@ -364,6 +358,8 @@ footer .giant em{color:var(--acc-l)}
     <div class="mapbox">
       <svg viewBox="0 0 600 412" role="img" aria-labelledby="mt">
         <title id="mt">Mapa de Oaxaca con los 15 lugares que Ángel ha recorrido</title>
+        <defs><filter id="starglow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>
+        <g class="sky" id="sky"></g>
         <g id="cam">
           <g class="grat" id="grat"></g>
           <path class="st-f" d="M580.0,205.2 L578.4,209.7 L578.9,214.1 L578.5,219.3 L574.9,224.2 L572.5,236.7 L571.1,241.0 L567.3,245.2 L557.8,252.4 L555.2,257.6 L554.5,260.9 L546.5,283.9 L546.1,288.0 L550.9,297.4 L552.1,302.1 L549.6,309.1 L550.3,321.4 L548.2,321.4 L544.8,324.2 L540.9,325.7 L536.1,323.3 L532.6,323.6 L529.9,321.8 L528.9,319.4 L524.7,319.5 L523.0,314.8 L520.4,312.2 L515.1,314.1 L515.2,318.9 L512.1,319.1 L511.9,322.1 L517.3,326.8 L524.2,328.3 L526.7,327.1 L534.2,328.9 L538.2,328.3 L545.6,332.8 L545.5,334.2 L549.1,337.4 L552.8,339.4 L552.0,342.5 L543.5,338.1 L529.5,332.4 L515.4,328.1 L507.2,326.2 L498.1,324.7 L480.9,322.7 L479.2,319.6 L485.7,318.1 L490.0,316.2 L493.6,313.0 L495.5,307.6 L490.7,304.9 L484.1,303.5 L477.9,307.9 L476.1,311.6 L471.5,311.8 L470.2,314.8 L467.3,312.2 L470.8,310.4 L472.5,307.6 L469.4,305.9 L467.3,303.2 L468.4,300.2 L464.7,298.1 L464.5,296.0 L461.8,295.1 L459.0,296.4 L453.8,297.2 L450.7,301.2 L449.5,306.1 L447.6,308.0 L441.6,307.9 L438.8,311.6 L437.2,311.8 L438.2,316.0 L435.3,316.3 L433.2,320.1 L440.2,321.0 L455.2,319.8 L463.9,320.1 L467.0,322.2 L455.8,322.9 L436.8,326.2 L427.9,325.4 L427.2,328.3 L423.5,327.9 L421.6,329.1 L417.5,329.1 L415.2,331.4 L412.2,331.4 L411.5,336.2 L405.3,337.8 L401.8,340.5 L400.2,343.0 L401.2,346.8 L394.6,349.0 L393.8,351.6 L389.7,352.0 L386.4,350.7 L385.9,353.5 L383.1,354.0 L376.5,353.5 L375.9,355.8 L372.9,356.2 L371.5,358.1 L366.2,360.1 L360.0,360.6 L354.5,361.7 L350.7,363.5 L348.4,365.8 L339.9,367.8 L338.9,368.9 L330.0,370.7 L329.5,372.0 L325.1,373.0 L322.3,375.1 L317.0,376.8 L317.0,378.1 L310.0,380.0 L305.1,384.9 L296.8,388.6 L285.2,388.7 L275.6,387.2 L273.0,387.8 L266.6,391.9 L261.1,391.0 L259.1,391.8 L251.1,388.7 L242.2,384.6 L237.0,383.4 L223.0,381.7 L215.6,377.1 L210.2,374.8 L204.0,373.4 L200.3,370.8 L199.1,367.1 L193.6,365.6 L189.7,362.3 L181.1,358.8 L173.3,356.8 L165.5,355.9 L162.0,357.0 L155.8,356.5 L147.0,354.5 L143.2,353.0 L139.7,353.9 L132.2,352.2 L127.4,352.0 L125.3,353.8 L113.7,352.0 L104.9,346.8 L94.7,339.1 L86.5,334.0 L72.6,326.2 L64.2,322.7 L60.6,320.0 L52.2,317.8 L38.3,315.9 L31.6,314.1 L20.0,309.3 L26.2,304.0 L32.6,300.1 L42.2,292.2 L44.0,286.9 L44.4,282.4 L47.3,279.0 L55.3,274.2 L64.0,265.2 L64.9,258.6 L69.3,255.4 L72.4,255.6 L75.2,254.4 L79.5,249.9 L81.6,246.9 L83.9,236.1 L82.2,228.6 L80.1,226.0 L74.6,224.8 L73.3,222.0 L73.8,212.8 L71.7,207.2 L70.3,206.2 L60.7,203.5 L58.1,201.0 L58.9,191.1 L63.3,187.1 L62.0,181.8 L60.4,165.1 L57.9,157.7 L49.0,141.8 L47.4,136.1 L48.2,129.3 L52.5,117.2 L56.5,110.4 L62.2,103.7 L68.2,100.2 L72.1,97.2 L79.6,95.5 L86.7,96.0 L96.1,95.5 L100.7,94.3 L103.1,92.6 L105.2,93.1 L108.5,96.5 L113.5,100.4 L119.2,102.1 L122.6,101.1 L131.1,93.3 L130.8,91.2 L123.1,86.2 L119.5,83.4 L117.4,79.7 L121.4,71.5 L124.8,63.5 L127.1,59.1 L134.6,55.8 L142.2,54.8 L144.5,56.5 L145.6,61.1 L145.1,63.3 L138.7,67.6 L139.2,69.5 L145.5,74.1 L149.0,79.2 L150.8,85.1 L155.9,92.7 L157.6,100.6 L159.8,103.7 L161.6,103.9 L165.7,99.8 L170.0,90.8 L179.0,80.5 L182.5,78.5 L188.9,77.1 L196.8,78.3 L206.7,81.3 L217.1,72.7 L223.7,68.4 L229.2,66.6 L235.1,66.0 L239.3,57.8 L242.0,55.2 L244.2,49.5 L248.1,45.5 L249.5,44.1 L253.7,35.1 L255.2,30.5 L252.8,27.0 L253.0,22.9 L256.1,20.0 L261.6,25.5 L266.4,27.2 L263.7,33.2 L265.1,36.4 L266.7,44.5 L266.5,46.3 L269.6,50.6 L274.6,55.0 L279.0,58.0 L281.0,58.4 L285.2,56.2 L291.9,60.0 L296.7,69.0 L300.3,68.6 L303.3,69.5 L300.5,72.3 L304.1,75.4 L308.4,74.5 L313.2,71.5 L315.9,71.7 L322.7,74.2 L328.2,73.3 L332.3,75.1 L337.9,75.6 L340.4,77.7 L341.8,80.5 L342.8,86.8 L345.2,95.8 L344.1,101.8 L340.3,107.1 L335.5,119.4 L332.1,122.7 L333.7,126.1 L332.9,131.7 L338.5,142.2 L341.3,150.4 L343.3,152.9 L352.6,155.7 L358.6,152.5 L365.5,153.2 L372.3,151.8 L386.7,141.7 L391.5,140.1 L397.2,139.6 L404.2,137.3 L410.0,132.1 L412.0,132.4 L418.6,136.4 L417.7,139.7 L410.6,142.8 L409.0,145.3 L409.5,148.3 L418.6,160.4 L420.8,164.0 L429.4,173.1 L439.4,179.8 L442.0,182.7 L442.0,187.5 L445.0,190.2 L442.6,196.2 L443.5,196.8 L472.1,198.7 L494.5,200.0 L546.9,203.3 L580.0,205.2 Z"/>
@@ -372,7 +368,7 @@ footer .giant em{color:var(--acc-l)}
           <path class="trip-ghost" id="ghost"/>
           <path class="trip" id="trip"/>
           <g id="pins"></g>
-          <g class="hm" id="hm" transform="translate(239 216.7)" style="opacity:0"><rect class="c" x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)"/></g>
+          <g class="hm" id="hm" transform="translate(239 216.7)" style="opacity:0"><circle r="5" fill="#fff" opacity=".35" filter="url(#starglow)"/><path class="c" d="M0-6 L1.1-1.1 6 0 1.1 1.1 0 6-1.1 1.1-6 0-1.1-1.1Z"/></g>
           <text class="hml" id="hml" x="246" y="228" style="opacity:0">CASA</text>
           <g class="trav" id="trav" style="opacity:0"><circle class="h" r="9"/><circle class="c" r="3.4"/></g>
         </g>
@@ -425,27 +421,17 @@ footer .giant em{color:var(--acc-l)}
 </footer>
 
 <script>
-/* Música de fondo en bucle. Los navegadores no dejan sonar audio hasta que la persona toca la pantalla,
-   así que empieza con el primer toque, clic o tecla. El botón de arriba la pausa o la vuelve a poner. */
+/* Música de fondo en bucle. Intenta sonar sola al abrir; si el navegador lo bloquea
+   (Instagram, Safari y casi todos los celulares lo hacen), empieza con el primer toque o deslizamiento. */
 (function(){
-  var a=document.getElementById("bgm"),b=document.getElementById("snd"),quiere=true,fadeT=null;
-  try{ if(localStorage.getItem("musica")==="no") quiere=false; }catch(e){}
+  var a=document.getElementById("bgm"),ok=false,fadeT=null,ev=["touchstart","touchend","pointerdown","click","keydown"];
   a.volume=0;
-  function marca(on){b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?"Pausar música":"Activar música")}
   function sube(){clearInterval(fadeT);fadeT=setInterval(function(){a.volume=Math.min(.55,a.volume+.03);if(a.volume>=.55)clearInterval(fadeT)},90)}
-  function play(){var pr=a.play();if(pr&&pr.then)pr.then(function(){marca(true);sube()}).catch(function(){marca(false)});else{marca(true);sube()}}
-  function stop(){clearInterval(fadeT);a.pause();marca(false)}
-  function primero(e){
-    if(e&&e.target&&e.target.closest&&e.target.closest("#snd"))return;
-    ["pointerdown","touchend","keydown"].forEach(function(t){removeEventListener(t,primero,true)});
-    if(quiere)play();
-  }
-  ["pointerdown","touchend","keydown"].forEach(function(t){addEventListener(t,primero,true)});
-  b.addEventListener("click",function(){
-    if(a.paused){quiere=true;try{localStorage.removeItem("musica")}catch(e){}play()}
-    else{quiere=false;try{localStorage.setItem("musica","no")}catch(e){}stop()}
-  });
-  document.addEventListener("visibilitychange",function(){ if(document.hidden){a.pause()} else if(quiere&&b.classList.contains("on")){a.play().catch(function(){})} });
+  function quita(){ev.forEach(function(t){removeEventListener(t,intenta,true)})}
+  function intenta(){if(ok)return;var pr=a.play();if(pr&&pr.then)pr.then(function(){ok=true;quita();sube()}).catch(function(){});else{ok=true;quita();sube()}}
+  ev.forEach(function(t){addEventListener(t,intenta,{capture:true,passive:true})});
+  intenta();
+  document.addEventListener("visibilitychange",function(){if(!ok)return;document.hidden?a.pause():a.play().catch(function(){})});
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
@@ -507,8 +493,7 @@ footer .giant em{color:var(--acc-l)}
   var NS="http://www.w3.org/2000/svg",PG=$("pins"),pins=[],trip=$("trip"),ghost=$("ghost"),trav=$("trav");
   // curva suave que pasa por todos los puntos (Catmull-Rom)
   var K=[HOME].concat(P.map(function(d){return[d[1],d[2]]})),dS="M"+K[0][0]+" "+K[0][1];
-  for(var q0=0;q0<K.length-1;q0++){var a0=K[q0-1]||K[q0],a1=K[q0],a2=K[q0+1],a3=K[q0+2]||a2,tt=.18/ .5*.5;
-    dS+=" C"+(a1[0]+(a2[0]-a0[0])/6)+" "+(a1[1]+(a2[1]-a0[1])/6)+" "+(a2[0]-(a3[0]-a1[0])/6)+" "+(a2[1]-(a3[1]-a1[1])/6)+" "+a2[0]+" "+a2[1]}
+  for(var q0=1;q0<K.length;q0++) dS+=" L"+K[q0][0]+" "+K[q0][1];
   trip.setAttribute("d",dS);ghost.setAttribute("d",dS);
   var TL=trip.getTotalLength();trip.style.strokeDasharray=TL;trip.style.strokeDashoffset=TL;
   // posición de cada lugar a lo largo de la ruta
@@ -518,12 +503,16 @@ footer .giant em{color:var(--acc-l)}
     var best=from,bd=1e9;for(var s1=from;s1<=NSM;s1++){var dd=Math.hypot(SMP[s1][0]-d[1],SMP[s1][1]-d[2]);if(dd<bd){bd=dd;best=s1}if(dd<.6)break}
     from=best;
     var g=document.createElementNS(NS,"g");g.setAttribute("class","pn");g.setAttribute("transform","translate("+d[1]+" "+d[2]+")");
-    g.innerHTML='<circle class="r" r="6"/><circle class="c" r="2.6"/>';PG.appendChild(g);
+    g.style.setProperty('--o',(-Math.random()*3).toFixed(2)+'s');g.innerHTML='<circle class="gl" r="4"/><path class="fx" d="M0-9 L.8-.8 9 0 .8.8 0 9-.8.8-9 0-.8-.8Z"/><circle class="c" r="1.7"/>';PG.appendChild(g);
     var t=document.createElementNS(NS,"text");t.setAttribute("class","pl");t.textContent=d[0];
     var o={e:[6,3,"start"],w:[-6,3,"end"],s:[0,11,"middle"],n:[0,-7,"middle"]}[d[4]];
     t.setAttribute("x",d[1]+o[0]);t.setAttribute("y",d[2]+o[1]);t.setAttribute("text-anchor",o[2]);PG.appendChild(t);
     pins.push({d:d,at:best/NSM,g:g,t:t});
   });
+  // cielo estrellado de fondo
+  (function(){var S=$("sky"),h="",rnd=function(a,b){return a+Math.random()*(b-a)};
+    for(var i=0;i<190;i++){var a=rnd(.25,.9);h+='<circle cx="'+rnd(0,600).toFixed(1)+'" cy="'+rnd(0,412).toFixed(1)+'" r="'+rnd(.25,.9).toFixed(2)+'" style="--a:'+a.toFixed(2)+';--d:'+rnd(2,6).toFixed(1)+'s;--o:-'+rnd(0,6).toFixed(1)+'s;opacity:'+a.toFixed(2)+'"/>'}
+    S.innerHTML=h})();
   // cuadrícula de coordenadas (aprox. a partir del contorno del estado)
   (function(){var b=$("stl").getBBox(),G=$("grat"),lon=function(v){return b.x+(v+98.55)/(4.68)*b.width},lat=function(v){return b.y+(18.67-v)/3.02*b.height},h="";
     [-98,-97,-96,-95,-94].forEach(function(v){var x=lon(v);h+='<line x1="'+x+'" y1="-60" x2="'+x+'" y2="470"/><text x="'+(x+3)+'" y="'+(b.y-6)+'">'+(-v)+'°O</text>'});
@@ -587,7 +576,7 @@ footer .giant em{color:var(--acc-l)}
     var zT=(ci>=1&&ci<=3)?(innerWidth<860?2.1:1.9):(ci===4?1.15:1),wf=(zT-1)/1.1;
     var cxT=lerp(300,tp.x,Math.min(1,wf)),cyT=lerp(206,tp.y,Math.min(1,wf));
     camS[0]=lerp(camS[0],cxT,.07);camS[1]=lerp(camS[1],cyT,.07);camS[2]=lerp(camS[2],zT,.05);
-    var sc=camS[2];trip.style.strokeWidth=1.7/sc;stl.style.strokeWidth=1/sc;cam.setAttribute("transform","translate("+(300-camS[0]*sc)+" "+(206-camS[1]*sc)+") scale("+sc+")");
+    var sc=camS[2];trip.style.strokeWidth=.9/sc;stl.style.strokeWidth=.8/sc;$("sky").setAttribute("transform","translate("+((300-camS[0])*.06)+" "+((206-camS[1])*.06)+")");cam.setAttribute("transform","translate("+(300-camS[0]*sc)+" "+(206-camS[1]*sc)+") scale("+sc+")");
 
     /* ideas */
     var h=pr(ideas),mx3=track.scrollWidth-innerWidth+60;
