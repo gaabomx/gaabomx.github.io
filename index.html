@@ -414,8 +414,7 @@ footer .giant em{color:var(--acc-l)}
       <span class="mapn" aria-hidden="true">N<i></i></span>
       
     </div>
-    <div class="cont" id="cont" aria-hidden="true">Desliza para continuar <span>↓</span></div>
-    <div class="chap" id="chap"><span class="no" id="cno">00</span><h3 id="ch3">Oaxaca</h3><p id="cp">Desde Oaxaca de Juárez he caminado buena parte del estado.</p></div>
+        <div class="chap" id="chap"><span class="no" id="cno">00</span><h3 id="ch3">Oaxaca</h3><p id="cp">Desde Oaxaca de Juárez he caminado buena parte del estado.</p></div>
   </div>
 </section>
 
@@ -533,6 +532,9 @@ footer .giant em{color:var(--acc-l)}
     {n:"03",t:"El Istmo",p:"Salina Cruz, Tehuantepec, Juchitán, Ixtepec y Matías Romero."},
     {n:"04",t:"Papaloapan y Mixteca",p:"Tuxtepec y Tlaxiaco, en los extremos del estado."},
     {n:"✦",t:"7 de 8 regiones",p:"15 lugares recorridos, escuchando a la gente en cada uno."}];
+  var TAGSIDE={"Etla":"w","Huitzo":"n","Ixtlán de Juárez":"e","Guelatao":"none","Miahuatlán":"e","Puerto Escondido":"n","Pochutla":"s","Huatulco":"e",
+    "Salina Cruz":"w","Tehuantepec":"w","Juchitán":"e","Ixtepec":"e","Matías Romero":"e","Tuxtepec":"e","Tlaxiaco":"w"};
+  function TAGTXT(nm){return nm==="Ixtlán de Juárez"?"Ixtlán · Guelatao":nm}
   var NS="http://www.w3.org/2000/svg",PG=$("pins"),pins=[],trip=$("trip"),ghost=$("ghost"),trav=$("trav");
   // curva suave que pasa por todos los puntos (Catmull-Rom)
   var K=[HOME].concat(P.map(function(d){return[d[1],d[2]]})),dS="M"+K[0][0]+" "+K[0][1];
@@ -546,11 +548,16 @@ footer .giant em{color:var(--acc-l)}
     var best=from,bd=1e9;for(var s1=from;s1<=NSM;s1++){var dd=Math.hypot(SMP[s1][0]-d[1],SMP[s1][1]-d[2]);if(dd<bd){bd=dd;best=s1}if(dd<.6)break}
     from=best;
     var g=document.createElementNS(NS,"g");g.setAttribute("class","pn");g.setAttribute("transform","translate("+d[1]+" "+d[2]+")");
-    g.innerHTML='<circle class="halo" r="4.6"/><g class="mk"><circle class="dot" r="4.6"/><text class="num">'+String(pins.length+1).padStart(2,"0")+'</text></g><g class="tag"><rect x="9" y="-5" height="10" rx="5"/><text x="14.5" y="0">'+d[0].toUpperCase()+'</text></g>';PG.appendChild(g);
+    g.innerHTML='<circle class="halo" r="4.6"/><g class="mk"><circle class="dot" r="4.6"/><text class="num">'+String(pins.length+1).padStart(2,"0")+'</text></g><g class="tag"><rect height="10" rx="5"/><text y="0">'+TAGTXT(d[0]).toUpperCase()+'</text></g>';PG.appendChild(g);
     var t=document.createElementNS(NS,"text");t.setAttribute("class","pl");t.textContent=d[0];
     var o={e:[6,3,"start"],w:[-6,3,"end"],s:[0,11,"middle"],n:[0,-7,"middle"]}[d[4]];
     t.setAttribute("x",d[1]+o[0]);t.setAttribute("y",d[2]+o[1]);t.setAttribute("text-anchor",o[2]);PG.appendChild(t);
-    pins.push({d:d,at:best/NSM,g:g,t:t});var tx=g.querySelector(".tag text"),rc=g.querySelector(".tag rect");requestAnimationFrame(function(){rc.setAttribute("width",tx.getComputedTextLength()+11)});
+    pins.push({d:d,at:best/NSM,g:g,t:t});var tx=g.querySelector(".tag text"),rc=g.querySelector(".tag rect");(function(side,tx,rc){requestAnimationFrame(function(){var w=tx.getComputedTextLength()+11;rc.setAttribute("width",w);
+      if(side==="none"){rc.parentNode.style.display="none";return}
+      if(side==="w"){rc.setAttribute("x",-9-w);rc.setAttribute("y",-5);tx.setAttribute("x",-9-w+5.5)}
+      else if(side==="n"){rc.setAttribute("x",-w/2);rc.setAttribute("y",-18);tx.setAttribute("x",-w/2+5.5);tx.setAttribute("y",-13)}
+      else if(side==="s"){rc.setAttribute("x",-w/2);rc.setAttribute("y",8);tx.setAttribute("x",-w/2+5.5);tx.setAttribute("y",13)}
+      else{rc.setAttribute("x",9);rc.setAttribute("y",-5);tx.setAttribute("x",14.5)}})})(TAGSIDE[d[0]]||"e",tx,rc);
   });
   // cielo estrellado de fondo
   (function(){var S=$("sky"),h="",rnd=function(a,b){return a+Math.random()*(b-a)};
@@ -578,6 +585,14 @@ footer .giant em{color:var(--acc-l)}
     var head=document.createElementNS(NS,"circle");head.setAttribute("class","rhead");head.setAttribute("r","2");RG.appendChild(head);
     tripEls.push({ids:ids,el:el,len:len,at:at,head:head});
   });
+  var RSEG=3600,regSkip=0,RG5=[
+    {no:'01',t:'Valles y Sierras',p:'Etla, Huitzo, Ixtlán de Juárez, Guelatao y Miahuatlán.',ids:[0,1,2,3,4],cam:[245,238,2.1]},
+    {no:'02',t:'La Costa',p:'Puerto Escondido, Pochutla y Huatulco.',ids:[5,6,7],cam:[255,370,2.3]},
+    {no:'03',t:'El Istmo',p:'Salina Cruz, Tehuantepec, Juchitán, Ixtepec y Matías Romero.',ids:[8,9,10,11,12],cam:[428,286,2.3]},
+    {no:'04',t:'Papaloapan y Mixteca',p:'Tuxtepec y Tlaxiaco, en los extremos del estado.',ids:[13,14],cam:[218,140,1.35]},
+    {no:'✦',t:'7 de 8 regiones',p:'15 lugares recorridos, escuchando a la gente en cada uno.',ids:[],cam:[300,206,1]}];
+  /* tocar el mapa salta a la siguiente región */
+  document.querySelector(".mapbox").addEventListener("click",function(){if(mapT<3000)return;var tR=mapT-3000+regSkip;regSkip+=RSEG-(tR%RSEG)});
   var STOPS=[[300,206,1]].concat([[HOME[0],HOME[1],2.6]]).concat(P.map(function(d){return[d[1],d[2],innerWidth<860?3.6:3.2]})).concat([[300,206,1]]);
 
   var chips=$("chips"),badge=$("bwrap"),hero=$("hero"),frame=$("frame"),himg=$("himg"),nA=$("nA"),nB=$("nB"),over=$("over"),meta=$("meta"),yo=$("yo"),
@@ -617,51 +632,34 @@ footer .giant em{color:var(--acc-l)}
     for(var a=0;a<gal.length;a++){var rr=gal[a].parentNode.getBoundingClientRect(),c=(rr.top+rr.height/2-innerHeight/2)/innerHeight;
       gal[a].style.transform="scale(1.25) translateY("+(c*-10*(a%2?1.5:1))+"%)"}
 
-    /* mapa a pantalla completa: al llegar se fija y no deja salir hasta terminar el recorrido */
-    var mrr=mapa.getBoundingClientRect();
-    if(!locked&&!mapDone&&!reduce&&mrr.top<innerHeight*.35&&mrr.top>-innerHeight*.35){
-      locked=true;mapT=0;mapLast=performance.now();document.documentElement.classList.add("lock");
-      if(lenis)lenis.stop();scrollTo(0,mapa.getBoundingClientRect().top+scrollY);}
-    if(locked){top.classList.add("hide");bar.style.opacity=0;var dy2=mapa.getBoundingClientRect().top;if(Math.abs(dy2)>1)scrollTo(0,dy2+scrollY)}
-    else bar.style.opacity="";
-    /* mapa: recorrido automático; se aleja, viaja y se vuelve a enfocar en cada lugar */
-    var mr=mapa.getBoundingClientRect(),vis=mr.top<innerHeight*.6&&mr.bottom>innerHeight*.4;
+    /* mapa: entrada (se dibujan las rutas a la vez) y luego paseo suave por regiones. No bloquea el scroll. */
+    var mr=mapa.getBoundingClientRect(),vis=mr.top<innerHeight*.75&&mr.bottom>innerHeight*.25;
     if(vis&&!mapOn){mapOn=true;mapLast=performance.now()}
     if(!vis)mapOn=false;
     if(mapOn){var nw=performance.now();mapT+=Math.min(nw-mapLast,250);mapLast=nw}
-    var HOLD=400,OUT=240,WIDE=40,IN=320,FIRST=600,LAST=2200,NSg=STOPS.length-1,CYC=HOLD+OUT+WIDE+IN;
-    var W=STOPS[0],tl=mapT,si,tv,cv,tgt=-1,kp=0,allDone=false;                                   // W = vista de todo Oaxaca
-    if(tl<FIRST){cv=W.slice();si=0;tv=0}
-    else{tl-=FIRST;si=Math.floor(tl/CYC);var rem=tl-si*CYC;
-      if(si>=NSg-1){si=NSg-1;var t2=tl-(NSg-1)*CYC;tv=1;
-        var Z=STOPS[NSg-1],k=io2(Math.min(1,t2/OUT));cv=[lerp(Z[0],W[0],k),lerp(Z[1],W[1],k),lerp(Z[2],1,k)];allDone=true;if(locked&&t2>OUT+500){locked=false;mapDone=true;document.documentElement.classList.remove("lock");if(lenis)lenis.start();top.classList.remove("hide");$("cont").classList.add("on")}if(t2>OUT+LAST)mapT=0}
-      else{var A=si===0?W:STOPS[si],B=STOPS[si+1];
-        if(si===0){var k0=io2(Math.min(1,rem/IN));cv=[lerp(W[0],B[0],k0),lerp(W[1],B[1],k0),lerp(1,B[2],k0)];tv=rem<IN*.8?0:1}
-        else if(rem<HOLD){cv=A.slice();tv=0;tgt=si-1;kp=0}
-        else if(rem<HOLD+OUT){tgt=si-1;kp=io2(sg(rem,HOLD,CYC));var k1=io2((rem-HOLD)/OUT);cv=[lerp(A[0],W[0],k1),lerp(A[1],W[1],k1),lerp(A[2],1,k1)];tv=0}
-        else if(rem<HOLD+OUT+WIDE){cv=W.slice();tv=.5;tgt=si-1;kp=io2(sg(rem,HOLD,CYC))}
-        else{tgt=si-1;kp=io2(sg(rem,HOLD,CYC));var k2=io2((rem-HOLD-OUT-WIDE)/IN);cv=[lerp(W[0],B[0],k2),lerp(W[1],B[1],k2),lerp(1,B[2],k2)];tv=k2>.8?1:.5}}}
-    camS[0]=cv[0];camS[1]=cv[1];camS[2]=Math.max(1,cv[2]);
-    var here=(si===0&&tv===0)?(mapT<FIRST?0:0):(tv===1?si+1:si),pi=here-2;if(si>=NSg-1&&mapT>FIRST+(NSg-1)*CYC)here=NSg,pi=NSg-2;
-    stl.setAttribute("stroke-dashoffset",1-io2(Math.min(1,mapT/1200)));
-    var hv=Math.min(1,mapT/1000);hm.style.opacity=hv;hml.style.opacity=hv;hm.setAttribute("transform","translate(239 216.7) scale("+(1.8/Math.sqrt(camS[2]))+")");hml.setAttribute("font-size",(7*1.6/Math.sqrt(camS[2])).toFixed(2));hml.setAttribute("x",239+9/Math.sqrt(camS[2]));hml.setAttribute("y",216.7+3/Math.sqrt(camS[2]));
-    pins.forEach(function(pn,i){var on=here>=NSg||i<=pi;
-      pn.g.classList.toggle("on",on);pn.g.classList.toggle("cur",i===pi&&here<NSg)});
-    mct.textContent=here>=NSg?15:Math.max(0,Math.min(15,pi+1));
-    if(here===0)setTxt("o",'00','Oaxaca','Desde Oaxaca de Juárez he caminado buena parte del estado.');
-    else if(here===1)setTxt("h",'✦','Oaxaca de Juárez','San Martín Mexicapan · Distrito 13.');
-    else if(pi>=0&&pi<15&&here<NSg)setTxt("p"+pi,(pi<9?'0':'')+(pi+1)+' <small>/ 15</small>',P[pi][0],REG[P[pi][3]]);
-    else setTxt("f",'✦','7 de 8 regiones','15 lugares recorridos, escuchando a la gente en cada uno.');
-    var sc=camS[2];trip.style.strokeWidth=.9/sc;
+    var INTRO=3000,g=io2(sg(mapT,900,2900)),cv,reg=-1,W=[300,206,1];
+    if(mapT<INTRO){cv=W.slice()}
+    else{
+      var tR=mapT-INTRO+regSkip,seg=Math.floor(tR/RSEG),rr=tR-seg*RSEG,ri=seg%RG5.length,prv=seg===0?W:RG5[(seg-1)%RG5.length].cam,to=RG5[ri].cam;
+      var kg=io2(Math.min(1,rr/1200)),dr=Math.max(0,rr-1200)/RSEG;
+      cv=[lerp(prv[0],to[0],kg),lerp(prv[1],to[1],kg),lerp(prv[2],to[2],kg)*(1+dr*.06)];reg=kg>.55?ri:-1;
+    }
+    camS[0]=lerp(camS[0],cv[0],.18);camS[1]=lerp(camS[1],cv[1],.18);camS[2]=lerp(camS[2],cv[2],.18);
+    stl.setAttribute("stroke-dashoffset",1-io2(Math.min(1,mapT/900)));
+    var zq=Math.sqrt(camS[2]),hv=Math.min(1,mapT/800);hm.style.opacity=hv;hml.style.opacity=hv*(camS[2]<1.4?1:0);
+    hm.setAttribute("transform","translate(239 216.7) scale("+(1.8/zq)+")");hml.setAttribute("font-size",(7*1.6/zq).toFixed(2));hml.setAttribute("x",239+9/zq);hml.setAttribute("y",216.7+3/zq);
+    var sc=camS[2],seen=0;
     tripEls.forEach(function(T){
-      var f=0,active=false;
-      for(var j=0;j<T.ids.length;j++){var i=T.ids[j],dn=allDone||i<tgt?1:(i===tgt?kp:0);
-        if(dn>=1){f=T.at[j+1]}else{if(dn>0){f=T.at[j]+(T.at[j+1]-T.at[j])*dn;active=true}break}}
-      if(mapT<FIRST)f=0;
-      T.el.style.strokeDashoffset=T.len*(1-f);T.el.style.strokeWidth=1.1/sc;
-      var hp2=T.el.getPointAtLength(T.len*f);T.head.setAttribute("cx",hp2.x);T.head.setAttribute("cy",hp2.y);
-      T.head.setAttribute("r",2.6/sc);T.head.style.opacity=active?1:0;
+      T.el.style.strokeDashoffset=T.len*(1-g);T.el.style.strokeWidth=1.1/sc;
+      var hp2=T.el.getPointAtLength(T.len*g);T.head.setAttribute("cx",hp2.x);T.head.setAttribute("cy",hp2.y);
+      T.head.setAttribute("r",2.6/sc);T.head.style.opacity=g>0&&g<1?1:0;
+      T.ids.forEach(function(i,j){var on=g>=T.at[j+1]-.01;if(on)seen++;pins[i].g.classList.toggle("on",on)});
     });
+    var inReg=reg>=0?RG5[reg].ids:[];
+    pins.forEach(function(pn,i){pn.g.classList.toggle("cur",inReg.indexOf(i)>=0)});
+    mct.textContent=seen;
+    if(mapT<INTRO)setTxt("o",'00','Oaxaca','Desde Oaxaca de Juárez he caminado buena parte del estado.');
+    else if(reg>=0)setTxt("r"+reg,RG5[reg].no,RG5[reg].t,RG5[reg].p);
     pins.forEach(function(pn){pn.g.setAttribute("transform","translate("+pn.d[1]+" "+pn.d[2]+") scale("+(1.5/Math.sqrt(sc))+")")});mapsvg.classList.toggle("wide",sc<1.7);stl.style.strokeWidth=.8/sc;$("sky").setAttribute("transform","translate("+((300-camS[0])*.06)+" "+((206-camS[1])*.06)+")");cam.setAttribute("transform","translate("+(300-camS[0]*sc)+" "+(206-camS[1]*sc)+") scale("+sc+")");
     aur.style.transform="translateX("+((camS[0]-300)*-.08)+"px)";
 
