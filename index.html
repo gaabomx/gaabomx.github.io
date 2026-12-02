@@ -223,7 +223,7 @@ html.lock,html.lock body{overflow:hidden;overscroll-behavior:none}
 @keyframes halo{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.4)}}
 .wide .pn .num{opacity:0}
 .tag{opacity:0;transform:translateX(-3px);transition:opacity .25s var(--e),transform .3s var(--e)}
-.pn.on .tag{opacity:.78;transform:none;transition:opacity .6s var(--e),transform .7s var(--e)}
+.pn.on .tag{opacity:.92;transform:none;transition:opacity .6s var(--e),transform .7s var(--e)}
 .pn.cur .tag{opacity:1;transform:none}
 .pn.on .tag rect{fill:rgba(11,13,20,.72)}
 .tag rect{fill:rgba(11,13,20,.85);stroke:rgba(255,255,255,.22);stroke-width:.4}
@@ -598,11 +598,11 @@ footer .giant em{color:var(--acc-l)}
     glow.style.strokeDasharray=len;glow.style.strokeDashoffset=len;
     tripEls.push({ids:ids,el:el,glow:glow,flow:flow,len:len,at:at,head:head,ph:Math.random()});
   });
-  var RSEG=3600,regSkip=0,RG5=[
-    {no:'01',t:'Valles y Sierras',p:'Etla, Huitzo, Ixtlán de Juárez, Guelatao y Miahuatlán.',ids:[0,1,2,3,4],cam:[245,238,2.1]},
-    {no:'02',t:'La Costa',p:'Puerto Escondido, Pochutla y Huatulco.',ids:[5,6,7],cam:[255,370,2.3]},
-    {no:'03',t:'El Istmo',p:'Salina Cruz, Tehuantepec, Juchitán, Ixtepec y Matías Romero.',ids:[8,9,10,11,12],cam:[428,286,2.3]},
-    {no:'04',t:'Papaloapan y Mixteca',p:'Tuxtepec y Tlaxiaco, en los extremos del estado.',ids:[13,14],cam:[218,140,1.35]},
+  var RSEG=7000,regSkip=0,RG5=[
+    {no:'01',t:'Valles y Sierras',p:'Etla, Huitzo, Ixtlán de Juárez, Guelatao y Miahuatlán.',ids:[0,1,2,3,4],cam:[245,238,1.75]},
+    {no:'02',t:'La Costa',p:'Puerto Escondido, Pochutla y Huatulco.',ids:[5,6,7],cam:[262,352,1.8]},
+    {no:'03',t:'El Istmo',p:'Salina Cruz, Tehuantepec, Juchitán, Ixtepec y Matías Romero.',ids:[8,9,10,11,12],cam:[420,290,1.8]},
+    {no:'04',t:'Papaloapan y Mixteca',p:'Tuxtepec y Tlaxiaco, en los extremos del estado.',ids:[13,14],cam:[225,150,1.3]},
     {no:'✦',t:'7 de 8 regiones',p:'15 lugares recorridos, escuchando a la gente en cada uno.',ids:[],cam:[300,206,1]}];
   /* tocar el mapa salta a la siguiente región */
   document.querySelector(".mapbox").addEventListener("click",function(){if(mapT<3000)return;var tR=mapT-3000+regSkip;regSkip+=RSEG-(tR%RSEG)});
@@ -654,10 +654,10 @@ footer .giant em{color:var(--acc-l)}
     if(mapT<INTRO){cv=W.slice()}
     else{
       var tR=mapT-INTRO+regSkip,seg=Math.floor(tR/RSEG),rr=tR-seg*RSEG,ri=seg%RG5.length,prv=seg===0?W:RG5[(seg-1)%RG5.length].cam,to=RG5[ri].cam;
-      var kg=io2(Math.min(1,rr/1200)),dr=Math.max(0,rr-1200)/RSEG;
-      cv=[lerp(prv[0],to[0],kg),lerp(prv[1],to[1],kg),lerp(prv[2],to[2],kg)*(1+dr*.06)];reg=kg>.55?ri:-1;
+      var kg=io2(Math.min(1,rr/(RSEG*.8))),dr=0;
+      cv=[lerp(prv[0],to[0],kg),lerp(prv[1],to[1],kg),lerp(prv[2],to[2],kg)*(1+dr*.06)];reg=kg>.45?ri:(seg===0?-1:(seg-1)%RG5.length);
     }
-    camS[0]=lerp(camS[0],cv[0],.18);camS[1]=lerp(camS[1],cv[1],.18);camS[2]=lerp(camS[2],cv[2],.18);
+    camS[0]=lerp(camS[0],cv[0],.08);camS[1]=lerp(camS[1],cv[1],.08);camS[2]=lerp(camS[2],cv[2],.08);
     stl.setAttribute("stroke-dashoffset",1-io2(Math.min(1,mapT/900)));
     var zq=Math.sqrt(camS[2]),hv=Math.min(1,mapT/800);hm.style.opacity=hv;hml.style.opacity=hv*(camS[2]<1.4?1:0);
     hm.setAttribute("transform","translate(239 216.7) scale("+(1.8/zq)+")");hml.setAttribute("font-size",(7*1.6/zq).toFixed(2));hml.setAttribute("x",239+9/zq);hml.setAttribute("y",216.7+3/zq);
