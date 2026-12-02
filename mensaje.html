@@ -3,171 +3,105 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>gaabomx</title>
-<meta name="description" content="Déjame un mensaje. No sabré quién eres.">
-<meta property="og:title" content="gaabomx">
-<meta property="og:description" content="Déjame un mensaje. No sabré quién eres.">
-<meta name="theme-color" content="#050505">
+<title>Escríbeme · Ángel Velásquez</title>
+<meta name="description" content="Déjale un mensaje anónimo a Ángel Velásquez.">
+<meta name="theme-color" content="#f3ede4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=IBM+Plex+Mono:wght@400&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,400..900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Layout: un cuarto negro, un foco colgando arriba, la caja de texto en el charco de luz */
-:root{
-  --negro:#050505;
-  --pared:#0b0a09;
-  --luz:255 214 150;
-  --tinta:#d9cdb8;
-  --tenue:#6b6356;
-  --linea:#2a2620;
-  --serif:"Cormorant Garamond","Iowan Old Style",Georgia,serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{
-  background:var(--negro);color:var(--tinta);
-  font-family:var(--mono);font-size:13px;
-  overflow:hidden;
-  -webkit-font-smoothing:antialiased;
-}
-.cuarto{
-  position:relative;height:100%;
-  display:grid;place-items:center;
-  padding-left:max(20px,env(safe-area-inset-left,0px));
-  padding-right:max(20px,env(safe-area-inset-right,0px));
-  padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px);
-}
-/* el charco de luz */
-.halo{
-  position:fixed;inset:0;pointer-events:none;
-  background:
-    radial-gradient(ellipse 60% 55% at 50% 18%, rgb(var(--luz)/.16), transparent 70%),
-    radial-gradient(ellipse 120% 80% at 50% 0%, rgb(var(--luz)/.05), transparent 70%);
-  opacity:0;
-}
-.grano{
-  position:fixed;inset:-50%;pointer-events:none;opacity:.05;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation:grano 1.2s steps(4) infinite;
-}
-@keyframes grano{
-  0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}
-  50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}
-}
-/* foco */
-.foco{
-  position:fixed;top:0;left:50%;transform:translateX(-50%);
-  display:flex;flex-direction:column;align-items:center;
-  transform-origin:50% 0;
-  animation:vaiven 7s ease-in-out infinite;
-}
-.cable{width:1px;height:16vh;background:linear-gradient(var(--linea),#3a342b)}
-.socket{width:10px;height:12px;background:#1d1a16;border-radius:2px 2px 1px 1px}
-.bulbo{
-  width:22px;height:28px;margin-top:-1px;
-  border-radius:50% 50% 46% 46% / 40% 40% 60% 60%;
-  background:#1a1814;
-  box-shadow:inset 0 -4px 8px rgba(0,0,0,.6);
-}
-@keyframes vaiven{
-  0%,100%{transform:translateX(-50%) rotate(1.2deg)}
-  50%{transform:translateX(-50%) rotate(-1.2deg)}
-}
-body.encendido .bulbo{
-  background:radial-gradient(circle at 50% 60%, #fff6e2, rgb(var(--luz)) 45%, #b9792e 100%);
-  box-shadow:0 0 18px 6px rgb(var(--luz)/.55),0 0 80px 30px rgb(var(--luz)/.18);
-}
-body.encendido .halo{opacity:1}
-body.parpadeo .bulbo,body.parpadeo .halo{animation:parpadeo 2.2s steps(1,end) forwards}
-@keyframes parpadeo{
-  0%{opacity:0}6%{opacity:1}9%{opacity:0}18%{opacity:.7}21%{opacity:0}
-  40%{opacity:1}43%{opacity:.15}47%{opacity:1}70%{opacity:.6}72%{opacity:1}100%{opacity:1}
-}
-body.tiembla .halo{animation:tiembla 9s steps(1,end) infinite}
-@keyframes tiembla{0%,93%,100%{opacity:1}94%{opacity:.35}95%{opacity:1}96%{opacity:.6}}
+:root{--bg:#f3ede4;--ink:#141210;--mute:#5f574f;--line:rgba(20,18,16,.16);--acc:#b8470f;--acc-l:#ff9a5c;--cream:#f3ede4;
+  --wide:"Archivo",system-ui,sans-serif;--sans:"Figtree",system-ui,sans-serif;--e:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);min-height:100svh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.w{font-family:var(--wide);font-weight:800;font-stretch:125%;font-variation-settings:"wdth" 125;letter-spacing:-.01em;line-height:.95}
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:gr 1s steps(4) infinite}
+@keyframes gr{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
 
-/* contenido */
-.mesa{
-  position:relative;z-index:2;
-  width:min(100%,420px);margin-top:14vh;
-  display:flex;flex-direction:column;gap:22px;
-  opacity:0;transform:translateY(8px);
-  transition:opacity 1.6s ease 2.1s,transform 1.6s ease 2.1s;
-}
-body.encendido .mesa{opacity:1;transform:none}
-h1{
-  margin:0;font-family:var(--serif);font-style:italic;font-weight:400;
-  font-size:clamp(30px,8vw,40px);line-height:1.05;letter-spacing:-.01em;
-  color:var(--tinta);text-wrap:balance;
-}
-.sub{margin:0;color:var(--tenue);letter-spacing:.08em;text-transform:lowercase;font-size:11px}
-textarea{
-  width:100%;min-height:120px;resize:none;
-  background:transparent;color:var(--tinta);
-  border:0;border-bottom:1px solid var(--linea);
-  padding:4px 0 12px;font:inherit;font-size:15px;line-height:1.6;
-  caret-color:rgb(var(--luz));outline:none;
-  transition:border-color .4s;
-}
-textarea::placeholder{color:#3d382f}
-textarea:focus{border-color:#4a4236}
-.pie{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.cuenta{color:#3d382f;font-variant-numeric:tabular-nums;font-size:11px}
-.cuenta.cerca{color:#8a5a3a}
-button{
-  background:none;border:0;padding:8px 0;cursor:pointer;
-  font:inherit;font-size:12px;letter-spacing:.24em;text-transform:uppercase;
-  color:var(--tinta);opacity:.85;transition:opacity .3s,letter-spacing .4s;
-}
-button:hover:not(:disabled){opacity:1;letter-spacing:.3em}
-button:disabled{opacity:.25;cursor:default}
-button:focus-visible,textarea:focus-visible{outline:1px dashed #4a4236;outline-offset:6px}
-.estado{min-height:1.4em;margin:0;color:var(--tenue);font-size:11px;letter-spacing:.06em}
-.estado.error{color:#9a5b45}
-/* al enviar: la luz se apaga y vuelve */
-body.enviando .halo,body.enviando .bulbo{animation:apagon 1.4s ease forwards}
-@keyframes apagon{0%{opacity:1}30%{opacity:0}65%{opacity:0}100%{opacity:1}}
-.gracias{
-  position:fixed;inset:0;z-index:3;display:grid;place-items:center;pointer-events:none;
-  font-family:var(--serif);font-style:italic;font-size:22px;color:var(--tinta);
-  opacity:0;transition:opacity 1.2s;
-}
-.gracias.ver{opacity:1}
-.volver{position:fixed;z-index:4;top:calc(14px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));
-  color:var(--tenue);text-decoration:none;font-size:11px;letter-spacing:.14em;text-transform:lowercase;opacity:0;transition:opacity 1.2s ease 2.6s,color .3s}
-body.encendido .volver{opacity:1}
-.volver:hover,.volver:focus-visible{color:var(--tinta)}
-@media (prefers-reduced-motion:reduce){
-  .foco,.grano{animation:none}
-  body.parpadeo .bulbo,body.parpadeo .halo,body.tiembla .halo,body.enviando .halo,body.enviando .bulbo{animation:none}
-  .mesa{transition:opacity .4s}
-}
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 16px) 22px 14px;background:linear-gradient(var(--bg) 60%,transparent)}
+.top .mk{font-family:var(--wide);font-weight:800;font-stretch:125%;font-size:15px}
+.top .ln{font:500 13px/1 var(--sans);padding:10px 15px;border-radius:99px;border:1px solid var(--ink);transition:background .3s,color .3s}
+.top .ln:hover{background:var(--ink);color:var(--bg)}
+
+main{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px 22px calc(env(safe-area-inset-bottom,0px) + 40px);max-width:1100px;margin:0 auto}
+.lab{font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--acc);display:flex;align-items:center;gap:10px}
+.lab i{width:7px;height:7px;border-radius:50%;background:#2fbf71;animation:live 1.8s infinite}
+@keyframes live{0%{box-shadow:0 0 0 0 rgba(47,191,113,.6)}70%,100%{box-shadow:0 0 0 8px rgba(47,191,113,0)}}
+h1{font-size:clamp(40px,12vw,130px);margin:22px 0 18px}
+h1 .l{display:block;overflow:hidden;padding:.18em 0 .08em;margin:-.18em 0 -.08em}
+h1 .l>span{display:block;transform:translateY(110%);transition:transform 1.2s var(--e)}
+h1 .l:nth-child(2)>span{transition-delay:.1s;color:var(--acc)}
+.go h1 .l>span{transform:none}
+.sub{font-size:17px;color:var(--mute);max-width:40ch}
+.sub b{color:var(--ink);font-weight:600}
+.fx{opacity:0;transform:translateY(18px);transition:opacity 1s var(--e),transform 1s var(--e)}
+.go .fx{opacity:1;transform:none}
+.go .fx.d1{transition-delay:.45s}.go .fx.d2{transition-delay:.6s}.go .fx.d3{transition-delay:.75s}
+
+.card{margin-top:34px;background:#fbf8f3;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 30px 60px -30px rgba(20,18,16,.25);
+  transition:border-color .4s,box-shadow .4s}
+.card:focus-within{border-color:var(--ink);box-shadow:0 30px 70px -28px rgba(20,18,16,.35)}
+textarea{display:block;width:100%;min-height:190px;border:0;outline:0;resize:vertical;background:transparent;color:var(--ink);
+  font:500 clamp(19px,5vw,26px)/1.4 var(--sans)}
+textarea::placeholder{color:#a39789}
+.pie{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.cuenta{font:500 13px/1 var(--sans);color:var(--mute);font-variant-numeric:tabular-nums}
+.cuenta.cerca{color:var(--acc)}
+button{position:relative;overflow:hidden;border:0;cursor:pointer;border-radius:99px;padding:15px 24px;background:var(--acc);color:var(--cream);
+  font:700 15px/1 var(--sans);display:inline-flex;gap:10px;align-items:center;transition:transform .3s var(--e),opacity .3s}
+button::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .45s var(--e)}
+button span{position:relative}
+button:hover:not(:disabled)::before{transform:none}
+button:active:not(:disabled){transform:scale(.96)}
+button:disabled{opacity:.35;cursor:default}
+button .ar{transition:transform .45s var(--e)}
+button:hover:not(:disabled) .ar{transform:translateX(4px) rotate(-45deg)}
+.estado{min-height:22px;margin-top:12px;font:500 14px/1.4 var(--sans);color:var(--mute)}
+.estado.error{color:#b3261e}
+.promesa{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.promesa span{font:500 12.5px/1 var(--sans);padding:9px 13px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+
+/* gracias: cortina oscura */
+.gracias{position:fixed;inset:0;z-index:50;background:var(--ink);color:var(--cream);display:flex;flex-direction:column;justify-content:center;padding:0 22px;
+  clip-path:inset(100% 0 0 0);transition:clip-path .9s var(--e);pointer-events:none}
+.gracias.ver{clip-path:inset(0 0 0 0)}
+.gracias .w{font-size:clamp(48px,14vw,150px)}
+.gracias .w em{font-style:normal;color:var(--acc-l)}
+.gracias p{margin-top:16px;color:rgba(243,237,228,.8);font-size:17px}
+@media (min-width:860px){.top{padding:24px 7vw}main{padding:120px 7vw 60px}.card{padding:28px}.gracias{padding:0 7vw}}
+@media (prefers-reduced-motion:reduce){.grain{animation:none}h1 .l>span,.fx{transform:none;opacity:1;transition:none}}
 </style>
 </head>
 <body>
-<div class="halo" aria-hidden="true"></div>
-<div class="grano" aria-hidden="true"></div>
-<div class="foco" aria-hidden="true"><div class="cable"></div><div class="socket"></div><div class="bulbo"></div></div>
+<div class="grain" aria-hidden="true"></div>
+<header class="top"><a class="mk" href="./">Á. Velásquez</a><a class="ln" href="./">← Volver</a></header>
 
-<a class="volver" href="./">← volver</a>
-<main class="cuarto">
-  <form class="mesa" id="forma" autocomplete="off">
-    <div>
-      <h1>Cuéntame qué sucede.</h1>
-    </div>
-    <p class="sub">escribe tranquilo que esto es anónimo</p>
-    <label for="texto" class="sub" style="position:absolute;left:-9999px">Tu mensaje</label>
-    <textarea id="texto" name="texto" maxlength="600" placeholder="escribe aquí…" required></textarea>
+<main>
+  <p class="lab fx"><i></i>Buzón anónimo</p>
+  <h1 class="w" aria-label="Cuéntame qué sucede."><span class="l"><span>Cuéntame</span></span><span class="l"><span>qué sucede.</span></span></h1>
+  <p class="sub fx d1">Escribe tranquilo: <b>esto es anónimo.</b> Lo leo todo, ideas, quejas o propuestas para Oaxaca.</p>
+
+  <form class="card fx d2" id="forma" autocomplete="off">
+    <label for="texto" style="position:absolute;left:-9999px">Tu mensaje</label>
+    <textarea id="texto" name="texto" maxlength="600" placeholder="Escribe aquí…" required></textarea>
     <div class="pie">
       <span class="cuenta" id="cuenta">0 / 600</span>
-      <button type="submit" id="enviar" disabled>Enviar</button>
+      <button type="submit" id="enviar" disabled><span>Enviar</span><span class="ar">→</span></button>
     </div>
     <p class="estado" id="estado" role="status" aria-live="polite"></p>
   </form>
+  <div class="promesa fx d3"><span>Sin nombre</span><span>Sin correo</span><span>Sin cuenta</span></div>
 </main>
-<div class="gracias" id="gracias" aria-hidden="true">Ya está. Nadie sabrá que fuiste tú.</div>
+
+<div class="gracias" id="gracias" aria-hidden="true">
+  <p class="w">Ya <em>está.</em></p>
+  <p>Nadie sabrá que fuiste tú. Gracias por escribir.</p>
+</div>
+<script>setTimeout(function(){document.body.classList.add("go")},120)</script>
 
 <script>
 const SUPABASE_URL = "https://gwissessaumhyyoinhjz.supabase.co";
