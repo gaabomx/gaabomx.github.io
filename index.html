@@ -203,6 +203,8 @@ em{font-style:normal}
 html.lock,html.lock body{overflow:hidden;overscroll-behavior:none}
 .trip{display:none;fill:none;stroke:rgba(255,255,255,.75);stroke-width:.9;stroke-linecap:round;stroke-linejoin:round}
 .trip-ghost{display:none}
+.rte,.rglow,.rflow,.rhead{display:none!important}
+.wv{fill:none;stroke:#fff;vector-effect:non-scaling-stroke}
 .rte{fill:none;stroke:rgba(255,255,255,.8);stroke-width:1;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
 .rglow{fill:none;stroke:#cfe6ff;stroke-linecap:round;stroke-linejoin:round;opacity:.16}
 .rflow{fill:none;stroke:#fff;stroke-linecap:round;opacity:0;transition:opacity .8s}
@@ -417,6 +419,14 @@ footer .giant em{color:var(--acc-l)}
           <text class="ocean" x="430" y="392" text-anchor="middle">Océano Pacífico</text>
           <path class="trip-ghost" id="ghost"/>
           <path class="trip" id="trip"/>
+          <g id="waves">
+            <circle id="introw" class="wv" cx="239" cy="216.7" r="0" stroke-width="1.4" style="opacity:0"/>
+            <g id="loopw" style="opacity:0">
+              <circle class="wv" cx="239" cy="216.7" r="5" stroke-width="1"><animate attributeName="r" from="5" to="300" dur="4.5s" begin="0s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" from=".6" to="0" dur="4.5s" begin="0s" repeatCount="indefinite"/></circle>
+              <circle class="wv" cx="239" cy="216.7" r="5" stroke-width="1"><animate attributeName="r" from="5" to="300" dur="4.5s" begin="1.5s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" from=".6" to="0" dur="4.5s" begin="1.5s" repeatCount="indefinite"/></circle>
+              <circle class="wv" cx="239" cy="216.7" r="5" stroke-width="1"><animate attributeName="r" from="5" to="300" dur="4.5s" begin="3s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" from=".6" to="0" dur="4.5s" begin="3s" repeatCount="indefinite"/></circle>
+            </g>
+          </g>
           <g id="routes2"></g>
           <g id="pins"></g>
           <g class="hm" id="hm" transform="translate(239 216.7)" style="opacity:0"><circle r="5" fill="#0b0d14" stroke="#fff" stroke-width="1"/><path d="M0-2.8 2.8-.4V2.6H.9V.9H-.9V2.6H-2.8V-.4Z" fill="#ffffff"/></g>
@@ -582,7 +592,7 @@ footer .giant em{color:var(--acc-l)}
     [16,17,18].forEach(function(v){var y=lat(v);h+='<line x1="-60" y1="'+y+'" x2="660" y2="'+y+'"/><text x="'+(b.x-4)+'" y="'+(y-3)+'" text-anchor="end">'+v+'°N</text>'});
     G.innerHTML=h})();
   var maur=document.getElementById("maur");document.getElementById("oaxclipp").setAttribute("d",document.querySelector(".st-f").getAttribute("d"));
-  var lastSc=-1,lastReg=-2,mapsvg=document.querySelector(".mapbox svg"),mapOn=false,mapLast=0,mapT=0,aur=document.querySelector(".aurora"),cam=$("cam"),stl=$("stl"),hm=$("hm"),hml=$("hml"),mct=$("mct"),chapEl=$("chap"),cno=$("cno"),ch3=$("ch3"),cp=$("cp"),curCh=-1,camS=[300,206,1],Js=0;
+  var introw=document.getElementById("introw"),loopw=document.getElementById("loopw"),lastSc=-1,lastReg=-2,mapsvg=document.querySelector(".mapbox svg"),mapOn=false,mapLast=0,mapT=0,aur=document.querySelector(".aurora"),cam=$("cam"),stl=$("stl"),hm=$("hm"),hml=$("hml"),mct=$("mct"),chapEl=$("chap"),cno=$("cno"),ch3=$("ch3"),cp=$("cp"),curCh=-1,camS=[300,206,1],Js=0;
   function setTxt(key,no,t,pp){if(key===curCh)return;curCh=key;chapEl.classList.add("sw");setTimeout(function(){cno.innerHTML=no;ch3.textContent=t;cp.textContent=pp;chapEl.classList.remove("sw")},150)}
   // paradas de la cámara: vista general, casa, cada lugar y vista general otra vez
   var TRIPS=[[0,1,2,3,4],[5,6,7],[8,9,10,11,12],[13],[14]],tripEls=[],RG=$("routes2");
@@ -683,14 +693,16 @@ footer .giant em{color:var(--acc-l)}
       pins.forEach(function(pn){pn.g.setAttribute("transform","translate("+pn.d[1]+" "+pn.d[2]+") scale("+(1.5/zq).toFixed(4)+")")});
       tripEls.forEach(function(T){T.el.style.strokeWidth=1.25/sc;T.glow.style.strokeWidth=4.5/sc;T.flow.style.strokeWidth=1.8/sc;T.head.setAttribute("r",2.6/sc)});
     }
-    var seen=0,drawing=g>0&&g<1;
+    var Rw=io2(sg(mapT,700,2900))*300,seen=0,drawing=false;
+    if(mapT<3400){introw.setAttribute("r",Rw.toFixed(1));introw.style.opacity=(mapT>700?1-sg(mapT,2400,3300):0).toFixed(3)}
+    loopw.style.opacity=sg(mapT,2600,3600).toFixed(3);
     tripEls.forEach(function(T){
       if(drawing||g!==T.lastG){T.lastG=g;
         T.el.style.strokeDashoffset=T.len*(1-g);T.glow.style.strokeDashoffset=T.len*(1-g);
         var hp2=T.el.getPointAtLength(T.len*g);T.head.setAttribute("cx",hp2.x);T.head.setAttribute("cy",hp2.y);T.head.style.opacity=drawing?1:0;}
       if(g>=1){var dl=Math.min(T.len*.18,26),per=T.len+dl*3,tt=((nw/1000)/(T.len/70+1.2)+T.ph)%1;
         T.flow.style.strokeDasharray=dl+" "+(per-dl);T.flow.style.strokeDashoffset=dl-tt*per;if(!T.fo){T.fo=1;T.flow.classList.add("on")}}
-      T.ids.forEach(function(i,j){var on=g>=T.at[j+1]-.01;if(on)seen++;if(pins[i].on!==on){pins[i].on=on;pins[i].g.classList.toggle("on",on)}});
+      T.ids.forEach(function(i,j){var on=Math.hypot(P[i][1]-HOME[0],P[i][2]-HOME[1])<=Rw;if(on)seen++;if(pins[i].on!==on){pins[i].on=on;pins[i].g.classList.toggle("on",on)}});
     });
     if(reg!==lastReg){lastReg=reg;var inReg=reg>=0?RG5[reg].ids:[];pins.forEach(function(pn,i){pn.g.classList.toggle("act",inReg.indexOf(i)>=0)})}
     if(mct.textContent!=seen)mct.textContent=seen;
