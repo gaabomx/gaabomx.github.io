@@ -68,6 +68,14 @@ em{font-style:normal}
 .top .ln:hover{background:currentColor}
 .top .ln:hover span{color:var(--bg)}
 .top.inv .ln:hover span{color:var(--ink)}
+/* música */
+.tr{display:flex;align-items:center;gap:10px}
+.snd{width:40px;height:40px;border-radius:50%;border:1px solid currentColor;background:none;color:inherit;display:grid;place-items:center;cursor:pointer;padding:0}
+.snd span{display:flex;align-items:flex-end;gap:2px;height:14px}
+.snd i{width:2px;height:3px;background:currentColor;border-radius:1px;transition:height .3s}
+.snd.on i{animation:eq 1s ease-in-out infinite}
+.snd.on i:nth-child(2){animation-delay:-.4s}.snd.on i:nth-child(3){animation-delay:-.7s}.snd.on i:nth-child(4){animation-delay:-.2s}
+@keyframes eq{0%,100%{height:3px}50%{height:14px}}
 .bar{position:fixed;left:0;top:0;height:2px;width:100%;z-index:85;background:var(--acc);transform-origin:0;transform:scaleX(0)}
 
 /* revelado por líneas */
@@ -294,12 +302,14 @@ footer .giant em{color:var(--acc-l)}
   <div><div class="pc" id="pc">00</div><div class="pl"><i id="pli"></i></div></div>
 </div>
 <div class="grain" aria-hidden="true"></div>
+<audio id="bgm" src="fondo.mp3" loop preload="auto" playsinline></audio>
 <div class="cur" id="cur" aria-hidden="true"></div>
 <div class="bar" id="bar"></div>
 
 <header class="top" id="top">
   <a class="mk" href="#hero">Á. Velásquez</a>
-  <a class="ln" href="mensaje"><span>Escríbeme</span></a>
+  <div class="tr"><button class="snd" id="snd" type="button" aria-label="Activar música" aria-pressed="false"><span><i></i><i></i><i></i><i></i></span></button>
+  <a class="ln" href="mensaje"><span>Escríbeme</span></a></div>
 </header>
 
 <!-- 1 -->
@@ -414,6 +424,30 @@ footer .giant em{color:var(--acc-l)}
   <div class="giant">Ángel <em>Velásquez</em></div>
 </footer>
 
+<script>
+/* Música de fondo en bucle. Los navegadores no dejan sonar audio hasta que la persona toca la pantalla,
+   así que empieza con el primer toque, clic o tecla. El botón de arriba la pausa o la vuelve a poner. */
+(function(){
+  var a=document.getElementById("bgm"),b=document.getElementById("snd"),quiere=true,fadeT=null;
+  try{ if(localStorage.getItem("musica")==="no") quiere=false; }catch(e){}
+  a.volume=0;
+  function marca(on){b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?"Pausar música":"Activar música")}
+  function sube(){clearInterval(fadeT);fadeT=setInterval(function(){a.volume=Math.min(.55,a.volume+.03);if(a.volume>=.55)clearInterval(fadeT)},90)}
+  function play(){var pr=a.play();if(pr&&pr.then)pr.then(function(){marca(true);sube()}).catch(function(){marca(false)});else{marca(true);sube()}}
+  function stop(){clearInterval(fadeT);a.pause();marca(false)}
+  function primero(e){
+    if(e&&e.target&&e.target.closest&&e.target.closest("#snd"))return;
+    ["pointerdown","touchend","keydown"].forEach(function(t){removeEventListener(t,primero,true)});
+    if(quiere)play();
+  }
+  ["pointerdown","touchend","keydown"].forEach(function(t){addEventListener(t,primero,true)});
+  b.addEventListener("click",function(){
+    if(a.paused){quiere=true;try{localStorage.removeItem("musica")}catch(e){}play()}
+    else{quiere=false;try{localStorage.setItem("musica","no")}catch(e){}stop()}
+  });
+  document.addEventListener("visibilitychange",function(){ if(document.hidden){a.pause()} else if(quiere&&b.classList.contains("on")){a.play().catch(function(){})} });
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
 <script>
 (function(){
