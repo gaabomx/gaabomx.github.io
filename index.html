@@ -223,7 +223,9 @@ html.lock,html.lock body{overflow:hidden;overscroll-behavior:none}
 @keyframes halo{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.4)}}
 .wide .pn .num{opacity:0}
 .tag{opacity:0;transform:translateX(-3px);transition:opacity .25s var(--e),transform .3s var(--e)}
+.pn.on .tag{opacity:.78;transform:none;transition:opacity .6s var(--e),transform .7s var(--e)}
 .pn.cur .tag{opacity:1;transform:none}
+.pn.on .tag rect{fill:rgba(11,13,20,.72)}
 .tag rect{fill:rgba(11,13,20,.85);stroke:rgba(255,255,255,.22);stroke-width:.4}
 .tag text{font:600 6px/1 var(--sans);fill:#fff;letter-spacing:.1em;dominant-baseline:central}
 .pn .gl{display:none;fill:#fff;opacity:.35;filter:url(#starglow)}
@@ -535,7 +537,7 @@ footer .giant em{color:var(--acc-l)}
     {n:"03",t:"El Istmo",p:"Salina Cruz, Tehuantepec, Juchitán, Ixtepec y Matías Romero."},
     {n:"04",t:"Papaloapan y Mixteca",p:"Tuxtepec y Tlaxiaco, en los extremos del estado."},
     {n:"✦",t:"7 de 8 regiones",p:"15 lugares recorridos, escuchando a la gente en cada uno."}];
-  var TAGSIDE={"Etla":"w","Huitzo":"n","Ixtlán de Juárez":"e","Guelatao":"none","Miahuatlán":"e","Puerto Escondido":"n","Pochutla":"s","Huatulco":"e",
+  var TAGSIDE={"Etla":"w","Huitzo":"n","Ixtlán de Juárez":"e","Guelatao":"none","Miahuatlán":"w","Puerto Escondido":"n","Pochutla":"s","Huatulco":"e",
     "Salina Cruz":"w","Tehuantepec":"w","Juchitán":"e","Ixtepec":"e","Matías Romero":"e","Tuxtepec":"e","Tlaxiaco":"w"};
   function TAGTXT(nm){return nm==="Ixtlán de Juárez"?"Ixtlán · Guelatao":nm}
   var NS="http://www.w3.org/2000/svg",PG=$("pins"),pins=[],trip=$("trip"),ghost=$("ghost"),trav=$("trav");
