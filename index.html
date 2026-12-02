@@ -204,7 +204,10 @@ em{font-style:normal}
 html.lock,html.lock body{overflow:hidden;overscroll-behavior:none}
 .trip{display:none;fill:none;stroke:rgba(255,255,255,.75);stroke-width:.9;stroke-linecap:round;stroke-linejoin:round}
 .trip-ghost{display:none}
-.rte{fill:none;stroke:rgba(255,255,255,.8);stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+.rte{fill:none;stroke:rgba(255,255,255,.8);stroke-width:1;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.rglow{fill:none;stroke:#ff8a45;stroke-linecap:round;stroke-linejoin:round;opacity:.28;filter:url(#starglow)}
+.rflow{fill:none;stroke:#fff;stroke-linecap:round;opacity:0;transition:opacity .8s;filter:drop-shadow(0 0 2px #fff)}
+.rflow.on{opacity:.95}
 .rhead{fill:var(--acc-l);opacity:0;transition:opacity .3s}
 .pn{transition:opacity .6s var(--e)}
 .pn .mk{transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.34,1.5,.5,1)}
@@ -578,12 +581,20 @@ footer .giant em{color:var(--acc-l)}
     var pts=[HOME].concat(ids.map(function(i){return[P[i][1],P[i][2]]}));
     // si la ruta es un solo destino, se curva un poco para que no sea recta
     if(pts.length===2){var a=pts[0],b=pts[1],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);pts=[a,[mx-dy/L*L*.12,my+dx/L*L*.12],b]}
-    var el=document.createElementNS(NS,"path");el.setAttribute("class","rte");el.setAttribute("d",crPath(pts));RG.appendChild(el);
+    var dP=crPath(pts),last=pts[pts.length-1],gid="rgr"+tripEls.length;
+    var lg=document.createElementNS(NS,"linearGradient");lg.setAttribute("id",gid);lg.setAttribute("gradientUnits","userSpaceOnUse");
+    lg.setAttribute("x1",HOME[0]);lg.setAttribute("y1",HOME[1]);lg.setAttribute("x2",last[0]);lg.setAttribute("y2",last[1]);
+    lg.innerHTML='<stop offset="0" stop-color="#ff9a5c"/><stop offset=".55" stop-color="#ffc9a3"/><stop offset="1" stop-color="#fff6ec"/>';
+    document.querySelector(".mapbox svg defs").appendChild(lg);
+    var glow=document.createElementNS(NS,"path");glow.setAttribute("class","rglow");glow.setAttribute("d",dP);RG.appendChild(glow);
+    var el=document.createElementNS(NS,"path");el.setAttribute("class","rte");el.setAttribute("d",dP);el.style.stroke="url(#"+gid+")";RG.appendChild(el);
+    var flow=document.createElementNS(NS,"path");flow.setAttribute("class","rflow");flow.setAttribute("d",dP);RG.appendChild(flow);
     var len=el.getTotalLength(),at=[0],from=0,N=400,smp=[];for(var s=0;s<=N;s++){var q=el.getPointAtLength(len*s/N);smp.push([q.x,q.y])}
     ids.forEach(function(i){var best=from,bd=1e9;for(var s2=from;s2<=N;s2++){var dd=Math.hypot(smp[s2][0]-P[i][1],smp[s2][1]-P[i][2]);if(dd<bd){bd=dd;best=s2}}from=best;at.push(best/N)});
     el.style.strokeDasharray=len;el.style.strokeDashoffset=len;
     var head=document.createElementNS(NS,"circle");head.setAttribute("class","rhead");head.setAttribute("r","2");RG.appendChild(head);
-    tripEls.push({ids:ids,el:el,len:len,at:at,head:head});
+    glow.style.strokeDasharray=len;glow.style.strokeDashoffset=len;
+    tripEls.push({ids:ids,el:el,glow:glow,flow:flow,len:len,at:at,head:head,ph:Math.random()});
   });
   var RSEG=3600,regSkip=0,RG5=[
     {no:'01',t:'Valles y Sierras',p:'Etla, Huitzo, Ixtlán de Juárez, Guelatao y Miahuatlán.',ids:[0,1,2,3,4],cam:[245,238,2.1]},
@@ -650,7 +661,11 @@ footer .giant em{color:var(--acc-l)}
     hm.setAttribute("transform","translate(239 216.7) scale("+(1.8/zq)+")");hml.setAttribute("font-size",(7*1.6/zq).toFixed(2));hml.setAttribute("x",239+9/zq);hml.setAttribute("y",216.7+3/zq);
     var sc=camS[2],seen=0;
     tripEls.forEach(function(T){
-      T.el.style.strokeDashoffset=T.len*(1-g);T.el.style.strokeWidth=1.1/sc;
+      T.el.style.strokeDashoffset=T.len*(1-g);T.el.style.strokeWidth=1.25/sc;
+      T.glow.style.strokeDashoffset=T.len*(1-g);T.glow.style.strokeWidth=4.5/sc;
+      if(g>=1){var dl=Math.min(T.len*.18,26),per=T.len+dl*3,tt=((performance.now()/1000)/(T.len/70+1.2)+T.ph)%1;
+        T.flow.style.strokeDasharray=dl+" "+(per-dl);T.flow.style.strokeDashoffset=dl-tt*per;T.flow.style.strokeWidth=1.8/sc;T.flow.classList.add("on")}
+      else T.flow.classList.remove("on");
       var hp2=T.el.getPointAtLength(T.len*g);T.head.setAttribute("cx",hp2.x);T.head.setAttribute("cy",hp2.y);
       T.head.setAttribute("r",2.6/sc);T.head.style.opacity=g>0&&g<1?1:0;
       T.ids.forEach(function(i,j){var on=g>=T.at[j+1]-.01;if(on)seen++;pins[i].g.classList.toggle("on",on)});
