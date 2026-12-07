@@ -514,7 +514,7 @@ Object.assign(EX,{
     tips:["Barra sobre los trapecios, puntas sobre un disco o escalón.","Sube lo más alto posible.","Baja lento hasta estirar."],avoid:"Rebotar."},
   treadmill:Object.assign({},EX.walk,{frames:EX.walk.frames.map(f=>Object.assign({},f,{y:f.y-9})),name:"Caminadora inclinada",eq:"tread",tips:["Inclinación 8–12, velocidad 5–6 km/h.","No te agarres de los barandales.","30–45 minutos a ritmo constante."],avoid:"Ir agarrado de la máquina: quema mucho menos."})
 });
-EX.dips=Object.assign({},EX.dips,{name:"Fondos en máquina asistida"});
+EX.dips=Object.assign({},EX.dips,{name:"Fondos en estación del rack",tips:["En el rack amarillo, agarra las barras y sube con brazos estirados.","Baja lento hasta que el codo forme 90°.","Cuerpo derecho = tríceps; inclinado al frente = pecho.","Si no salen, haz solo la bajada lenta (3–4 s)."],avoid:"Bajar de más o encoger los hombros hacia las orejas."});
 EX.pullup=Object.assign({},EX.pullup,{name:"Dominadas en máquina asistida",tips:["Pon el contrapeso que te deje hacer 8–10 reps.","Jala llevando los codos hacia las costillas.","Barbilla sobre la barra y baja lento."]});
 for(const k of ["chestmachine","smithbench","pushdown","pulldown","seatrow","shouldermachine","abmachine","smithsquat","legpress","legext","legcurl","smithcalf","treadmill","dips","pullup"]) EX[k].poses=EX[k].frames.map(norm);
 
@@ -543,6 +543,7 @@ function buildPlan(p){
     if(id==="treadmill"||id==="walk") return [id,cardioMin];
     if(id==="stretch") return [id,"10 min"];
     if(id==="burpee") return [id,S+" × 10"];
+    if(id==="dips") return [id,S+" × 6–10"];
     if(["crunch","legraise","abmachine"].includes(id)) return [id,S+" × 15"];
     if(id==="calf"||id==="smithcalf") return [id,S+" × 15–20"];
     if(id==="lateral") return [id,S+" × 12–15"];
