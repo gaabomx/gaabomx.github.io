@@ -1,6 +1,7 @@
 # Actualiza ine/data.json con los acuerdos, resoluciones e informes del
 # Consejo General del INE (página gaabomx.github.io/ine).
-# Corre sola cada día y a mano en GitHub > Actions > "INE acuerdos" > Run workflow.
+# Corre sola cada 3 horas (solo revisa sesiones nuevas o recientes, para no cargar al INE)
+# y a mano en GitHub > Actions > "INE acuerdos" > Run workflow (lee completo).
 name: INE acuerdos
 
 on:
@@ -13,7 +14,7 @@ on:
         description: "Parte de la dirección de una sesión para ver su estructura (opcional)"
         default: ""
   schedule:
-    - cron: "17 5 * * *"
+    - cron: "17 */3 * * *"
 
 permissions:
   contents: write
@@ -35,6 +36,7 @@ jobs:
       - name: Bajar datos del INE
         env:
           DEBUG_URL: ${{ github.event.inputs.debug }}
+          LIGERA: ${{ github.event_name == 'schedule' && '1' || '0' }}
         run: python ine/scraper.py ${{ github.event.inputs.anios || '2026' }}
       - name: Guardar cambios
         run: |

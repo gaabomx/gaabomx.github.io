@@ -129,7 +129,7 @@ fetch("data.json?v="+Date.now()).then(r=>r.json()).then(d=>{
  if(p.has("day"))$("fDia").value=p.get("day")==="0"?"":p.get("day");
  pagina=Math.max(1,parseInt(p.get("pag"))||1);
  const g=new Date(d.generado);
- $("pie").innerHTML=`Información tomada de <a href="https://portal.ine.mx/sesiones-del-consejo-general-${anios[0]}/" target="_blank" rel="noopener">las sesiones del Consejo General del INE</a>. Se actualiza diario; última revisión: ${g.toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric"})}.`;
+ $("pie").innerHTML=`Información tomada de <a href="https://portal.ine.mx/sesiones-del-consejo-general-${anios[0]}/" target="_blank" rel="noopener">las sesiones del Consejo General del INE</a>. Se revisa cada 3 horas; última revisión: ${g.toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric"})}.`;
  filtra();
 }).catch(()=>{$("cuenta").textContent="No se pudieron cargar los datos. Recarga la página."});
 

@@ -28,6 +28,8 @@ S.headers["User-Agent"] = "Mozilla/5.0 (consulta de acuerdos INE; gaabomx.github
 MESES = {m: i for i, m in enumerate(
     "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(), 1)}
 ESTADOS = {}
+LIGERA = os.environ.get("LIGERA") == "1"
+DIAS_RECIENTES = 21
 TIPO_CODIGO = {"ap": "Acuerdo", "rp": "Resolución", "ip": "Informe", "dp": "Dictamen"}
 
 
@@ -212,8 +214,20 @@ def main():
         if not rutas and previas:
             print("  ! no se pudo leer la lista de sesiones; se conservan los datos anteriores")
             return
+        # Corrida ligera (la automática): solo se vuelven a leer las sesiones nuevas o de los
+        # últimos DIAS_RECIENTES días; las demás ya no cambian y se toman de lo guardado.
+        hoy = datetime.now(timezone.utc).date()
+        def reciente(p):
+            vieja = previas.get(PORTAL + p)
+            if not LIGERA or not vieja or not vieja.get("fecha") or not vieja.get("puntos"):
+                return True
+            return (hoy - datetime.strptime(vieja["fecha"], "%Y-%m-%d").date()).days <= DIAS_RECIENTES
+        leer = [p for p in rutas if reciente(p)]
+        if LIGERA:
+            print(f"  corrida ligera: se leen {len(leer)} sesiones nuevas o recientes")
         with ThreadPoolExecutor(2) as ex:
-            res = list(ex.map(lambda p: parsea_sesion(p, anio), rutas))
+            leidas = dict(zip(leer, ex.map(lambda p: parsea_sesion(p, anio), leer)))
+        res = [leidas[p] if p in leidas else previas[PORTAL + p] for p in rutas]
         # Segunda vuelta, más despacio, para las páginas que el portal no entregó bien.
         malas = [i for i, s in enumerate(res) if s is None or not s["fecha"]]
         if malas:
