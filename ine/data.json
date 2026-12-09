@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-09T17:29:33+00:00",
+ "generado": "2026-12-09T17:30:57+00:00",
  "fuente": "https://portal.ine.mx",
  "anios": [
   2026
@@ -2940,10 +2940,6 @@
       {
        "nombre": "CGex202604-15-ap-1-a.pdf",
        "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/188142/CGex202604-15-ap-1-a.pdf"
-      },
-      {
-       "nombre": "CGex202502-19-rp-1-04-PT.pdf",
-       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/179437/CGex202502-19-rp-1-04-PT.pdf"
       }
      ],
      "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/188142",
@@ -3534,21 +3530,25 @@
     {
      "nombre": "Video de la sesión",
      "url": "https://www.youtube.com/watch?v=M_hoIVIGigE"
-    },
-    {
-     "nombre": "Punto Único",
-     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/188277/CG2ex202604-27-ap-unico.pdf"
-    },
-    {
-     "nombre": "Anexo",
-     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/188277/CG2ex202604-27-ap-unico-a.pdf"
-    },
-    {
-     "nombre": "PT",
-     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/179437/CGex202502-19-rp-1-04-PT.pdf"
     }
    ],
-   "puntos": []
+   "puntos": [
+    {
+     "punto": "Único",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/188277/CG2ex202604-27-ap-unico.pdf",
+     "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral por el que se aprueba la modificación del Acuerdo INE/CG171/2026 respecto de la Convocatoria para el proceso de selección y designación de una Consejería Electoral del Instituto Electoral del estado de Puebla y se incorpora la vacante para la Presidencia de dicho Organismo Público Local.",
+     "anexos": [
+      {
+       "nombre": "CG2ex202604-27-ap-unico-a.pdf",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/188277/CG2ex202604-27-ap-unico-a.pdf"
+      }
+     ],
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/188277",
+     "clave": "",
+     "tipo": "Acuerdo",
+     "fecha": "2026-04-27"
+    }
+   ]
   },
   {
    "url": "https://portal.ine.mx/sesion-extraordinaria-del-consejo-general-7-de-mayo-de-2026/",
@@ -4902,21 +4902,25 @@
     {
      "nombre": "Video de la sesión",
      "url": "https://www.youtube.com/watch?v=p7D2MN6RaZY"
-    },
-    {
-     "nombre": "Punto Único",
-     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/188877/CGex202606-22-ap-Unico.pdf"
-    },
-    {
-     "nombre": "Anexo",
-     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/188877/CGex202606-22-ap-Unico-a.pdf"
-    },
-    {
-     "nombre": "PT",
-     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/179437/CGex202502-19-rp-1-04-PT.pdf"
     }
    ],
-   "puntos": []
+   "puntos": [
+    {
+     "punto": "Único",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/188877/CGex202606-22-ap-Unico.pdf",
+     "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral por el que se aprueba la convocatoria para el proceso de selección y designación de la Presidencia y cuatro Consejerías Electorales del Instituto Electoral de Michoacán",
+     "anexos": [
+      {
+       "nombre": "CGex202606-22-ap-Unico-a.pdf",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/188877/CGex202606-22-ap-Unico-a.pdf"
+      }
+     ],
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/188877",
+     "clave": "",
+     "tipo": "Acuerdo",
+     "fecha": "2026-06-22"
+    }
+   ]
   },
   {
    "url": "https://portal.ine.mx/sesion-extraordinaria-del-consejo-general-25-de-junio-de-2026-al-termino/",
@@ -5194,10 +5198,6 @@
       {
        "nombre": "CGex202607-09-ap-2-a.pdf",
        "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/189016/CGex202607-09-ap-2-a.pdf"
-      },
-      {
-       "nombre": "CGex202502-19-rp-1-04-PT.pdf",
-       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/179437/CGex202502-19-rp-1-04-PT.pdf"
       }
      ],
      "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/189016",
@@ -5228,21 +5228,25 @@
     {
      "nombre": "Video de la sesión",
      "url": "https://www.youtube.com/watch?v=BW6yt_xWSP4"
-    },
-    {
-     "nombre": "Punto Único",
-     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/189073/CG2ex202607-13-rp-unico.pdf"
-    },
-    {
-     "nombre": "Voto Concurrente que emite el CE Dr. Uuc-kib Espadas Ancona",
-     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/189073/CG2ex202607-13-rp-unico-VC-UEA.pdf"
-    },
-    {
-     "nombre": "PT",
-     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/179437/CGex202502-19-rp-1-04-PT.pdf"
     }
    ],
-   "puntos": []
+   "puntos": [
+    {
+     "punto": "Único",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/189073/CG2ex202607-13-rp-unico.pdf",
+     "asunto": "Resolución del Consejo General del Instituto Nacional Electoral por el que se aprueba ejercer la facultad de atracción respecto de diversos asuntos competencia del Instituto Electoral de Michoacán relacionados con procedimientos de consulta previa, libre e informada para el ejercicio del derecho al autogobierno y la administración directa de recursos públicos de comunidades indígenas, así como con la acreditación de nuevos partidos políticos nacionales y la modificación de los montos de distribución y calendario de prerrogativas para el ejercicio 2026.",
+     "anexos": [
+      {
+       "nombre": "CG2ex202607-13-rp-unico-VC-UEA.pdf",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/189073/CG2ex202607-13-rp-unico-VC-UEA.pdf"
+      }
+     ],
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/189073",
+     "clave": "",
+     "tipo": "Resolución",
+     "fecha": "2026-07-13"
+    }
+   ]
   },
   {
    "url": "https://portal.ine.mx/sesion-extraordinaria-del-consejo-general-13-de-julio-de-2026/",
@@ -6701,14 +6705,6 @@
       {
        "nombre": "CGex202611-05-ap-12.pdf",
        "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/190912/CGex202611-05-ap-12.pdf"
-      },
-      {
-       "nombre": "CGex202611-05-ap-12-a2.pdf",
-       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/190912/CGex202611-05-ap-12-a2.pdf"
-      },
-      {
-       "nombre": "CGex202611-05-ap-12-a3.pdf",
-       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/190912/CGex202611-05-ap-12-a3.pdf"
       }
      ],
      "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/189760",
@@ -6801,18 +6797,6 @@
       {
        "nombre": "CGex202609-03-ap-23-a2.zip",
        "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/189761/CGex202609-03-ap-23-a2.zip"
-      },
-      {
-       "nombre": "SUP-RAP-207/2026",
-       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/190350/CGex202609-29-ap-10-a3.pdf"
-      },
-      {
-       "nombre": "CGex202609-29-ap-10-a1.pdf",
-       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/190350/CGex202609-29-ap-10-a1.pdf"
-      },
-      {
-       "nombre": "CGex202609-29-ap-10-a2.pdf",
-       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/190350/CGex202609-29-ap-10-a2.pdf"
       }
      ],
      "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/189761",
@@ -6868,17 +6852,20 @@
     {
      "nombre": "Video de la sesión",
      "url": "https://www.youtube.com/watch?v=Ft7W3H6PLA4"
-    },
-    {
-     "nombre": "Punto Único",
-     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/190051/CG3ex202609-10-ap-unico.pdf"
-    },
-    {
-     "nombre": "PT",
-     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/179437/CGex202502-19-rp-1-04-PT.pdf"
     }
    ],
-   "puntos": []
+   "puntos": [
+    {
+     "punto": "Único",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/190051/CG3ex202609-10-ap-unico.pdf",
+     "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral por el que se da respuesta al Ciudadano Rafael Linares Rivera en acatamiento a la sentencia dictada por la Sala Superior del Tribunal Electoral del Poder Judicial de la Federación, en el expediente del Juicio para la Protección de los Derechos Político-Electorales de la ciudadanía SUP-JDC-321/2026 y acumulado.",
+     "anexos": [],
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/190051",
+     "clave": "",
+     "tipo": "Acuerdo",
+     "fecha": "2026-09-10"
+    }
+   ]
   },
   {
    "url": "https://portal.ine.mx/sesion-extraordinaria-del-consejo-general-10-de-septiembre-de-2026-al-termino/",
@@ -6960,13 +6947,20 @@
     {
      "nombre": "Video de la sesión",
      "url": "https://www.youtube.com/watch?v=Ft7W3H6PLA4"
-    },
-    {
-     "nombre": "PT",
-     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/179437/CGex202502-19-rp-1-04-PT.pdf"
     }
    ],
-   "puntos": []
+   "puntos": [
+    {
+     "punto": "Único",
+     "doc": null,
+     "asunto": "Intervenciones de los miembros del Consejo General con motivo del inicio del Proceso Electoral Federal 2026-2027.",
+     "anexos": [],
+     "ficha": "",
+     "clave": "",
+     "tipo": "Otro",
+     "fecha": "2026-09-10"
+    }
+   ]
   },
   {
    "url": "https://portal.ine.mx/sesion-extraordinaria-del-consejo-general-17-de-septiembre-de-2026-al-termino/",
@@ -8119,17 +8113,20 @@
     {
      "nombre": "Video de la sesión",
      "url": "https://www.youtube.com/watch?v=jXPkstJs-54"
-    },
-    {
-     "nombre": "Punto Único",
-     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/190660/CGex202610-27-ap-Unico.pdf"
-    },
-    {
-     "nombre": "PT",
-     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/179437/CGex202502-19-rp-1-04-PT.pdf"
     }
    ],
-   "puntos": []
+   "puntos": [
+    {
+     "punto": "Único",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/190660/CGex202610-27-ap-Unico.pdf",
+     "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral por el que se designa provisionalmente a la Consejera Electoral, Blanca Yassahara Cruz García en el cargo de Consejera Presidenta del Consejo General del Instituto Nacional Electoral, hasta que la Cámara de diputaciones del Congreso de la Unión designe a la persona que ocupará la Presidencia por el periodo restante.",
+     "anexos": [],
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/190660",
+     "clave": "",
+     "tipo": "Acuerdo",
+     "fecha": "2026-10-27"
+    }
+   ]
   },
   {
    "url": "https://portal.ine.mx/sesion-ordinaria-del-consejo-general-29-de-octubre-de-2026/",
@@ -8602,21 +8599,29 @@
     {
      "nombre": "Video de la sesión",
      "url": "https://www.youtube.com/watch?v=S-2gwJ7omHU"
-    },
-    {
-     "nombre": "Punto Único",
-     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/190815/CGex202611-02-ap-unico.pdf"
-    },
-    {
-     "nombre": "Guerrero",
-     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/190815/CGex202611-02-ap-unico-a1.pdf"
-    },
-    {
-     "nombre": "Oaxaca",
-     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/190815/CGex202611-02-ap-unico-a2.pdf"
     }
    ],
-   "puntos": []
+   "puntos": [
+    {
+     "punto": "Único",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/190815/CGex202611-02-ap-unico.pdf",
+     "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral relativo a la designación de las Consejerías Electorales de los Organismos Públicos Locales de Guerrero y Oaxaca.",
+     "anexos": [
+      {
+       "nombre": "CGex202611-02-ap-unico-a1.pdf",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/190815/CGex202611-02-ap-unico-a1.pdf"
+      },
+      {
+       "nombre": "CGex202611-02-ap-unico-a2.pdf",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/190815/CGex202611-02-ap-unico-a2.pdf"
+      }
+     ],
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/190815",
+     "clave": "",
+     "tipo": "Acuerdo",
+     "fecha": "2026-11-02"
+    }
+   ]
   },
   {
    "url": "https://portal.ine.mx/sesion-extraordinaria-del-consejo-general-05-de-noviembre-de-2026-al-termino-de-la-sesion-ext-de-las-1000-horas/",
@@ -8639,21 +8644,25 @@
     {
      "nombre": "Video de la sesión",
      "url": "https://www.youtube.com/watch?v=4aVGuevgJUE"
-    },
-    {
-     "nombre": "Punto Único",
-     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/190851/CG2ex202611-05-ap-unico.pdf"
-    },
-    {
-     "nombre": "Anexo",
-     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/190851/CG2ex202611-05-ap-unico-a.pdf"
-    },
-    {
-     "nombre": "PT",
-     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/179437/CGex202502-19-rp-1-04-PT.pdf"
     }
    ],
-   "puntos": []
+   "puntos": [
+    {
+     "punto": "Único",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/190851/CG2ex202611-05-ap-unico.pdf",
+     "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral por el que se aprueba la integración del Comité Técnico Asesor del Programa de Resultados Electorales Preliminares para el proceso electoral federal 2026-2027.",
+     "anexos": [
+      {
+       "nombre": "CG2ex202611-05-ap-unico-a.pdf",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/190851/CG2ex202611-05-ap-unico-a.pdf"
+      }
+     ],
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/190851",
+     "clave": "",
+     "tipo": "Acuerdo",
+     "fecha": "2026-11-05"
+    }
+   ]
   },
   {
    "url": "https://portal.ine.mx/sesion-extraordinaria-del-consejo-general-05-de-noviembre-de-2026-al-termino/",
@@ -9001,17 +9010,20 @@
     {
      "nombre": "Video de la sesión",
      "url": "https://www.youtube.com/watch?v=WDvPzUquU4o"
-    },
-    {
-     "nombre": "Punto Único",
-     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/190955/CGex202611-11-ap-unico.pdf"
-    },
-    {
-     "nombre": "PT",
-     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/179437/CGex202502-19-rp-1-04-PT.pdf"
     }
    ],
-   "puntos": []
+   "puntos": [
+    {
+     "punto": "Único",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/190955/CGex202611-11-ap-unico.pdf",
+     "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral por el que se aprueban las bases para la implementación del Sistema de Contabilidad en Línea y se establecen las consideraciones para su puesta en operación.",
+     "anexos": [],
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/190955",
+     "clave": "",
+     "tipo": "Acuerdo",
+     "fecha": "2026-11-11"
+    }
+   ]
   },
   {
    "url": "https://portal.ine.mx/sesion-extraordinaria-del-consejo-general-13-de-noviembre-de-2026/",
@@ -9242,10 +9254,6 @@
       {
        "nombre": "CGex202610-08-Acta.pdf",
        "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191010/CGex202610-08-Acta.pdf"
-      },
-      {
-       "nombre": "CGex202502-19-rp-1-04-PT.pdf",
-       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/179437/CGex202502-19-rp-1-04-PT.pdf"
       }
      ],
      "ficha": "",
@@ -9593,12 +9601,7 @@
      "punto": "22",
      "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191076/CGor202611-30-ip-22.pdf",
      "asunto": "Quinto Informe Bimestral que remite la Secretaría Ejecutiva, a través de la Dirección Ejecutiva de Administración, sobre la situación presupuestal del Instituto Nacional Electoral para el ejercicio fiscal 2026.",
-     "anexos": [
-      {
-       "nombre": "CGex202502-19-rp-1-04-PT.pdf",
-       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/179437/CGex202502-19-rp-1-04-PT.pdf"
-      }
-     ],
+     "anexos": [],
      "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191076",
      "clave": "",
      "tipo": "Informe",
@@ -9623,17 +9626,20 @@
     {
      "nombre": "Video de la sesión",
      "url": "https://www.youtube.com/watch?v=rlfuHcOG19U"
-    },
-    {
-     "nombre": "Punto Único",
-     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191162/CG2ex202612-03-ap-unico.pdf"
-    },
-    {
-     "nombre": "PT",
-     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/179437/CGex202502-19-rp-1-04-PT.pdf"
     }
    ],
-   "puntos": []
+   "puntos": [
+    {
+     "punto": "Único",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191162/CG2ex202612-03-ap-unico.pdf",
+     "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral por el que se designa al ciudadano Juan Gabriel García Ruíz como titular de la Secretaría Ejecutiva del Instituto Nacional Electoral, por un período de seis años.",
+     "anexos": [],
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191162",
+     "clave": "",
+     "tipo": "Acuerdo",
+     "fecha": "2026-12-03"
+    }
+   ]
   },
   {
    "url": "https://portal.ine.mx/sesion-extraordinaria-del-consejo-general-03-de-diciembre-de-2026/",
