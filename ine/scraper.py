@@ -222,6 +222,13 @@ def main():
             print(f"  {s['fecha']} {s['tipo']:<15} {len(s['puntos']):>3} puntos  {p}")
             datos["sesiones"].append(s)
 
+    # Los años que no se volvieron a leer se conservan tal cual (la corrida diaria lee solo el actual).
+    nuevas = {s["url"] for s in datos["sesiones"]}
+    for url, s in previas.items():
+        if url not in nuevas and s.get("fecha") and int(s["fecha"][:4]) not in anios:
+            datos["sesiones"].append(s)
+    datos["anios"] = sorted({int(s["fecha"][:4]) for s in datos["sesiones"] if s.get("fecha")})
+
     # Anexos copiados de otra sesión: su archivo es de otra fecha y además aparece
     # en dos o más sesiones (p. ej. el mismo .zip del 25 de junio en varias páginas).
     apariciones = {}
