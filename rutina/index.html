@@ -193,6 +193,40 @@ footer{font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding
   .rules{grid-template-columns:1fr}
   .ctrls .ctrl{padding:6px 9px}
 }
+/* Vistas: entreno / comida */
+.views{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:5px;align-self:flex-start}
+.views button{background:transparent;border:0;border-radius:10px;padding:9px 18px;font-weight:800;font-size:14px;color:var(--mute)}
+.views button[aria-selected="true"]{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--accent-ink);box-shadow:var(--glow)}
+body[data-view="food"] .v-train{display:none!important}
+body:not([data-view="food"]) .v-food{display:none!important}
+.food{display:flex;flex-direction:column;gap:20px}
+.fhead{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:stretch}
+.fhead p{margin:10px 0 0;color:var(--mute);max-width:56ch}
+.macros{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.macros div{background:#121417;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.macros b{font-family:var(--display);font-size:19px;display:block;line-height:1.1;margin-bottom:2px}
+.macros span{font-size:12px;color:var(--mute)}
+.menus{display:flex;gap:8px;flex-wrap:wrap}
+.menus button{background:#0f1113;border:1px solid #2e3338;border-radius:999px;padding:9px 14px;font-weight:700;font-size:13.5px}
+.menus button[aria-pressed="true"]{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--accent-ink);border-color:transparent;box-shadow:var(--glow)}
+.meals{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.meal{background:#121417;border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.meal.ok{border-color:rgba(95,224,160,.6);box-shadow:0 0 14px rgba(95,224,160,.2)}
+.meal h3{font-size:15px}
+.meal .when{font-size:11.5px;color:var(--mute);margin-top:3px}
+.meal ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;flex:1}
+.meal li{display:grid;grid-template-columns:64px 1fr;gap:8px;font-size:13.5px;line-height:1.3}
+.meal li em{font-style:normal;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.meal .mk{font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px;display:flex;justify-content:space-between;gap:8px}
+.meal .eat{background:transparent;border:1px solid var(--line);border-radius:10px;padding:8px;font-weight:700;font-size:13px}
+.meal.ok .eat{background:var(--good);border-color:var(--good);color:#062012}
+.swaps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.swap{background:#121417;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px;font-size:13.5px}
+.swap s{color:#e6a59a;text-decoration-color:#b8584a}
+.swap b{color:var(--good)}
+.swap span{font-size:12.5px;color:var(--mute)}
+@media (max-width:900px){.fhead{grid-template-columns:1fr}.meals{grid-template-columns:1fr 1fr}.swaps{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.meals,.swaps{grid-template-columns:1fr}.macros b{font-size:16px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -243,9 +277,70 @@ footer{font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding
   </form>
 </section>
 
-<nav class="days" id="days" aria-label="Días de la semana"></nav>
+<div class="views" role="tablist" aria-label="Secciones">
+  <button type="button" role="tab" id="tab-train" aria-selected="true">Entreno</button>
+  <button type="button" role="tab" id="tab-food" aria-selected="false">Alimentación</button>
+</div>
 
-<section class="main">
+<section class="food v-food" id="comida">
+  <div class="fhead">
+    <div class="card">
+      <div class="eyebrow live">Déficit calórico</div>
+      <h2 style="margin-top:8px">Qué comer para bajar la panza</h2>
+      <p>Para quemar la grasa del abdomen tienes que comer un poco menos de lo que gastas, sin bajarle a la proteína para no perder músculo. Este menú ya viene ajustado a tus calorías. Las porciones cambian solas si mueves tu peso o tu meta.</p>
+      <p class="note" style="margin-top:10px">Ojo: no existe quemar grasa solo de la panza. Bajas de todo el cuerpo y el abdomen suele ser lo último en marcarse, así que dale tiempo y no le bajes más a la comida.</p>
+    </div>
+    <div class="card">
+      <div class="goal-out" style="margin-top:0;grid-template-columns:1fr">
+        <div class="big"><b class="num" id="f-kcal">—</b><span id="f-kcal-l">calorías al día</span></div>
+      </div>
+      <div class="macros">
+        <div><b class="num" id="f-p">—</b><span>Proteína</span></div>
+        <div><b class="num" id="f-c">—</b><span>Carbohidratos</span></div>
+        <div><b class="num" id="f-g">—</b><span>Grasas</span></div>
+      </div>
+      <div class="track">
+        <div class="lbl"><span>Comidas de hoy</span><span id="f-today">0/4</span></div>
+        <div class="pbar"><i id="f-bar"></i></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="list-head">
+      <div><div class="eyebrow">Tu menú</div><h2>Elige un menú para hoy</h2><p>Los tres dan casi las mismas calorías. Cambia de menú cuando quieras para no aburrirte.</p></div>
+    </div>
+    <div class="menus" id="f-menus"></div>
+    <div class="meals" id="f-meals" style="margin-top:14px"></div>
+    <p class="note">Verduras (nopales, calabacita, brócoli, pepino, jitomate, lechuga) y salsa: libres, come las que quieras. Cocina con 1 cucharadita de aceite por comida, no más. Pesa la carne ya cocida. Toma 2–3 litros de agua al día.</p>
+  </div>
+
+  <div class="card">
+    <div class="sec-head"><div class="eyebrow">Cambios que más ayudan</div><h2>Cambia esto por esto</h2></div>
+    <div class="swaps">
+      <div class="swap"><s>Refresco o jugo</s><b>Agua mineral con limón, agua natural o refresco sin azúcar</b><span>Un refresco de 600 ml trae unas 250 calorías que no te llenan.</span></div>
+      <div class="swap"><s>Pan dulce o galletas</s><b>Yogur griego con fruta</b><span>Te llena más, con proteína y la mitad de calorías.</span></div>
+      <div class="swap"><s>Tortilla de harina</s><b>Tortilla de maíz</b><span>Casi la mitad de calorías por pieza.</span></div>
+      <div class="swap"><s>Fritos, capeados, garnachas</s><b>Asado, a la plancha o al horno</b><span>Lo frito puede duplicar las calorías del mismo platillo.</span></div>
+      <div class="swap"><s>Cerveza o alcohol</s><b>Agua mineral o cerveza light, solo el fin de semana</b><span>El alcohol frena la quema de grasa y te da más hambre.</span></div>
+      <div class="swap"><s>Papitas o botanas</s><b>Jícama, pepino o pepino con chile y limón</b><span>Truenan igual y casi no tienen calorías.</span></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">Para que sí funcione</div><h2>Cuatro reglas de la comida</h2></div>
+    <div class="rules">
+      <div class="rule"><h3>Proteína en cada comida</h3><p>Huevo, pollo, atún, res magra, pescado, yogur griego o panela. Es lo que te quita el hambre y cuida tu músculo.</p></div>
+      <div class="rule"><h3>Pésate igual</h3><p>Diario en ayunas, después del baño. Fíjate en el promedio de la semana, no en un solo día.</p></div>
+      <div class="rule"><h3>Ajusta cada 2 semanas</h3><p>Si tu promedio no baja en 2 semanas, quita 1 tortilla o ¼ de taza de arroz por comida.</p></div>
+      <div class="rule"><h3>No te mates de hambre</h3><p>Comer muy poco te quita músculo y energía para entrenar. Una comida libre a la semana está bien.</p></div>
+    </div>
+  </section>
+</section>
+
+<nav class="days v-train" id="days" aria-label="Días de la semana"></nav>
+
+<section class="main v-train">
   <div class="card coach" aria-label="Entrenador animado">
     <div class="stage">
       <div id="stage3d"></div>
@@ -296,7 +391,7 @@ footer{font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding
   </div>
 </section>
 
-<section class="two">
+<section class="two v-train">
   <div class="card">
     <div class="sec-head">
       <div class="eyebrow">Tu progreso</div>
@@ -367,7 +462,7 @@ footer{font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding
   </div>
 </section>
 
-<section>
+<section class="v-train">
   <div class="sec-head"><div class="eyebrow">Lo que hace que funcione</div><h2>Cuatro reglas</h2></div>
   <div class="rules">
     <div class="rule"><h3>Sube la carga</h3><p>Cada semana agrega una rep o un poco de peso. Si siempre levantas lo mismo, tu cuerpo no cambia.</p></div>
@@ -1323,7 +1418,7 @@ $("wform").addEventListener("submit",e=>{
   const today=new Date().toISOString().slice(0,10);
   const W=state.weights; if(W.length&&W[W.length-1].date===today) W[W.length-1].kg=v; else W.push({date:today,kg:v});
   state.goal.peso=v; $("g-peso").value=v; $("w-kg").value="";
-  save(); renderStats(); renderChart(); renderGoal();
+  save(); renderStats(); renderChart(); renderGoal(); renderFood();
 });
 $("w-undo").addEventListener("click",()=>{state.weights.pop(); save(); renderStats(); renderChart(); renderGoal();});
 
@@ -1357,7 +1452,7 @@ function renderGoal(){
   } else {$("t-start").textContent="Inicio"; $("t-pct").textContent="Registra tu peso para ver tu avance"; $("t-bar").style.width="0%";}
 }
 ["g-peso","g-alt","g-grasa","g-meta","g-ritmo"].forEach(id=>{
-  $(id).addEventListener("input",()=>{const k={"g-peso":"peso","g-alt":"alt","g-grasa":"grasa","g-meta":"meta","g-ritmo":"ritmo"}[id]; state.goal[k]=$(id).value; save(); renderGoal(); renderChart();});
+  $(id).addEventListener("input",()=>{const k={"g-peso":"peso","g-alt":"alt","g-grasa":"grasa","g-meta":"meta","g-ritmo":"ritmo"}[id]; state.goal[k]=$(id).value; save(); renderGoal(); renderChart(); renderFood();});
 });
 function fillGoal(){const g=state.goal; $("g-peso").value=g.peso; $("g-alt").value=g.alt; $("g-grasa").value=g.grasa; $("g-meta").value=g.meta; $("g-ritmo").value=g.ritmo;}
 
@@ -1413,7 +1508,97 @@ $("sform").addEventListener("submit",e=>{
   window.scrollTo({top:0,behavior:"smooth"});
 });
 
-function renderAll(){DAYS=buildPlan(state.profile); renderHead(); fillGoal(); renderDays(); renderDay(); renderCoach(); renderStats(); renderWeek(); renderChart(); renderGoal();}
+/* ---------- Alimentación (déficit) ---------- */
+// [nombre, kcal por unidad, proteína por unidad, unidad, paso de redondeo, libre]
+const FOOD={
+  huevo:["Huevos",72,6.3,"pz",1],tort:["Tortillas de maíz",60,1.5,"pz",1],frij:["Frijoles de olla",225,15,"taza",0.25],
+  pollo:["Pechuga de pollo",1.65,0.31,"g",10],res:["Bistec de res magro",2.0,0.29,"g",10],pesc:["Pescado blanco (tilapia)",1.28,0.26,"g",10],
+  atun:["Atún en agua",110,25,"lata",0.5],arroz:["Arroz cocido",205,4,"taza",0.25],papa:["Papa cocida",0.87,0.02,"g",10],
+  avena:["Avena",3.8,0.13,"g",5],leche:["Leche descremada",85,8.5,"taza",0.25],yog:["Yogur griego natural sin azúcar",0.6,0.1,"g",10],
+  whey:["Proteína en polvo",120,24,"scoop",0.5],platano:["Plátano",105,1.3,"pz",0.5],manz:["Manzana",95,0.5,"pz",1],papaya:["Papaya o fresas",55,0.7,"taza",0.25],
+  aguac:["Aguacate",1.6,0.02,"g",5],panela:["Queso panela",2.5,0.18,"g",10],pavo:["Jamón de pavo",30,5,"reb",1],pan:["Pan integral",75,4,"reb",1],
+  cacah:["Cacahuates o almendras",5.8,0.21,"g",5],verd:["Verduras",30,2,"taza",0.5,1],salsa:["Salsa al gusto",0,0,"",0,1]
+};
+const MENUS=[
+  {n:"Mexicano clásico",m:[
+    ["Desayuno","7–9 am",[["huevo",3],["verd",1],["tort",2],["frij",0.5],["papaya",1],["salsa",0]]],
+    ["Comida","1–3 pm",[["pollo",180],["arroz",0.75],["verd",2],["tort",2],["aguac",40]]],
+    ["Colación","5–6 pm",[["yog",200],["manz",1]]],
+    ["Cena","8–9 pm",[["atun",1],["tort",2],["panela",50],["aguac",30],["verd",1],["salsa",0]]]]},
+  {n:"Rápido / para llevar",m:[
+    ["Desayuno","7–9 am",[["avena",50],["leche",1],["platano",1],["whey",1]]],
+    ["Comida","1–3 pm",[["res",170],["papa",150],["verd",2],["tort",2],["salsa",0]]],
+    ["Colación","5–6 pm",[["pavo",4],["pan",2]]],
+    ["Cena","8–9 pm",[["huevo",2],["panela",60],["tort",2],["frij",0.5],["verd",1]]]]},
+  {n:"Ligero y fresco",m:[
+    ["Desayuno","7–9 am",[["yog",250],["avena",40],["papaya",1],["cacah",15]]],
+    ["Comida","1–3 pm",[["pesc",200],["arroz",0.5],["verd",2],["aguac",50],["tort",2]]],
+    ["Colación","5–6 pm",[["leche",1],["whey",1],["platano",1]]],
+    ["Cena","8–9 pm",[["pollo",130],["tort",3],["verd",1],["salsa",0]]]]}
+];
+function localDay(){const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+const FR={0.25:"¼",0.5:"½",0.75:"¾"};
+function fq(q,u){
+  const w=Math.floor(q+1e-9), r=Math.round((q-w)*100)/100, s=(w?w:"")+(FR[r]||(r?String(r).slice(1):""));
+  const t=s||"0";
+  if(u==="g") return t+" g";
+  if(u==="pz") return t;
+  if(u==="taza") return t+(q>1?" tazas":" taza");
+  if(u==="lata") return t+(q>1?" latas":" lata");
+  if(u==="reb") return t+" reb.";
+  if(u==="scoop") return t+" scoop";
+  return t;
+}
+function foodTarget(){
+  const r=goalCalc(), pf=Object.assign({},DEF_PROFILE,state.profile||{}), floor=pf.sexo==="m"?1200:1500;
+  let kcal=Math.max(floor,r.kcal); const capped=kcal!==r.kcal;
+  if(r.target>=r.W) kcal=Math.round((kcal+r.W*.0075*7700/7)/50)*50; // ya en meta: mantenimiento
+  const p=r.prot, g=Math.round(kcal*.25/9), c=Math.max(0,Math.round((kcal-p*4-g*9)/4));
+  return {kcal,p,g,c,capped,maint:r.target>=r.W};
+}
+function scaleMeal(items,f){
+  return items.map(([k,q])=>{const d=FOOD[k]; if(d[5]) return {k,d,q};
+    let v=q*f; v=Math.max(d[4],Math.round(v/d[4])*d[4]); return {k,d,q:v};});
+}
+function renderFood(){
+  if(!$("f-kcal")) return;
+  const t=foodTarget(), mi=Math.min(MENUS.length-1,+state.menu||0), M=MENUS[mi];
+  $("f-kcal").textContent=t.kcal.toLocaleString("es-MX");
+  $("f-kcal-l").textContent=t.maint?"calorías al día · ya estás en tu meta, esto es para mantener":(t.capped?"calorías al día · no bajes de aquí aunque quieras ir más rápido":"calorías al día para bajar grasa");
+  $("f-p").textContent=t.p+" g"; $("f-c").textContent=t.c+" g"; $("f-g").textContent=t.g+" g";
+  $("f-menus").innerHTML=MENUS.map((m,i)=>'<button type="button" data-m="'+i+'" aria-pressed="'+(i===mi)+'">'+m.n+'</button>').join("");
+  let base=0; M.m.forEach(x=>x[2].forEach(([k,q])=>{if(!FOOD[k][5]) base+=FOOD[k][1]*q;}));
+  const f=Math.max(.6,Math.min(1.7,t.kcal/base));
+  const day=localDay(); state.ate=state.ate||{}; const ate=state.ate[day]||[];
+  let html="", tk=0;
+  M.m.forEach((ml,i)=>{
+    const its=scaleMeal(ml[2],f); let kc=0,pr=0;
+    its.forEach(o=>{kc+=o.d[1]*o.q; pr+=o.d[2]*o.q;}); tk+=kc;
+    html+='<article class="meal'+(ate[i]?" ok":"")+'"><div><h3>'+ml[0]+'</h3><div class="when">'+ml[1]+'</div></div><ul>'+
+      its.map(o=>'<li><em>'+(o.d[5]?(o.d[3]?fq(o.q,o.d[3])+"+":"libre"):fq(o.q,o.d[3]))+'</em><span>'+o.d[0]+'</span></li>').join("")+
+      '</ul><div class="mk"><span>≈ '+Math.round(kc/10)*10+' kcal</span><span>'+Math.round(pr)+' g proteína</span></div>'+
+      '<button type="button" class="eat" data-i="'+i+'" aria-pressed="'+!!ate[i]+'">'+(ate[i]?"✓ Ya lo comí":"Marcar como comido")+'</button></article>';
+  });
+  $("f-meals").innerHTML=html;
+  const n=M.m.filter((_,i)=>ate[i]).length;
+  $("f-today").textContent=n+"/"+M.m.length+" · menú ≈ "+(Math.round(tk/10)*10).toLocaleString("es-MX")+" kcal";
+  $("f-bar").style.width=Math.round(n/M.m.length*100)+"%";
+}
+$("f-menus").addEventListener("click",e=>{const b=e.target.closest("button[data-m]"); if(!b) return; state.menu=+b.dataset.m; save(); renderFood();});
+$("f-meals").addEventListener("click",e=>{const b=e.target.closest("button.eat"); if(!b) return;
+  const day=localDay(); state.ate=state.ate||{};
+  for(const k in state.ate) if(k<day&&Object.keys(state.ate).length>30) delete state.ate[k];
+  const a=state.ate[day]=state.ate[day]||[]; a[+b.dataset.i]=!a[+b.dataset.i]; save(); renderFood();});
+function setView(v){
+  document.body.dataset.view=v;
+  $("tab-train").setAttribute("aria-selected",String(v!=="food")); $("tab-food").setAttribute("aria-selected",String(v==="food"));
+  if(history.replaceState) history.replaceState(null,"",v==="food"?"#comida":location.pathname);
+}
+$("tab-train").addEventListener("click",()=>setView("train"));
+$("tab-food").addEventListener("click",()=>{setView("food"); renderFood();});
+if(location.hash==="#comida") setView("food");
+
+function renderAll(){DAYS=buildPlan(state.profile); renderHead(); fillGoal(); renderDays(); renderDay(); renderCoach(); renderStats(); renderWeek(); renderChart(); renderGoal(); renderFood();}
 
 T3=init3D();
 if(T3){document.querySelector(".stage").classList.add("is3d"); buildBody(); buildDyn();}
