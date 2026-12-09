@@ -125,44 +125,37 @@ def parsea_sesion(path, anio):
             if not any(a["url"] == href for a in actual["anexos"]):
                 actual["anexos"].append({"nombre": etiqueta or href.rsplit("/", 1)[-1], "url": href})
 
-    # Las plantillas de la página repiten cajas viejas (p. ej. un voto del PT de 2025)
-    # en todos los puntos: se quitan los enlaces que salen en 2+ puntos y no son de esta sesión.
+    # Algunas páginas traen cajas copiadas de otra sesión (puntos completos de otra fecha,
+    # o un voto del PT de 2025 repetido en cada punto). Se reconocen por la fecha que
+    # viene en el nombre del archivo (CGex202607-09-ap-1.pdf = 9 de julio).
+    md = (sesion["fecha"] or "")[5:]
+
+    def ajeno(url):
+        f = fecha_archivo(url)
+        return bool(f and md and f != md)
+
+    quitados = [p["punto"] for p in puntos if p["doc"] and ajeno(p["doc"])]
+    puntos = [p for p in puntos if not (p["doc"] and ajeno(p["doc"]))]
     cuenta = {}
     for p in puntos:
         for a in p["anexos"]:
             cuenta[a["url"]] = cuenta.get(a["url"], 0) + 1
-    prefijo = None
     for p in puntos:
-        if p["doc"]:
-            prefijo = re.match(r"(CG[a-z]*\d{6}-\d{2})", p["doc"].rsplit("/", 1)[-1])
-            if prefijo:
-                prefijo = prefijo.group(1)
-                break
-    for p in puntos:
-        p["anexos"] = [a for a in p["anexos"] if not (
-            cuenta[a["url"]] > 1 and prefijo and prefijo not in a["url"])]
+        p["anexos"] = [a for a in p["anexos"] if not (cuenta[a["url"]] > 1 and ajeno(a["url"]))]
+    if quitados:
+        print(f"  · {path}: quité puntos copiados de otra sesión: {quitados}")
+    if not puntos:
+        print(f"  · {path}: sin puntos. Estructura:")
+        for w in widgets[:25]:
+            print("     ", w.get("data-widget_type", "?"), "|", limpia(w.get_text(" "))[:90], "|",
+                  [a["href"].rsplit("/", 1)[-1] for a in w.find_all("a", href=True)][:3])
     sesion["puntos"] = puntos
     return sesion
 
 
-def meta_repo(handle):
-    r = get(f"{REPO}/rest/handle/{handle}?expand=metadata", headers={"Accept": "application/json"})
-    if not r:
-        return None
-    try:
-        j = r.json()
-    except ValueError:
-        return None
-    md = {}
-    for m in j.get("metadata", []):
-        md.setdefault(m["key"], []).append(m["value"])
-    return {
-        "clave": "; ".join(md.get("dc.identifier.govdoc", [])),
-        "tipo": (md.get("dc.type") or [""])[0],
-        "titulo": (md.get("dc.title") or [""])[0],
-        "fecha": (md.get("ine.sesion.fecha") or [""])[0],
-        "punto": (md.get("ine.sesion.punto") or [""])[0],
-    }
+def fecha_archivo(url):
+    m = re.search(r"/CG\d?[a-z]*\d{4}(\d{2})-(\d{1,2})[-_]", url or "")
+    return f"{m.group(1)}-{int(m.group(2)):02d}" if m else None
 
 
 def tipo_por_archivo(url):
@@ -172,9 +165,10 @@ def tipo_por_archivo(url):
 
 def tipo_por_asunto(asunto):
     a = asunto.lower()
-    for k in ("acuerdo", "resolución", "informe", "dictamen", "proyecto de acuerdo", "proyecto de resolución"):
+    for k, t in (("proyecto de acuerdo", "Acuerdo"), ("proyecto de resoluci", "Resolución"), ("acuerdo", "Acuerdo"),
+                 ("resoluci", "Resolución"), ("informe", "Informe"), ("dictamen", "Dictamen"), ("acta", "Acta")):
         if a.startswith(k):
-            return {"proyecto de acuerdo": "Acuerdo", "proyecto de resolución": "Resolución"}.get(k, k.capitalize())
+            return t
     return "Otro"
 
 
@@ -194,29 +188,27 @@ def main():
             print(f"  {s['fecha']} {s['tipo']:<15} {len(s['puntos']):>3} puntos  {p}")
             datos["sesiones"].append(s)
 
-    # Claves desde el repositorio (documento principal y cada anexo del repositorio).
-    handles = set()
-    for s in datos["sesiones"]:
-        for p in s["puntos"]:
-            for u in [p["doc"]] + [a["url"] for a in p["anexos"]]:
-                h = handle_de(u or "")
-                if h:
-                    handles.add(h)
-    print("consultando", len(handles), "registros del repositorio…")
-    with ThreadPoolExecutor(8) as ex:
-        metas = dict(zip(handles, ex.map(meta_repo, handles)))
+    # El Repositorio Documental no deja consultas automáticas (responde 403), así que la
+    # clave sale de ine/claves.json (registro del repositorio -> clave), que se llena a mano.
+    # Cada documento lleva el enlace a su ficha en el repositorio, donde viene la clave.
+    archivo_claves = OUT.with_name("claves.json")
+    claves = json.loads(archivo_claves.read_text(encoding="utf-8")) if archivo_claves.exists() else {}
+    metas = {h: {"clave": c} for h, c in claves.items()}
 
     sin_clave = 0
     for s in datos["sesiones"]:
         for p in s["puntos"]:
-            m = metas.get(handle_de(p["doc"] or "")) or {}
+            h = handle_de(p["doc"] or "")
+            p["ficha"] = f"{REPO}/xmlui/handle/{h}" if h else ""
+            m = metas.get(h) or {}
             p["clave"] = m.get("clave", "")
-            p["tipo"] = m.get("tipo") or tipo_por_archivo(p["doc"]) or tipo_por_asunto(p["asunto"])
+            tipo_a = tipo_por_asunto(p["asunto"])
+            p["tipo"] = tipo_a if tipo_a != "Otro" else (tipo_por_archivo(p["doc"]) or "Otro")
             p["fecha"] = m.get("fecha") or s["fecha"]
             if not p["asunto"] and m.get("titulo"):
                 p["asunto"] = m["titulo"]
             for a in p["anexos"]:
-                ma = metas.get(handle_de(a["url"])) or {}
+                ma = metas.get(handle_de(a["url"] or "")) or {}
                 if ma.get("clave") and ma["clave"] != p["clave"]:
                     a["clave"] = ma["clave"]
             if p["tipo"] in ("Acuerdo", "Resolución") and not p["clave"]:
