@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-09T17:44:34+00:00",
+ "generado": "2026-12-09T17:50:57+00:00",
  "fuente": "https://portal.ine.mx",
  "anios": [
   2024,
@@ -13641,6 +13641,16 @@
    ],
    "puntos": [
     {
+     "punto": "1",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/178683/CG2ex202411-21-Acta.pdf",
+     "asunto": "Acta de la sesión extraordinaria celebrada el 21 de noviembre de 2024.",
+     "anexos": [],
+     "tipo": "Acta",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/178683",
+     "clave": "",
+     "fecha": "2024-12-13"
+    },
+    {
      "punto": "2",
      "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/177959/CG2ex202412-13-ap-2.pdf",
      "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral por el que se aprueban los modelos y la producción de los materiales electorales y del líquido indeleble que se utilizarán en el Proceso Electoral Extraordinario 2024-2025 de diversos cargos del Poder Judicial de la Federación.",
@@ -15359,6 +15369,16 @@
     }
    ],
    "puntos": [
+    {
+     "punto": "1",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/178984/CG2ex202412-30-Acta.pdf",
+     "asunto": "Acta de la sesión extraordinaria celebrada el 31 de diciembre de 2024.",
+     "anexos": [],
+     "tipo": "Acta",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/178984",
+     "clave": "",
+     "fecha": "2025-01-30"
+    },
     {
      "punto": "2",
      "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/179041/CG2ex202501-30-ap-2.pdf",
