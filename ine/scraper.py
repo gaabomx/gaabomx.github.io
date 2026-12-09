@@ -89,6 +89,7 @@ def oculto(el):
 
 
 def parsea_sesion(path, anio):
+    time.sleep(1.5)
     r = get(PORTAL + path)
     if not r:
         return None
@@ -191,13 +192,31 @@ def main():
     anios = [int(a) for a in sys.argv[1:]] or [datetime.now().year]
     datos = {"generado": datetime.now(timezone.utc).isoformat(timespec="seconds"),
              "fuente": PORTAL, "anios": anios, "sesiones": []}
+    # Si el portal no responde bien una página (p. ej. por su protección contra tráfico),
+    # se conserva lo que ya se tenía de esa sesión en vez de borrarlo.
+    previas = {}
+    if OUT.exists():
+        try:
+            previas = {s["url"]: s for s in json.loads(OUT.read_text(encoding="utf-8"))["sesiones"]}
+        except (ValueError, KeyError):
+            previas = {}
     for anio in anios:
         rutas = sesiones(anio)
         print(f"{anio}: {len(rutas)} sesiones")
-        with ThreadPoolExecutor(6) as ex:
+        if not rutas and previas:
+            print("  ! no se pudo leer la lista de sesiones; se conservan los datos anteriores")
+            return
+        with ThreadPoolExecutor(2) as ex:
             res = list(ex.map(lambda p: parsea_sesion(p, anio), rutas))
         for p, s in zip(rutas, res):
-            if s is None:
+            vieja = previas.get(PORTAL + p)
+            if (s is None or not s["fecha"]) and vieja:
+                print("  ! no se leyó bien, se conserva lo anterior:", p)
+                s = vieja
+            elif s is not None and not s["puntos"] and vieja and vieja["puntos"]:
+                print("  ! salió vacía, se conserva lo anterior:", p)
+                s = vieja
+            if s is None or not s["fecha"]:
                 print("  ! sin página:", p)
                 continue
             print(f"  {s['fecha']} {s['tipo']:<15} {len(s['puntos']):>3} puntos  {p}")
