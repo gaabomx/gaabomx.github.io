@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Acuerdos y Resoluciones · Consejo General del INE</title>
-<meta name="theme-color" content="#3b3e43">
+<meta name="theme-color" content="#7e5aa8">
 <meta name="description" content="Acuerdos, resoluciones e informes del Consejo General del INE: tema, clave, asunto, fecha y documentos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{/* Identidad del INE desde sept. 2026: grises (Oxford, medio, claro, cálido), beige, negro y blanco */
- --oxford:#3b3e43;--oxford-2:#24262a;--gris-medio:#8a8c8f;--gris-claro:#e1e1df;--gris-calido:#ebe7e1;--beige:#cdb89a;--beige-claro:#f2ece2;
+:root{/* Identidad del INE 2026: grises (Oxford, medio, claro, cálido), beige y lila como acento */
+ --oxford:#3b3e43;--oxford-2:#24262a;--gris-medio:#8a8c8f;--gris-claro:#e1e1df;--gris-calido:#ebe7e1;--beige:#cdb89a;--beige-claro:#f2ece2;--lila:#7e5aa8;--lila-2:#5f3f88;--lila-claro:#ece4f5;
  --vino:var(--oxford);--vino-2:var(--oxford-2);--gris:var(--gris-claro);--gris-texto:#6f7174;--tinta:#2b2d30;--fondo-lateral:var(--gris-calido)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -20,30 +20,30 @@ a{color:var(--vino);text-decoration:none}
 a:hover{text-decoration:underline}
 .marco{max-width:1140px;margin:0 auto;background:var(--fondo-lateral);padding:0 37px}
 .hoja{background:#fff;padding:0 15px 30px}
-.titulo{background:var(--gris-claro);border-bottom:6px solid var(--beige);text-align:center;padding:28px 16px 24px}
+.titulo{background:var(--gris-claro);border-bottom:6px solid var(--lila);text-align:center;padding:28px 16px 24px}
 .titulo h1{margin:0;font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;font-size:clamp(34px,7vw,84px);line-height:1.05;color:var(--oxford);text-shadow:0 3px 6px rgba(0,0,0,.35)}
 .titulo p{margin:8px 0 0;font-family:Oswald,"Arial Narrow",sans-serif;font-size:clamp(14px,2.2vw,20px);color:var(--gris-medio);letter-spacing:.02em}
-.busqueda{background:var(--beige-claro);margin-top:30px;padding:20px 16px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;font-family:Oswald,"Arial Narrow",sans-serif}
+.busqueda{background:var(--beige-claro);border-left:6px solid var(--beige);border-right:6px solid var(--beige);margin-top:30px;padding:20px 16px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;font-family:Oswald,"Arial Narrow",sans-serif}
 .busqueda input,.busqueda select{font:inherit;font-size:16px;color:#555;height:38px;border:1px solid #ced4da;background:#fff;padding:0 12px}
 .busqueda input{width:190px;border-radius:4px}
 .grupo{display:flex}
 .grupo span{display:flex;align-items:center;padding:0 12px;background:var(--gris-calido);border:1px solid #ced4da;border-right:0;border-radius:4px 0 0 4px;font-size:16px;color:#555}
 .grupo select{border-radius:0 4px 4px 0;min-width:78px}
-.busqueda button{font:inherit;font-size:16px;height:38px;padding:0 13px;border:0;border-radius:4px;background:var(--vino);color:#fff;cursor:pointer}
-.busqueda button:hover{background:var(--oxford-2)}
+.busqueda button{font:inherit;font-size:16px;height:38px;padding:0 13px;border:0;border-radius:4px;background:var(--lila);color:#fff;cursor:pointer}
+.busqueda button:hover{background:var(--lila-2)}
 td.c-docs a:hover,td.c-clave a:hover{color:var(--oxford-2);text-decoration-color:var(--beige)}
-.paginas strong{background:var(--oxford);color:#fff;border-radius:3px}
+.paginas strong{background:var(--lila);color:#fff;border-radius:3px}
 .resumen{text-align:center;color:var(--gris-texto);font-size:14px;margin:14px 0 4px}
 
 table{width:100%;border-collapse:separate;border-spacing:10px 0;margin-top:10px;table-layout:fixed}
-thead th{background:var(--gris-calido);border-bottom:4px solid var(--beige);color:var(--vino);font-weight:700;font-size:18px;text-transform:uppercase;padding:14px 4px;vertical-align:middle;line-height:1.45}
+thead th{background:var(--gris-calido);border-bottom:4px solid var(--lila);color:var(--vino);font-weight:700;font-size:18px;text-transform:uppercase;padding:14px 4px;vertical-align:middle;line-height:1.45}
 th.c-tema{width:26%}th.c-clave{width:10%}th.c-asunto{width:35%}th.c-fecha{width:10%}th.c-docs{width:13%}
 tbody td{color:var(--gris-texto);font-size:13px;line-height:1.5;text-transform:uppercase;padding:22px 20px;vertical-align:middle;border-bottom:7px solid var(--gris);word-wrap:break-word}
 tbody td.c-clave{text-align:center;padding:22px 6px;color:#666}
 tbody td.c-fecha{text-align:center;padding:22px 4px}
 tbody td.c-docs{padding:22px 10px 22px 20px}
-td.c-docs a{display:block;color:var(--vino);text-transform:uppercase;margin:2px 0}
-td.c-clave a{color:var(--vino);font-size:12px}
+td.c-docs a{display:block;color:var(--lila-2);text-transform:uppercase;margin:2px 0}
+td.c-clave a{color:var(--lila-2);font-size:12px}
 .mas{background:none;border:0;padding:0;margin-top:4px;font:inherit;color:var(--vino);text-transform:uppercase;cursor:pointer;text-align:left}
 .vacio{text-align:center;color:var(--gris-texto);padding:40px 0;text-transform:none}
 .paginas{margin:22px 10px 0;color:#555;font-size:15px;line-height:2;word-wrap:break-word}
@@ -61,7 +61,7 @@ td.c-clave a{color:var(--vino);font-size:12px}
  table{border-spacing:0}
  tbody tr{border:7px solid var(--gris);border-width:0 0 7px;padding:10px 0}
  tbody td{border:0;padding:6px 6px !important;text-align:left !important}
- tbody td::before{content:attr(data-et);display:block;font-weight:700;color:var(--vino);font-size:12px;margin-bottom:2px}
+ tbody td::before{content:attr(data-et);display:block;font-weight:700;color:var(--lila-2);font-size:12px;margin-bottom:2px}
  tbody td:empty,tbody td.sin{display:none}
 }
 </style>
