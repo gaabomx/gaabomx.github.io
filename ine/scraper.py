@@ -7,6 +7,7 @@ Escribe ine/data.json. Lo corre la acción "INE acuerdos" de GitHub.
 Uso: python ine/scraper.py 2026 [2025 ...]
 """
 import json
+import os
 import re
 import sys
 import time
@@ -121,7 +122,7 @@ def parsea_sesion(path, anio):
                     por_href.setdefault(href, "")
         links = [(t, h) for h, t in por_href.items()]
         m = re.match(r"^Punto\s+(\d+(?:\.\d+)*[a-z]?|[ÚU]nico)(?!\w)", texto, re.I)
-        if m and tipo_w.startswith("icon-box"):
+        if m and (tipo_w.startswith("icon-box") or len(texto) < 40):
             num = "Único" if m.group(1).lower() in ("único", "unico") else m.group(1)
             actual = {"punto": num, "doc": links[0][1] if links else None,
                       "asunto": "", "anexos": []}
@@ -150,7 +151,13 @@ def parsea_sesion(path, anio):
         f = fecha_archivo(url)
         return bool(f and md and f != md)
 
+    sesion["docs"] = [d for d in sesion["docs"] if not ajeno(d["url"])]
     quitados = []  # los puntos copiados se quitan en main(), comparando entre sesiones
+    if os.environ.get("DEBUG_URL") and os.environ["DEBUG_URL"] in path:
+        print("  DEBUG", path)
+        for w in widgets:
+            print("     ", w.get("data-widget_type", "?"), "|", limpia(w.get_text(" "))[:70], "|",
+                  [a["href"].rsplit("/", 1)[-1] for a in w.find_all("a", href=True)][:2])
     cuenta = {}
     for p in puntos:
         for a in p["anexos"]:

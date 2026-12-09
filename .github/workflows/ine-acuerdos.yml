@@ -9,6 +9,9 @@ on:
       anios:
         description: "Años separados por espacio"
         default: "2026"
+      debug:
+        description: "Parte de la dirección de una sesión para ver su estructura (opcional)"
+        default: ""
   schedule:
     - cron: "17 5 * * *"
 
@@ -30,6 +33,8 @@ jobs:
           python-version: "3.12"
       - run: pip install requests beautifulsoup4
       - name: Bajar datos del INE
+        env:
+          DEBUG_URL: ${{ github.event.inputs.debug }}
         run: python ine/scraper.py ${{ github.event.inputs.anios || '2026' }}
       - name: Guardar cambios
         run: |
