@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acuerdos del Consejo General del INE</title>
+<meta name="description" content="Consulta de acuerdos, resoluciones e informes del Consejo General del INE, con clave, asunto, fecha, documento y anexos.">
+<style>
+:root{--ine:#b5006a;--ine-2:#7a1f5c;--tinta:#1d1d24;--gris:#5d5d6b;--linea:#e4e2e8;--fondo:#f6f5f8;--blanco:#fff}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo)}
+header{background:var(--ine-2);color:#fff;padding:22px 16px 18px}
+header .in{max-width:1100px;margin:auto}
+header h1{margin:0;font-size:clamp(20px,4vw,28px);letter-spacing:-.01em}
+header p{margin:4px 0 0;opacity:.85;font-size:14px}
+main{max-width:1100px;margin:auto;padding:16px}
+.filtros{background:var(--blanco);border:1px solid var(--linea);border-radius:10px;padding:12px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));position:sticky;top:0;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.filtros label{font-size:12px;color:var(--gris);display:flex;flex-direction:column;gap:3px;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.filtros select,.filtros input{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--linea);border-radius:7px;background:#fff;color:var(--tinta);text-transform:none;letter-spacing:0;font-weight:400}
+.filtros .q{grid-column:1/-1}
+.resumen{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 2px 8px;color:var(--gris);font-size:14px;flex-wrap:wrap}
+.resumen button{font:inherit;font-size:13px;border:1px solid var(--linea);background:#fff;border-radius:6px;padding:5px 10px;cursor:pointer}
+.sesion{margin:22px 0 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;border-bottom:2px solid var(--ine);padding-bottom:6px}
+.sesion h2{margin:0;font-size:17px}
+.sesion .docs{display:flex;gap:6px;flex-wrap:wrap;font-size:13px}
+.sesion .docs a{color:var(--ine-2)}
+.tarjeta{background:var(--blanco);border:1px solid var(--linea);border-radius:10px;margin:10px 0;overflow:hidden}
+.tabla{display:grid;grid-template-columns:150px 1fr}
+.tabla>div{padding:9px 12px;border-bottom:1px solid var(--linea)}
+.tabla>div:nth-last-child(-n+2){border-bottom:0}
+.et{background:#f1eef3;font-size:12px;font-weight:700;color:var(--ine-2);text-transform:uppercase;letter-spacing:.03em}
+.clave{font-weight:700;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;margin-right:6px}
+.Acuerdo{background:#fde7f2;color:#8a0050}.Resolución{background:#e7effd;color:#1c4a99}.Informe{background:#e9f6ec;color:#1d6b35}.Dictamen,.Otro{background:#f1f1f1;color:#444}
+.asunto{white-space:pre-line}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--ine);color:#fff;text-decoration:none;padding:6px 12px;border-radius:6px;font-size:14px;font-weight:600}
+.btn:hover{background:var(--ine-2)}
+.anexos{margin:0;padding-left:18px;font-size:14px}
+.anexos a{color:var(--ine-2);word-break:break-word}
+.anexos .cl{color:var(--gris);font-size:12px}
+details summary{cursor:pointer;font-size:14px;color:var(--ine-2);font-weight:600}
+.vacio{text-align:center;color:var(--gris);padding:40px 0}
+footer{max-width:1100px;margin:30px auto;padding:0 16px 30px;color:var(--gris);font-size:13px}
+@media(max-width:620px){.tabla{grid-template-columns:1fr}.tabla .et{padding:6px 12px 2px;border-bottom:0;background:none}.tabla>div:not(.et){padding-top:0}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>Acuerdos del Consejo General del INE</h1>
+<p>Acuerdos, resoluciones e informes por sesión, con clave, asunto, fecha, documento y anexos.</p>
+</div></header>
+<main>
+<div class="filtros">
+ <label>Año<select id="fAnio"></select></label>
+ <label>Mes<select id="fMes"><option value="">Todos</option></select></label>
+ <label>Tipo<select id="fTipo"><option value="">Todos</option></select></label>
+ <label>Sesión<select id="fSesion"><option value="">Todas</option><option>Ordinaria</option><option>Extraordinaria</option><option>Especial</option></select></label>
+ <label>Tema (comisión)<select id="fTema"><option value="">Todos</option></select></label>
+ <label class="q">Buscar en asunto o clave<input id="fQ" type="search" placeholder="Ej. calendario, INE/CG01/2026, Oaxaca…"></label>
+</div>
+<div class="resumen"><span id="cuenta">Cargando…</span><button id="limpiar" type="button">Quitar filtros</button></div>
+<div id="lista"></div>
+</main>
+<footer id="pie"></footer>
+<script>
+const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const $=id=>document.getElementById(id);
+let filas=[],sesiones=[];
+const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fechaLarga=f=>{if(!f)return"";const[a,m,d]=f.split("-");return `${+d} de ${MESES[+m-1]} de ${a}`};
+const sinAcentos=s=>(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+function tema(asunto){const m=(asunto||"").match(/\(([^()]*(Comisi[oó]n|Junta|Secretar[ií]a|Direcci[oó]n|Unidad|Consejer)[^()]*)\)\s*\.?\s*$/i);return m?m[1].trim():""}
+fetch("data.json?v="+Date.now()).then(r=>r.json()).then(d=>{
+ sesiones=d.sesiones;
+ sesiones.forEach((s,i)=>s.puntos.forEach(p=>filas.push({...p,s:i,tema:tema(p.asunto),texto:sinAcentos(p.asunto+" "+(p.clave||"")+" "+p.anexos.map(a=>a.clave||"").join(" "))})));
+ const anios=[...new Set(filas.map(f=>(f.fecha||"").slice(0,4)).filter(Boolean))].sort().reverse();
+ $("fAnio").innerHTML=anios.map(a=>`<option>${a}</option>`).join("")+`<option value="">Todos</option>`;
+ MESES.forEach((m,i)=>$("fMes").insertAdjacentHTML("beforeend",`<option value="${String(i+1).padStart(2,"0")}">${m[0].toUpperCase()+m.slice(1)}</option>`));
+ [...new Set(filas.map(f=>f.tipo))].sort().forEach(t=>$("fTipo").insertAdjacentHTML("beforeend",`<option>${esc(t)}</option>`));
+ [...new Set(filas.map(f=>f.tema).filter(Boolean))].sort().forEach(t=>$("fTema").insertAdjacentHTML("beforeend",`<option>${esc(t)}</option>`));
+ const g=new Date(d.generado);
+ $("pie").innerHTML=`Datos tomados de <a href="https://portal.ine.mx/sesiones-del-consejo-general-${anios[0]}/" target="_blank" rel="noopener">las sesiones del Consejo General</a> y del <a href="https://repositoriodocumental.ine.mx/" target="_blank" rel="noopener">Repositorio Documental del INE</a>. Actualizado el ${g.toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric"})} a las ${g.toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"})}.`;
+ leerURL();pinta();
+}).catch(()=>{$("cuenta").textContent="Todavía no hay datos. Vuelve a intentar en unos minutos."});
+const ids=["fAnio","fMes","fTipo","fSesion","fTema","fQ"];
+ids.forEach(i=>$(i).addEventListener("input",()=>{pinta();guardaURL()}));
+$("limpiar").onclick=()=>{ids.forEach(i=>{if(i!=="fAnio")$(i).value=""});pinta();guardaURL()};
+function guardaURL(){const p=new URLSearchParams();ids.forEach(i=>{if($(i).value)p.set(i.slice(1).toLowerCase(),$(i).value)});history.replaceState(null,"","?"+p)}
+function leerURL(){const p=new URLSearchParams(location.search);ids.forEach(i=>{const v=p.get(i.slice(1).toLowerCase());if(v!==null)$(i).value=v})}
+function pinta(){
+ const an=$("fAnio").value,me=$("fMes").value,ti=$("fTipo").value,se=$("fSesion").value,te=$("fTema").value,q=sinAcentos($("fQ").value.trim());
+ const palabras=q.split(/\s+/).filter(Boolean);
+ const ok=filas.filter(f=>(!an||(f.fecha||"").startsWith(an))&&(!me||(f.fecha||"").slice(5,7)===me)&&(!ti||f.tipo===ti)&&(!se||sesiones[f.s].tipo===se)&&(!te||f.tema===te)&&palabras.every(w=>f.texto.includes(w)));
+ ok.sort((a,b)=>(b.fecha||"").localeCompare(a.fecha||"")||b.s-a.s||parseFloat(a.punto)-parseFloat(b.punto));
+ const n={};ok.forEach(f=>n[f.tipo]=(n[f.tipo]||0)+1);
+ $("cuenta").textContent=ok.length?`${ok.length} resultados · `+Object.entries(n).map(([t,c])=>`${c} ${t.toLowerCase()}`).join(" · "):"";
+ if(!ok.length){$("lista").innerHTML=`<p class="vacio">No hay resultados con esos filtros.</p>`;return}
+ let html="",ult=-1;
+ for(const f of ok.slice(0,600)){
+  const s=sesiones[f.s];
+  if(f.s!==ult){ult=f.s;html+=`<div class="sesion"><h2>Sesión ${esc(s.tipo)} · ${fechaLarga(s.fecha)}</h2><span class="docs">${s.docs.map(d=>`<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.nombre)}</a>`).join(" · ")} · <a href="${esc(s.url)}" target="_blank" rel="noopener">Ver en el INE</a></span></div>`}
+  const an=f.anexos.map(a=>`<li><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.nombre)}</a>${a.clave?` <span class="cl">${esc(a.clave)}</span>`:""}</li>`).join("");
+  const anexos=!f.anexos.length?"<span style='color:var(--gris)'>Sin anexos</span>":f.anexos.length>6?`<details><summary>${f.anexos.length} archivos</summary><ul class="anexos">${an}</ul></details>`:`<ul class="anexos">${an}</ul>`;
+  html+=`<article class="tarjeta"><div class="tabla">
+   <div class="et">Tema</div><div><span class="chip ${esc(f.tipo)}">${esc(f.tipo)}</span>Punto ${esc(f.punto)}${f.tema?" · "+esc(f.tema):""}</div>
+   <div class="et">Clave</div><div class="clave">${esc(f.clave)||"<span style='color:var(--gris);font-weight:400'>Sin clave</span>"}</div>
+   <div class="et">Asunto</div><div class="asunto">${esc(f.asunto)}</div>
+   <div class="et">Fecha</div><div>${fechaLarga(f.fecha)}</div>
+   <div class="et">Documento</div><div>${f.doc?`<a class="btn" href="${esc(f.doc)}" target="_blank" rel="noopener">Abrir documento</a>`:"<span style='color:var(--gris)'>Aún no publicado</span>"}</div>
+   <div class="et">Anexos</div><div>${anexos}</div>
+  </div></article>`;
+ }
+ if(ok.length>600)html+=`<p class="vacio">Mostrando 600 de ${ok.length}. Usa los filtros para acotar.</p>`;
+ $("lista").innerHTML=html;
+}
+</script>
+</body>
+</html>

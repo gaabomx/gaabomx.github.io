@@ -1,0 +1,47 @@
+# Actualiza ine/data.json con los acuerdos, resoluciones e informes del
+# Consejo General del INE (página gaabomx.github.io/ine).
+# Corre sola cada día y a mano en GitHub > Actions > "INE acuerdos" > Run workflow.
+name: INE acuerdos
+
+on:
+  workflow_dispatch:
+    inputs:
+      anios:
+        description: "Años separados por espacio"
+        default: "2026"
+  schedule:
+    - cron: "17 5 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "ine/scraper.py"
+      - ".github/workflows/ine-acuerdos.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ine-acuerdos
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4
+      - name: Bajar datos del INE
+        run: python ine/scraper.py ${{ github.event.inputs.anios || '2026' }}
+      - name: Guardar cambios
+        run: |
+          git config user.name "INE bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add ine/data.json
+          git diff --cached --quiet && echo "sin cambios" && exit 0
+          git commit -m "INE: actualiza acuerdos del Consejo General"
+          git pull --rebase origin main
+          git push
