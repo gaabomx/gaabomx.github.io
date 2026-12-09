@@ -11,11 +11,6 @@ on:
         default: "2026"
   schedule:
     - cron: "17 5 * * *"
-  push:
-    branches: [main]
-    paths:
-      - "ine/scraper.py"
-      - ".github/workflows/ine-acuerdos.yml"
 
 permissions:
   contents: write
