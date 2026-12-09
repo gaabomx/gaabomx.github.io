@@ -1,11 +1,11 @@
 """Junta los acuerdos, resoluciones e informes del Consejo General del INE
 desde las páginas de sesiones de portal.ine.mx y les pone la clave
-(INE/CGxx/AAAA), que se lee del encabezado de cada documento.
+(INE/CGxx/AAAA) cuando está en ine/claves.json. El Repositorio Documental del
+INE tiene protección contra robots, así que no se consulta en automático.
 
 Escribe ine/data.json. Lo corre la acción "INE acuerdos" de GitHub.
 Uso: python ine/scraper.py 2026 [2025 ...]
 """
-import io
 import json
 import re
 import sys
@@ -17,7 +17,6 @@ from pathlib import Path
 
 import requests
 from bs4 import BeautifulSoup
-from pypdf import PdfReader
 
 PORTAL = "https://portal.ine.mx"
 REPO = "https://repositoriodocumental.ine.mx"
@@ -174,49 +173,6 @@ def fecha_archivo(url):
     return f"{m.group(1)}-{int(m.group(2)):02d}" if m else None
 
 
-LIMITE_PDFS = 200  # documentos nuevos por corrida, para no cargar al servidor del INE
-
-
-def clave_de_pdf(url, anio):
-    """Primera clave INE/CGnnn/AAAA del año de la sesión en la primera página."""
-    r = get(url, tries=2, silencio=True)
-    if r is None:
-        return None, "sin respuesta"
-    if len(r.content) > 40_000_000:
-        return None, "muy grande"
-    try:
-        texto = PdfReader(io.BytesIO(r.content)).pages[0].extract_text() or ""
-    except Exception as e:  # PDF dañado o escaneado
-        return None, f"no se pudo leer ({type(e).__name__})"
-    texto = re.sub(r"\s+", "", texto)
-    m = re.search(rf"INE/CG(\d+)/{anio}", texto)
-    return (f"INE/CG{m.group(1)}/{anio}" if m else None), "sin clave en la primera página"
-
-
-def claves_de_pdfs(pendientes):
-    if not pendientes:
-        return {}
-    print(f"leyendo la clave de {len(pendientes)} documentos…")
-    nuevas, fallas, bloqueos = {}, [], 0
-    for h, url, anio in pendientes:
-        ESTADOS.clear()
-        clave, motivo = clave_de_pdf(url, anio)
-        if 403 in ESTADOS or 429 in ESTADOS:
-            bloqueos += 1
-            if bloqueos >= 3:
-                print("  ! el repositorio no deja descargar documentos; se dejan sin clave")
-                break
-        if clave:
-            nuevas[h] = clave
-        else:
-            fallas.append((url.rsplit("/", 1)[-1], motivo))
-        time.sleep(1)
-    print(f"  claves nuevas: {len(nuevas)}; sin leer: {len(fallas)}")
-    for f in fallas[:40]:
-        print("   -", *f)
-    return nuevas
-
-
 def tipo_por_archivo(url):
     m = re.search(r"-(ap|rp|ip|dp)-", (url or "").rsplit("/", 1)[-1])
     return TIPO_CODIGO.get(m.group(1)) if m else None
@@ -275,22 +231,6 @@ def main():
         for p in s["puntos"]:
             tipo_a = tipo_por_asunto(p["asunto"])
             p["tipo"] = tipo_a if tipo_a != "Otro" else (tipo_por_archivo(p["doc"]) or "Otro")
-
-    # Las claves que faltan se leen del encabezado del propio documento (primera página),
-    # una sola vez por documento: quedan guardadas en claves.json.
-    pendientes = []
-    for s in datos["sesiones"]:
-        for p in s["puntos"]:
-            h = handle_de(p["doc"] or "")
-            if h and h not in claves and p["tipo"] in ("Acuerdo", "Resolución") and \
-                    (p["doc"] or "").lower().endswith(".pdf"):
-                pendientes.append((h, p["doc"], (s["fecha"] or "")[:4]))
-    nuevas = claves_de_pdfs(pendientes[:LIMITE_PDFS])
-    if nuevas:
-        claves.update(nuevas)
-        archivo_claves.write_text(json.dumps(dict(sorted(claves.items())), ensure_ascii=False, indent=1),
-                                  encoding="utf-8")
-        metas = {h: {"clave": c} for h, c in claves.items()}
 
     sin_clave = 0
     for s in datos["sesiones"]:
