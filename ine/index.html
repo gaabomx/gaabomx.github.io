@@ -3,188 +3,176 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Acuerdos del Consejo General del INE</title>
-<meta name="description" content="Consulta de acuerdos, resoluciones e informes del Consejo General del INE, con asunto, fecha, documento y anexos.">
-<meta name="theme-color" content="#6d1d52">
+<title>Acuerdos y Resoluciones · Consejo General del INE</title>
+<meta name="description" content="Acuerdos, resoluciones e informes del Consejo General del INE: tema, clave, asunto, fecha y documentos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--ine:#b5006a;--ine-2:#6d1d52;--tinta:#1c1b22;--gris:#6a6875;--gris-2:#9a98a3;--linea:#e7e4ea;--fondo:#f5f4f7;--blanco:#fff;--r:12px}
+:root{--vino:#7f1416;--vino-2:#5e0e10;--gris:#e5e5e5;--gris-texto:#7a7a7a;--tinta:#4a4a4a;--fondo-lateral:#d9d9d9}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo)}
-a{color:var(--ine-2)}
-header{background:var(--ine-2);color:#fff;padding:18px 16px 16px}
-.in{max-width:860px;margin:auto}
-header h1{margin:0;font-size:20px;line-height:1.25;letter-spacing:-.01em}
-header p{margin:4px 0 0;opacity:.8;font-size:13px}
+body{margin:0;background:#fff;color:var(--tinta);font-family:"Times New Roman",Times,Georgia,serif}
+a{color:var(--vino);text-decoration:none}
+a:hover{text-decoration:underline}
+.marco{max-width:1140px;margin:0 auto;background:var(--fondo-lateral);padding:0 37px}
+.hoja{background:#fff;padding:0 15px 30px}
+.titulo{background:var(--gris);text-align:center;padding:28px 16px 24px}
+.titulo h1{margin:0;font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;font-size:clamp(34px,7vw,84px);line-height:1.05;color:#666;text-shadow:0 3px 6px rgba(0,0,0,.35)}
+.titulo p{margin:8px 0 0;font-family:Oswald,"Arial Narrow",sans-serif;font-size:clamp(14px,2.2vw,20px);color:#777;letter-spacing:.02em}
+.busqueda{background:var(--gris);margin-top:30px;padding:20px 16px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;font-family:Oswald,"Arial Narrow",sans-serif}
+.busqueda input,.busqueda select{font:inherit;font-size:16px;color:#555;height:38px;border:1px solid #ced4da;background:#fff;padding:0 12px}
+.busqueda input{width:190px;border-radius:4px}
+.grupo{display:flex}
+.grupo span{display:flex;align-items:center;padding:0 12px;background:#e9ecef;border:1px solid #ced4da;border-right:0;border-radius:4px 0 0 4px;font-size:16px;color:#555}
+.grupo select{border-radius:0 4px 4px 0;min-width:78px}
+.busqueda button{font:inherit;font-size:16px;height:38px;padding:0 13px;border:0;border-radius:4px;background:var(--vino);color:#fff;cursor:pointer}
+.busqueda button:hover{background:var(--vino-2)}
+.resumen{text-align:center;color:var(--gris-texto);font-size:14px;margin:14px 0 4px}
 
-.barra{position:sticky;top:0;z-index:10;background:var(--fondo);padding:10px 16px 8px;border-bottom:1px solid var(--linea)}
-.busca{display:flex;gap:8px}
-.busca input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--linea);border-radius:10px;background:#fff;color:var(--tinta)}
-.busca input:focus,.panel select:focus{outline:2px solid var(--ine);outline-offset:-1px}
-.busca button{font:inherit;font-size:14px;font-weight:600;padding:0 14px;border:1px solid var(--linea);border-radius:10px;background:#fff;color:var(--ine-2);cursor:pointer;white-space:nowrap}
-.busca button[aria-expanded=true]{background:var(--ine-2);color:#fff;border-color:var(--ine-2)}
-.panel{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
-.panel.abierto{display:grid}
-.panel label{display:flex;flex-direction:column;gap:2px;font-size:11px;font-weight:700;color:var(--gris);text-transform:uppercase;letter-spacing:.04em}
-.panel select{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--linea);border-radius:8px;background:#fff;color:var(--tinta);width:100%}
-.panel .ancho{grid-column:1/-1}
-.estado{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:var(--gris)}
-.estado button{font:inherit;font-size:13px;background:none;border:0;color:var(--ine);font-weight:600;cursor:pointer;padding:2px 0}
-@media(min-width:720px){.panel{grid-template-columns:repeat(5,minmax(0,1fr))}.panel .ancho{grid-column:auto}}
+table{width:100%;border-collapse:separate;border-spacing:10px 0;margin-top:10px;table-layout:fixed}
+thead th{background:var(--gris);color:var(--vino);font-weight:700;font-size:18px;text-transform:uppercase;padding:14px 4px;vertical-align:middle;line-height:1.45}
+th.c-tema{width:26%}th.c-clave{width:10%}th.c-asunto{width:35%}th.c-fecha{width:10%}th.c-docs{width:13%}
+tbody td{color:var(--gris-texto);font-size:13px;line-height:1.5;text-transform:uppercase;padding:22px 20px;vertical-align:middle;border-bottom:7px solid var(--gris);word-wrap:break-word}
+tbody td.c-clave{text-align:center;padding:22px 6px;color:#666}
+tbody td.c-fecha{text-align:center;padding:22px 4px}
+tbody td.c-docs{padding:22px 10px 22px 20px}
+td.c-docs a{display:block;color:var(--vino);text-transform:uppercase;margin:2px 0}
+td.c-clave a{color:var(--vino);font-size:12px}
+.mas{background:none;border:0;padding:0;margin-top:4px;font:inherit;color:var(--vino);text-transform:uppercase;cursor:pointer;text-align:left}
+.vacio{text-align:center;color:var(--gris-texto);padding:40px 0;text-transform:none}
+.paginas{margin:22px 10px 0;color:#555;font-size:15px;line-height:2;word-wrap:break-word}
+.paginas a,.paginas strong{display:inline-block;padding:0 4px}
+.pie{margin:26px 10px 0;color:var(--gris-texto);font-size:13px}
 
-main{padding:4px 16px 24px}
-.sesion{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--r);margin:14px 0;overflow:hidden}
-.sesion>header{background:none;color:inherit;padding:14px 16px 12px;border-bottom:1px solid var(--linea)}
-.sesion .fecha{font-size:17px;font-weight:700;margin:0}
-.sesion .sub{font-size:13px;color:var(--gris);margin-top:1px}
-.docs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.docs a{font-size:12.5px;text-decoration:none;color:var(--ine-2);background:#f6eef3;border-radius:99px;padding:4px 10px;font-weight:600}
-.punto{display:grid;grid-template-columns:44px 1fr;gap:0 10px;padding:14px 16px;border-top:1px solid var(--linea)}
-.punto:first-of-type{border-top:0}
-.num{width:44px;height:44px;border-radius:10px;background:var(--fondo);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;color:var(--ine-2)}
-.num small{font-size:9px;font-weight:700;color:var(--gris-2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
-.num b{font-size:15px}
-.num b.largo{font-size:12px}
-.cab{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:5px}
-.chip{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px}
-.Acuerdo{background:#fde6f1;color:#8a0050}.Resolución{background:#e6eefc;color:#1b4795}.Informe{background:#e6f5ea;color:#1b6631}.Dictamen{background:#fff1dc;color:#8a5200}.Acta,.Otro{background:#efeef1;color:#4a4853}
-.clave{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
-.clave a{font-weight:600;font-size:12.5px}
-.tema{font-size:12.5px;color:var(--gris)}
-.asunto{margin:0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
-.asunto.todo{display:block}
-.mas{font:inherit;font-size:13px;color:var(--ine);font-weight:600;background:none;border:0;padding:2px 0;cursor:pointer}
-.acciones{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
-.btn{display:inline-flex;align-items:center;gap:6px;background:var(--ine);color:#fff;text-decoration:none;padding:7px 12px;border-radius:8px;font-size:13.5px;font-weight:600;border:0;cursor:pointer;font-family:inherit}
-.btn:hover{background:var(--ine-2)}
-.btn.sec{background:#fff;color:var(--ine-2);border:1px solid var(--linea)}
-.btn.sec[aria-expanded=true]{background:#f6eef3}
-.nodoc{font-size:13px;color:var(--gris-2)}
-.anexos{list-style:none;margin:8px 0 0;padding:0;border:1px solid var(--linea);border-radius:8px;overflow:hidden}
-.anexos li{padding:8px 10px;border-top:1px solid var(--linea);font-size:13.5px;display:flex;flex-direction:column}
-.anexos li:first-child{border-top:0}
-.anexos a{font-weight:600;text-decoration:none;word-break:break-word}
-.anexos span{font-size:11.5px;color:var(--gris-2);word-break:break-all}
-.arch{font-size:11.5px;color:var(--gris-2);word-break:break-all}
-.vacio{text-align:center;color:var(--gris);padding:40px 0}
-.cargar{display:block;margin:16px auto;font:inherit;font-weight:600;color:var(--ine-2);background:#fff;border:1px solid var(--linea);border-radius:10px;padding:10px 18px;cursor:pointer}
-footer{max-width:860px;margin:10px auto 30px;padding:0 16px;color:var(--gris);font-size:12.5px}
+/* Celular: cada acuerdo es un bloque con sus mismos cinco campos */
+@media (max-width:760px){
+ .marco{padding:0}
+ .hoja{padding:0 10px 24px}
+ .busqueda{margin-top:16px;gap:8px}
+ .busqueda input{width:100%}
+ thead{display:none}
+ table,tbody,tr,td{display:block;width:100%}
+ table{border-spacing:0}
+ tbody tr{border:7px solid var(--gris);border-width:0 0 7px;padding:10px 0}
+ tbody td{border:0;padding:6px 6px !important;text-align:left !important}
+ tbody td::before{content:attr(data-et);display:block;font-weight:700;color:var(--vino);font-size:12px;margin-bottom:2px}
+ tbody td:empty,tbody td.sin{display:none}
+}
 </style>
 </head>
 <body>
-<header><div class="in">
-<h1>Acuerdos del Consejo General del INE</h1>
-<p>Acuerdos, resoluciones e informes de cada sesión, con su documento y anexos.</p>
-</div></header>
+<div class="marco"><div class="hoja">
+ <div class="titulo">
+  <h1>Acuerdos y Resoluciones</h1>
+  <p>Consejo General del Instituto Nacional Electoral</p>
+ </div>
 
-<div class="barra"><div class="in">
- <div class="busca">
-  <input id="fQ" type="search" placeholder="Buscar: calendario, Oaxaca, fiscalización…" aria-label="Buscar en el asunto">
-  <button id="btnFiltros" type="button" aria-expanded="false" aria-controls="panel">Filtros</button>
- </div>
- <div class="panel" id="panel">
-  <label>Año<select id="fAnio"></select></label>
-  <label>Mes<select id="fMes"><option value="">Todos</option></select></label>
-  <label>Tipo<select id="fTipo"><option value="">Todos</option></select></label>
-  <label>Sesión<select id="fSesion"><option value="">Todas</option><option>Ordinaria</option><option>Extraordinaria</option><option>Especial</option></select></label>
-  <label class="ancho">Comisión<select id="fTema"><option value="">Todas</option></select></label>
- </div>
- <div class="estado"><span id="cuenta">Cargando…</span><button id="limpiar" type="button" hidden>Quitar filtros</button></div>
+ <form class="busqueda" id="forma">
+  <input id="fQ" type="search" placeholder="Texto a buscar..." aria-label="Texto a buscar">
+  <label class="grupo"><span>Año</span><select id="fAnio"></select></label>
+  <label class="grupo"><span>Mes</span><select id="fMes"><option value="">todos</option></select></label>
+  <button type="submit">Buscar</button>
+ </form>
+ <div class="resumen" id="cuenta">Cargando…</div>
+
+ <table>
+  <thead><tr><th class="c-tema">Tema</th><th class="c-clave">Clave del acuerdo</th><th class="c-asunto">Asunto</th><th class="c-fecha">Fecha</th><th class="c-docs">Documentos</th></tr></thead>
+  <tbody id="filas"></tbody>
+ </table>
+ <div class="paginas" id="paginas"></div>
+ <div class="pie" id="pie"></div>
 </div></div>
-
-<main class="in"><div id="lista"></div></main>
-<footer id="pie"></footer>
 
 <script>
 const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
-const PLURAL={Acuerdo:"acuerdos",Resolución:"resoluciones",Informe:"informes",Dictamen:"dictámenes",Acta:"actas",Otro:"otros"};
+const POR_PAGINA=20;
 const $=id=>document.getElementById(id);
 const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const fechaLarga=f=>{if(!f)return"";const[a,m,d]=f.split("-");return `${+d} de ${MESES[+m-1]} de ${a}`};
 const sinAcentos=s=>(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
-const arch=u=>{try{return decodeURIComponent((u||"").split("?")[0].split("/").pop())}catch(e){return(u||"").split("/").pop()}};
+const fechaCorta=f=>{if(!f)return"";const[a,m,d]=f.split("-");return `${d}/${m}/${a}`};
 const ordenPunto=p=>/^[ÚU]nico$/i.test(p)?[0]:String(p).split(".").map(n=>parseFloat(n)||0);
 const cmpPunto=(a,b)=>{const x=ordenPunto(a),y=ordenPunto(b);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0};
-function extra(s){const m=(s.titulo||"").match(/\(([^)]*)\)/);if(m)return m[1];if(/urgente/i.test(s.url))return"Urgente";if(/al-termino/i.test(s.url))return"Al término de otra sesión";return""}
-function tema(asunto){const m=(asunto||"").match(/\(([^()]*(Comisi[oó]n|Junta|Secretar[ií]a|Direcci[oó]n|Unidad|Consejer)[^()]*)\)\s*\.?\s*$/i);return m?m[1].trim():""}
 
-let filas=[],sesiones=[],limite=40;
-const ids=["fAnio","fMes","fTipo","fSesion","fTema","fQ"];
+// Tema: el asunto sin la fórmula inicial ("Acuerdo del Consejo General del INE por el que se aprueba…").
+function tema(asunto){
+ let t=(asunto||"").replace(/\s+/g," ").trim();
+ t=t.replace(/^(proyecto de )?(acuerdo|resoluci[oó]n|resoluciones|informe|informes|dictamen consolidado|dictamen)( [^,]{0,80}?)? del consejo general del instituto nacional electoral,?\s*/i,"");
+ t=t.replace(/^(por (el|la) (que|cual) se|mediante (el|la) cual se|en (el|la) que se|que se|por medio del cual se)\s+/i,"");
+ t=t.replace(/^(aprueban?|emiten?|determinan?|modifican?|designan?|expiden?|establecen?|ordenan?|otorgan?|declaran?|dan? respuesta a|da cumplimiento a|ejerce|resuelven?)\s+/i,"");
+ t=t.replace(/^(respecto (de|del|a|al)|relativ[oa] (a|al)|sobre|informa sobre|que)\s+/i,"");
+ t=t.replace(/^(el|la|los|las)\s+/i,"");
+ t=t.charAt(0).toUpperCase()+t.slice(1);
+ t=t.replace(/\s*\([^()]*\)\s*\.?$/,"").replace(/[.,;:]+$/,"");
+ if(t.length>150){t=t.slice(0,150);t=t.slice(0,t.lastIndexOf(" "))+"…"}
+ return t||asunto;
+}
 
+let filas=[],pagina=1,resultado=[];
 fetch("data.json?v="+Date.now()).then(r=>r.json()).then(d=>{
- sesiones=d.sesiones;
- sesiones.forEach((s,i)=>s.puntos.forEach(p=>filas.push({...p,s:i,tema:tema(p.asunto),texto:sinAcentos(p.asunto+" "+(p.clave||""))})));
- const anios=[...new Set(sesiones.map(s=>(s.fecha||"").slice(0,4)).filter(Boolean))].sort().reverse();
- $("fAnio").innerHTML=anios.map(a=>`<option>${a}</option>`).join("")+`<option value="">Todos</option>`;
- MESES.forEach((m,i)=>$("fMes").insertAdjacentHTML("beforeend",`<option value="${String(i+1).padStart(2,"0")}">${m[0].toUpperCase()+m.slice(1)}</option>`));
- ["Acuerdo","Resolución","Informe","Dictamen","Acta","Otro"].filter(t=>filas.some(f=>f.tipo===t)).forEach(t=>$("fTipo").insertAdjacentHTML("beforeend",`<option value="${t}">${PLURAL[t][0].toUpperCase()+PLURAL[t].slice(1)}</option>`));
- [...new Set(filas.map(f=>f.tema).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es")).forEach(t=>$("fTema").insertAdjacentHTML("beforeend",`<option>${esc(t)}</option>`));
+ d.sesiones.forEach(s=>s.puntos.forEach(p=>filas.push({...p,fecha:p.fecha||s.fecha,sesion:s,tema:tema(p.asunto),texto:sinAcentos(p.asunto+" "+(p.clave||"")+" "+p.anexos.map(a=>a.nombre).join(" "))})));
+ filas.sort((a,b)=>(b.fecha||"").localeCompare(a.fecha||"")||(b.sesion.url<a.sesion.url?-1:b.sesion.url>a.sesion.url?1:0)||-cmpPunto(a.punto,b.punto));
+ const anios=[...new Set(filas.map(f=>(f.fecha||"").slice(0,4)).filter(Boolean))].sort().reverse();
+ $("fAnio").innerHTML=anios.map(a=>`<option>${a}</option>`).join("")+`<option value="">todos</option>`;
+ MESES.forEach((m,i)=>$("fMes").insertAdjacentHTML("beforeend",`<option value="${String(i+1).padStart(2,"0")}">${m}</option>`));
+ const p=new URLSearchParams(location.search);
+ if(p.has("txt"))$("fQ").value=p.get("txt");
+ if(p.has("year"))$("fAnio").value=p.get("year")==="0"?"":p.get("year");
+ if(p.has("month"))$("fMes").value=p.get("month")==="0"?"":p.get("month");
+ pagina=Math.max(1,parseInt(p.get("pag"))||1);
  const g=new Date(d.generado);
- $("pie").innerHTML=`Datos de <a href="https://portal.ine.mx/sesiones-del-consejo-general-${anios[0]}/" target="_blank" rel="noopener">las sesiones del Consejo General del INE</a>. Se actualiza todos los días; última revisión: ${g.toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric"})}.`;
- leerURL();
- if(matchMedia("(min-width:720px)").matches||ids.slice(1,5).some(i=>$(i).value))abrirFiltros(true);
- pinta();
+ $("pie").innerHTML=`Información tomada de <a href="https://portal.ine.mx/sesiones-del-consejo-general-${anios[0]}/" target="_blank" rel="noopener">las sesiones del Consejo General del INE</a>. Se actualiza diario; última revisión: ${g.toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric"})}.`;
+ filtra();
 }).catch(()=>{$("cuenta").textContent="No se pudieron cargar los datos. Recarga la página."});
 
-function abrirFiltros(v){$("panel").classList.toggle("abierto",v);$("btnFiltros").setAttribute("aria-expanded",v)}
-$("btnFiltros").onclick=()=>abrirFiltros(!$("panel").classList.contains("abierto"));
-let t;ids.forEach(i=>$(i).addEventListener("input",()=>{clearTimeout(t);t=setTimeout(()=>{limite=40;pinta();guardaURL()},i==="fQ"?150:0)}));
-$("limpiar").onclick=()=>{ids.forEach(i=>{if(i!=="fAnio")$(i).value=""});limite=40;pinta();guardaURL()};
-function guardaURL(){const p=new URLSearchParams();ids.forEach(i=>{if($(i).value)p.set(i.slice(1).toLowerCase(),$(i).value)});history.replaceState(null,"",p.toString()?"?"+p:location.pathname)}
-function leerURL(){const p=new URLSearchParams(location.search);ids.forEach(i=>{const v=p.get(i.slice(1).toLowerCase());if(v!==null)$(i).value=v})}
+$("forma").addEventListener("submit",e=>{e.preventDefault();pagina=1;filtra();guarda()});
+["fAnio","fMes"].forEach(i=>$(i).addEventListener("change",()=>{pagina=1;filtra();guarda()}));
 
+function guarda(){
+ const p=new URLSearchParams({txt:$("fQ").value,year:$("fAnio").value||"0",month:$("fMes").value||"0",pag:pagina});
+ history.replaceState(null,"","?"+p);
+}
+function filtra(){
+ const an=$("fAnio").value,me=$("fMes").value,pal=sinAcentos($("fQ").value.trim()).split(/\s+/).filter(Boolean);
+ resultado=filas.filter(f=>(!an||(f.fecha||"").startsWith(an))&&(!me||(f.fecha||"").slice(5,7)===me)&&pal.every(w=>f.texto.includes(w)));
+ pinta();
+}
+function docs(f){
+ const l=[];
+ if(f.doc)l.push(`<a href="${esc(f.doc)}" target="_blank" rel="noopener">+ Ver archivo</a>`);
+ const varios=f.anexos.length>1;
+ f.anexos.forEach((a,i)=>{
+  const n=(a.nombre||"").trim();
+  const et=!n||/^anexos?\b/i.test(n)||/\.\w{2,4}$/.test(n)?(varios?`Anexo${i+1}`:"Anexo"):n;
+  l.push(`<a href="${esc(a.url)}" target="_blank" rel="noopener">+ Ver ${esc(et)}</a>`);
+ });
+ if(l.length>7)return l.slice(0,6).join("")+`<span hidden>${l.slice(6).join("")}</span><button class="mas" type="button">+ ${l.length-6} más</button>`;
+ return l.join("");
+}
+function clave(f){
+ if(f.clave)return esc(f.clave);
+ if((f.tipo==="Acuerdo"||f.tipo==="Resolución")&&f.ficha)return `<a href="${esc(f.ficha)}" target="_blank" rel="noopener">Ver clave</a>`;
+ return "";
+}
 function pinta(){
- const an=$("fAnio").value,me=$("fMes").value,ti=$("fTipo").value,se=$("fSesion").value,te=$("fTema").value;
- const palabras=sinAcentos($("fQ").value.trim()).split(/\s+/).filter(Boolean);
- const ok=filas.filter(f=>{const s=sesiones[f.s],fe=s.fecha||"";return(!an||fe.startsWith(an))&&(!me||fe.slice(5,7)===me)&&(!ti||f.tipo===ti)&&(!se||s.tipo===se)&&(!te||f.tema===te)&&palabras.every(w=>f.texto.includes(w))});
- $("limpiar").hidden=!ids.slice(1).some(i=>$(i).value);
- // agrupar por sesión, la más reciente primero
- const grupos=new Map();
- ok.forEach(f=>{if(!grupos.has(f.s))grupos.set(f.s,[]);grupos.get(f.s).push(f)});
- const orden=[...grupos.keys()].sort((a,b)=>(sesiones[b].fecha||"").localeCompare(sesiones[a].fecha||"")||b-a);
- const n={};ok.forEach(f=>n[f.tipo]=(n[f.tipo]||0)+1);
- $("cuenta").textContent=ok.length?`${ok.length} ${ok.length===1?"resultado":"resultados"} en ${orden.length} ${orden.length===1?"sesión":"sesiones"} · `+Object.entries(n).sort((a,b)=>b[1]-a[1]).map(([k,c])=>`${c} ${c===1?k.toLowerCase():PLURAL[k]}`).join(", "):"Sin resultados";
- if(!ok.length){$("lista").innerHTML=`<p class="vacio">No hay resultados con esos filtros.</p>`;return}
- let html="";
- for(const si of orden.slice(0,limite)){
-  const s=sesiones[si],ps=grupos.get(si).sort((a,b)=>cmpPunto(a.punto,b.punto));
-  html+=`<section class="sesion"><header>
-   <p class="fecha">${fechaLarga(s.fecha)}</p>
-   <div class="sub">Sesión ${esc(s.tipo.toLowerCase())}${extra(s)?" · "+esc(extra(s)):""} · ${s.puntos.length} ${s.puntos.length===1?"punto":"puntos"}</div>
-   <div class="docs">${s.docs.map(d=>`<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.nombre)}</a>`).join("")}<a href="${esc(s.url)}" target="_blank" rel="noopener">Página del INE ↗</a></div>
-  </header>${ps.map(punto).join("")}</section>`;
- }
- if(orden.length>limite)html+=`<button class="cargar" id="masSes" type="button">Mostrar más sesiones (${orden.length-limite} más)</button>`;
- $("lista").innerHTML=html;
- if($("masSes"))$("masSes").onclick=()=>{limite+=40;pinta()};
+ const total=resultado.length,paginas=Math.max(1,Math.ceil(total/POR_PAGINA));
+ pagina=Math.min(pagina,paginas);
+ $("cuenta").textContent=total?`${total} ${total===1?"documento":"documentos"}`:"";
+ const vista=resultado.slice((pagina-1)*POR_PAGINA,pagina*POR_PAGINA);
+ $("filas").innerHTML=vista.length?vista.map(f=>{const c=clave(f);return `<tr>
+  <td class="c-tema" data-et="Tema">${esc(f.tema)}</td>
+  <td class="c-clave${c?"":" sin"}" data-et="Clave del acuerdo">${c}</td>
+  <td class="c-asunto" data-et="Asunto">${esc(f.asunto)}</td>
+  <td class="c-fecha" data-et="Fecha">${fechaCorta(f.fecha)}</td>
+  <td class="c-docs" data-et="Documentos">${docs(f)}</td></tr>`}).join(""):`<tr><td colspan="5" class="vacio">No se encontraron documentos.</td></tr>`;
+ if(paginas>1){
+  let h="Páginas: ";
+  for(let i=1;i<=paginas;i++)h+=i===pagina?`<strong>${i}</strong>`:`<a href="#" data-p="${i}">${i}</a>`;
+  $("paginas").innerHTML=h;
+ }else $("paginas").innerHTML="";
 }
-
-function punto(f){
- const num=String(f.punto);
- let clave="";
- if(f.clave)clave=`<span class="clave">${esc(f.clave)}</span>`;
- else if((f.tipo==="Acuerdo"||f.tipo==="Resolución")&&f.ficha)clave=`<span class="clave"><a href="${esc(f.ficha)}" target="_blank" rel="noopener">Ver clave ↗</a></span>`;
- const an=f.anexos.map(a=>{const n=arch(a.url),nom=a.nombre&&a.nombre!==n?a.nombre:n;return `<li><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(nom)}</a>${nom!==n?`<span>${esc(n)}</span>`:""}${a.clave?`<span>${esc(a.clave)}</span>`:""}</li>`}).join("");
- const id="a"+Math.random().toString(36).slice(2,9);
- return `<article class="punto">
-  <div class="num"><small>Punto</small><b class="${num.length>3?"largo":""}">${esc(num)}</b></div>
-  <div>
-   <div class="cab"><span class="chip ${esc(f.tipo)}">${esc(f.tipo)}</span>${clave}${f.tema?`<span class="tema">${esc(f.tema)}</span>`:""}</div>
-   <p class="asunto" title="Toca para ver completo">${esc(f.asunto)}</p>
-   <div class="acciones">
-    ${f.doc?`<a class="btn" href="${esc(f.doc)}" target="_blank" rel="noopener">Documento</a>`:`<span class="nodoc">Sin documento principal</span>`}
-    ${f.anexos.length?`<button class="btn sec" type="button" aria-expanded="false" aria-controls="${id}">Anexos (${f.anexos.length})</button>`:""}
-   </div>
-   ${f.doc?`<div class="arch">${esc(arch(f.doc))}</div>`:""}
-   ${f.anexos.length?`<ul class="anexos" id="${id}" hidden>${an}</ul>`:""}
-  </div>
- </article>`;
-}
-
-$("lista").addEventListener("click",e=>{
- const a=e.target.closest(".asunto");if(a){a.classList.toggle("todo");return}
- const b=e.target.closest("button[aria-controls]");if(b){const l=$(b.getAttribute("aria-controls"));const v=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",v);l.hidden=!v}
-});
+$("paginas").addEventListener("click",e=>{const a=e.target.closest("a[data-p]");if(!a)return;e.preventDefault();pagina=+a.dataset.p;pinta();guarda();scrollTo({top:$("forma").offsetTop-10,behavior:"smooth"})});
+$("filas").addEventListener("click",e=>{const b=e.target.closest(".mas");if(!b)return;b.previousElementSibling.hidden=false;b.remove()});
 </script>
 </body>
 </html>
