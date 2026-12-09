@@ -236,6 +236,11 @@ def main():
             datos["sesiones"].append(s)
     datos["anios"] = sorted({int(s["fecha"][:4]) for s in datos["sesiones"] if s.get("fecha")})
 
+    # Cajas de plantilla sin llenar ("pegar el punto", "Lorem ipsum…").
+    for s in datos["sesiones"]:
+        s["puntos"] = [p for p in s["puntos"] if p["doc"] or p["anexos"] or
+                       not re.search(r"\bpegar\b|lorem ipsum|^\W*$", p["asunto"] or "", re.I)]
+
     # Puntos copiados de otra sesión: su documento es de otra fecha y ese mismo documento
     # está como punto en la sesión de su fecha. (Un punto "Actas" cuyo documento es el acta
     # de una sesión anterior no se toca: esa acta no es un punto de la otra sesión.)
