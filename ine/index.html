@@ -100,14 +100,15 @@ function pinta(){
  for(const f of ok.slice(0,600)){
   const s=sesiones[f.s];
   if(f.s!==ult){ult=f.s;html+=`<div class="sesion"><h2>Sesión ${esc(s.tipo)} · ${fechaLarga(s.fecha)}</h2><span class="docs">${s.docs.map(d=>`<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.nombre)}</a>`).join(" · ")} · <a href="${esc(s.url)}" target="_blank" rel="noopener">Ver en el INE</a></span></div>`}
-  const an=f.anexos.map(a=>`<li><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.nombre)}</a>${a.clave?` <span class="cl">${esc(a.clave)}</span>`:""}</li>`).join("");
+  const arch=u=>decodeURIComponent((u||"").split("?")[0].split("/").pop());
+  const an=f.anexos.map(a=>{const n=arch(a.url);return `<li><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.nombre&&a.nombre!==n?a.nombre:n)}</a>${a.nombre&&a.nombre!==n&&/\.\w{2,4}$/.test(n)?` <span class="cl">${esc(n)}</span>`:""}${a.clave?` <span class="cl">${esc(a.clave)}</span>`:""}</li>`}).join("");
   const anexos=!f.anexos.length?"<span style='color:var(--gris)'>Sin anexos</span>":f.anexos.length>6?`<details><summary>${f.anexos.length} archivos</summary><ul class="anexos">${an}</ul></details>`:`<ul class="anexos">${an}</ul>`;
   html+=`<article class="tarjeta"><div class="tabla">
    <div class="et">Tema</div><div><span class="chip ${esc(f.tipo)}">${esc(f.tipo)}</span>Punto ${esc(f.punto)}${f.tema?" · "+esc(f.tema):""}</div>
    <div class="et">Clave</div><div class="clave">${f.clave?esc(f.clave):f.ficha?`<a class="ficha" href="${esc(f.ficha)}" target="_blank" rel="noopener">Ver clave en el repositorio del INE</a>`:"<span style='color:var(--gris);font-weight:400'>—</span>"}</div>
    <div class="et">Asunto</div><div class="asunto">${esc(f.asunto)}</div>
    <div class="et">Fecha</div><div>${fechaLarga(f.fecha)}</div>
-   <div class="et">Documento</div><div>${f.doc?`<a class="btn" href="${esc(f.doc)}" target="_blank" rel="noopener">Abrir documento</a>`:"<span style='color:var(--gris)'>Aún no publicado</span>"}</div>
+   <div class="et">Documento</div><div>${f.doc?`<a class="btn" href="${esc(f.doc)}" target="_blank" rel="noopener">Abrir documento</a> <span class="cl" style="color:var(--gris);font-size:12px">${esc(arch(f.doc))}</span>`:"<span style='color:var(--gris)'>Aún no publicado</span>"}</div>
    <div class="et">Anexos</div><div>${anexos}</div>
   </div></article>`;
  }

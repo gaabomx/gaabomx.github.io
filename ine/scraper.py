@@ -103,8 +103,17 @@ def parsea_sesion(path, anio):
             continue
         tipo_w = w.get("data-widget_type", "")
         texto = limpia(w.get_text(" "))
-        links = [(limpia(a.get_text(" ")), a["href"].strip()) for a in w.find_all("a", href=True)
-                 if a["href"].strip() and not a["href"].strip().startswith("#")]
+        # Cada caja trae el mismo enlace dos veces (ícono vacío y título): se juntan por href.
+        por_href = {}
+        for a in w.find_all("a", href=True):
+            href = a["href"].strip()
+            if href and not href.startswith("#"):
+                t = limpia(a.get_text(" "))
+                if len(t) > len(por_href.get(href, "")):
+                    por_href[href] = t
+                else:
+                    por_href.setdefault(href, "")
+        links = [(t, h) for h, t in por_href.items()]
         m = re.match(r"^Punto\s+(\d+(?:\.\d+)*[a-z]?|[ÚU]nico)(?!\w)", texto, re.I)
         if m and tipo_w.startswith("icon-box"):
             num = "Único" if m.group(1).lower() in ("único", "unico") else m.group(1)
