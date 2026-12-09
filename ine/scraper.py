@@ -207,6 +207,14 @@ def main():
             return
         with ThreadPoolExecutor(2) as ex:
             res = list(ex.map(lambda p: parsea_sesion(p, anio), rutas))
+        # Segunda vuelta, más despacio, para las páginas que el portal no entregó bien.
+        malas = [i for i, s in enumerate(res) if s is None or not s["fecha"]]
+        if malas:
+            print(f"  reintentando {len(malas)} páginas más despacio…")
+            time.sleep(60)
+            for i in malas:
+                time.sleep(4)
+                res[i] = parsea_sesion(rutas[i], anio)
         for p, s in zip(rutas, res):
             vieja = previas.get(PORTAL + p)
             if (s is None or not s["fecha"]) and vieja:
