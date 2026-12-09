@@ -4,117 +4,187 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Acuerdos del Consejo General del INE</title>
-<meta name="description" content="Consulta de acuerdos, resoluciones e informes del Consejo General del INE, con clave, asunto, fecha, documento y anexos.">
+<meta name="description" content="Consulta de acuerdos, resoluciones e informes del Consejo General del INE, con asunto, fecha, documento y anexos.">
+<meta name="theme-color" content="#6d1d52">
 <style>
-:root{--ine:#b5006a;--ine-2:#7a1f5c;--tinta:#1d1d24;--gris:#5d5d6b;--linea:#e4e2e8;--fondo:#f6f5f8;--blanco:#fff}
+:root{--ine:#b5006a;--ine-2:#6d1d52;--tinta:#1c1b22;--gris:#6a6875;--gris-2:#9a98a3;--linea:#e7e4ea;--fondo:#f5f4f7;--blanco:#fff;--r:12px}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo)}
-header{background:var(--ine-2);color:#fff;padding:22px 16px 18px}
-header .in{max-width:1100px;margin:auto}
-header h1{margin:0;font-size:clamp(20px,4vw,28px);letter-spacing:-.01em}
-header p{margin:4px 0 0;opacity:.85;font-size:14px}
-main{max-width:1100px;margin:auto;padding:16px}
-.filtros{background:var(--blanco);border:1px solid var(--linea);border-radius:10px;padding:12px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));position:sticky;top:0;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.04)}
-.filtros label{font-size:12px;color:var(--gris);display:flex;flex-direction:column;gap:3px;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
-.filtros select,.filtros input{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--linea);border-radius:7px;background:#fff;color:var(--tinta);text-transform:none;letter-spacing:0;font-weight:400}
-.filtros .q{grid-column:1/-1}
-.resumen{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 2px 8px;color:var(--gris);font-size:14px;flex-wrap:wrap}
-.resumen button{font:inherit;font-size:13px;border:1px solid var(--linea);background:#fff;border-radius:6px;padding:5px 10px;cursor:pointer}
-.sesion{margin:22px 0 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;border-bottom:2px solid var(--ine);padding-bottom:6px}
-.sesion h2{margin:0;font-size:17px}
-.sesion .docs{display:flex;gap:6px;flex-wrap:wrap;font-size:13px}
-.sesion .docs a{color:var(--ine-2)}
-.tarjeta{background:var(--blanco);border:1px solid var(--linea);border-radius:10px;margin:10px 0;overflow:hidden}
-.tabla{display:grid;grid-template-columns:150px 1fr}
-.tabla>div{padding:9px 12px;border-bottom:1px solid var(--linea)}
-.tabla>div:nth-last-child(-n+2){border-bottom:0}
-.et{background:#f1eef3;font-size:12px;font-weight:700;color:var(--ine-2);text-transform:uppercase;letter-spacing:.03em}
-.clave{font-weight:700;font-variant-numeric:tabular-nums}
-.chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;margin-right:6px}
-.Acuerdo{background:#fde7f2;color:#8a0050}.Resolución{background:#e7effd;color:#1c4a99}.Informe{background:#e9f6ec;color:#1d6b35}.Dictamen,.Otro,.Acta{background:#f1f1f1;color:#444}
-.ficha{font-weight:400;font-size:14px;color:var(--ine-2)}
-.asunto{white-space:pre-line}
-.btn{display:inline-flex;align-items:center;gap:6px;background:var(--ine);color:#fff;text-decoration:none;padding:6px 12px;border-radius:6px;font-size:14px;font-weight:600}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo)}
+a{color:var(--ine-2)}
+header{background:var(--ine-2);color:#fff;padding:18px 16px 16px}
+.in{max-width:860px;margin:auto}
+header h1{margin:0;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+header p{margin:4px 0 0;opacity:.8;font-size:13px}
+
+.barra{position:sticky;top:0;z-index:10;background:var(--fondo);padding:10px 16px 8px;border-bottom:1px solid var(--linea)}
+.busca{display:flex;gap:8px}
+.busca input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--linea);border-radius:10px;background:#fff;color:var(--tinta)}
+.busca input:focus,.panel select:focus{outline:2px solid var(--ine);outline-offset:-1px}
+.busca button{font:inherit;font-size:14px;font-weight:600;padding:0 14px;border:1px solid var(--linea);border-radius:10px;background:#fff;color:var(--ine-2);cursor:pointer;white-space:nowrap}
+.busca button[aria-expanded=true]{background:var(--ine-2);color:#fff;border-color:var(--ine-2)}
+.panel{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.panel.abierto{display:grid}
+.panel label{display:flex;flex-direction:column;gap:2px;font-size:11px;font-weight:700;color:var(--gris);text-transform:uppercase;letter-spacing:.04em}
+.panel select{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--linea);border-radius:8px;background:#fff;color:var(--tinta);width:100%}
+.panel .ancho{grid-column:1/-1}
+.estado{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:var(--gris)}
+.estado button{font:inherit;font-size:13px;background:none;border:0;color:var(--ine);font-weight:600;cursor:pointer;padding:2px 0}
+@media(min-width:720px){.panel{grid-template-columns:repeat(5,minmax(0,1fr))}.panel .ancho{grid-column:auto}}
+
+main{padding:4px 16px 24px}
+.sesion{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--r);margin:14px 0;overflow:hidden}
+.sesion>header{background:none;color:inherit;padding:14px 16px 12px;border-bottom:1px solid var(--linea)}
+.sesion .fecha{font-size:17px;font-weight:700;margin:0}
+.sesion .sub{font-size:13px;color:var(--gris);margin-top:1px}
+.docs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.docs a{font-size:12.5px;text-decoration:none;color:var(--ine-2);background:#f6eef3;border-radius:99px;padding:4px 10px;font-weight:600}
+.punto{display:grid;grid-template-columns:44px 1fr;gap:0 10px;padding:14px 16px;border-top:1px solid var(--linea)}
+.punto:first-of-type{border-top:0}
+.num{width:44px;height:44px;border-radius:10px;background:var(--fondo);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;color:var(--ine-2)}
+.num small{font-size:9px;font-weight:700;color:var(--gris-2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.num b{font-size:15px}
+.num b.largo{font-size:12px}
+.cab{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:5px}
+.chip{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px}
+.Acuerdo{background:#fde6f1;color:#8a0050}.Resolución{background:#e6eefc;color:#1b4795}.Informe{background:#e6f5ea;color:#1b6631}.Dictamen{background:#fff1dc;color:#8a5200}.Acta,.Otro{background:#efeef1;color:#4a4853}
+.clave{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.clave a{font-weight:600;font-size:12.5px}
+.tema{font-size:12.5px;color:var(--gris)}
+.asunto{margin:0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.asunto.todo{display:block}
+.mas{font:inherit;font-size:13px;color:var(--ine);font-weight:600;background:none;border:0;padding:2px 0;cursor:pointer}
+.acciones{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--ine);color:#fff;text-decoration:none;padding:7px 12px;border-radius:8px;font-size:13.5px;font-weight:600;border:0;cursor:pointer;font-family:inherit}
 .btn:hover{background:var(--ine-2)}
-.anexos{margin:0;padding-left:18px;font-size:14px}
-.anexos a{color:var(--ine-2);word-break:break-word}
-.anexos .cl{color:var(--gris);font-size:12px}
-details summary{cursor:pointer;font-size:14px;color:var(--ine-2);font-weight:600}
+.btn.sec{background:#fff;color:var(--ine-2);border:1px solid var(--linea)}
+.btn.sec[aria-expanded=true]{background:#f6eef3}
+.nodoc{font-size:13px;color:var(--gris-2)}
+.anexos{list-style:none;margin:8px 0 0;padding:0;border:1px solid var(--linea);border-radius:8px;overflow:hidden}
+.anexos li{padding:8px 10px;border-top:1px solid var(--linea);font-size:13.5px;display:flex;flex-direction:column}
+.anexos li:first-child{border-top:0}
+.anexos a{font-weight:600;text-decoration:none;word-break:break-word}
+.anexos span{font-size:11.5px;color:var(--gris-2);word-break:break-all}
+.arch{font-size:11.5px;color:var(--gris-2);word-break:break-all}
 .vacio{text-align:center;color:var(--gris);padding:40px 0}
-footer{max-width:1100px;margin:30px auto;padding:0 16px 30px;color:var(--gris);font-size:13px}
-@media(max-width:620px){.tabla{grid-template-columns:1fr}.tabla .et{padding:6px 12px 2px;border-bottom:0;background:none}.tabla>div:not(.et){padding-top:0}}
+.cargar{display:block;margin:16px auto;font:inherit;font-weight:600;color:var(--ine-2);background:#fff;border:1px solid var(--linea);border-radius:10px;padding:10px 18px;cursor:pointer}
+footer{max-width:860px;margin:10px auto 30px;padding:0 16px;color:var(--gris);font-size:12.5px}
 </style>
 </head>
 <body>
 <header><div class="in">
 <h1>Acuerdos del Consejo General del INE</h1>
-<p>Acuerdos, resoluciones e informes por sesión, con clave, asunto, fecha, documento y anexos.</p>
+<p>Acuerdos, resoluciones e informes de cada sesión, con su documento y anexos.</p>
 </div></header>
-<main>
-<div class="filtros">
- <label>Año<select id="fAnio"></select></label>
- <label>Mes<select id="fMes"><option value="">Todos</option></select></label>
- <label>Tipo<select id="fTipo"><option value="">Todos</option></select></label>
- <label>Sesión<select id="fSesion"><option value="">Todas</option><option>Ordinaria</option><option>Extraordinaria</option><option>Especial</option></select></label>
- <label>Tema (comisión)<select id="fTema"><option value="">Todos</option></select></label>
- <label class="q">Buscar en asunto o clave<input id="fQ" type="search" placeholder="Ej. calendario, INE/CG01/2026, Oaxaca…"></label>
-</div>
-<div class="resumen"><span id="cuenta">Cargando…</span><button id="limpiar" type="button">Quitar filtros</button></div>
-<div id="lista"></div>
-</main>
+
+<div class="barra"><div class="in">
+ <div class="busca">
+  <input id="fQ" type="search" placeholder="Buscar: calendario, Oaxaca, fiscalización…" aria-label="Buscar en el asunto">
+  <button id="btnFiltros" type="button" aria-expanded="false" aria-controls="panel">Filtros</button>
+ </div>
+ <div class="panel" id="panel">
+  <label>Año<select id="fAnio"></select></label>
+  <label>Mes<select id="fMes"><option value="">Todos</option></select></label>
+  <label>Tipo<select id="fTipo"><option value="">Todos</option></select></label>
+  <label>Sesión<select id="fSesion"><option value="">Todas</option><option>Ordinaria</option><option>Extraordinaria</option><option>Especial</option></select></label>
+  <label class="ancho">Comisión<select id="fTema"><option value="">Todas</option></select></label>
+ </div>
+ <div class="estado"><span id="cuenta">Cargando…</span><button id="limpiar" type="button" hidden>Quitar filtros</button></div>
+</div></div>
+
+<main class="in"><div id="lista"></div></main>
 <footer id="pie"></footer>
+
 <script>
 const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const PLURAL={Acuerdo:"acuerdos",Resolución:"resoluciones",Informe:"informes",Dictamen:"dictámenes",Acta:"actas",Otro:"otros"};
 const $=id=>document.getElementById(id);
-let filas=[],sesiones=[];
 const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fechaLarga=f=>{if(!f)return"";const[a,m,d]=f.split("-");return `${+d} de ${MESES[+m-1]} de ${a}`};
 const sinAcentos=s=>(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const arch=u=>{try{return decodeURIComponent((u||"").split("?")[0].split("/").pop())}catch(e){return(u||"").split("/").pop()}};
+const ordenPunto=p=>/^[ÚU]nico$/i.test(p)?[0]:String(p).split(".").map(n=>parseFloat(n)||0);
+const cmpPunto=(a,b)=>{const x=ordenPunto(a),y=ordenPunto(b);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0};
+function extra(s){const m=(s.titulo||"").match(/\(([^)]*)\)/);if(m)return m[1];if(/urgente/i.test(s.url))return"Urgente";if(/al-termino/i.test(s.url))return"Al término de otra sesión";return""}
 function tema(asunto){const m=(asunto||"").match(/\(([^()]*(Comisi[oó]n|Junta|Secretar[ií]a|Direcci[oó]n|Unidad|Consejer)[^()]*)\)\s*\.?\s*$/i);return m?m[1].trim():""}
+
+let filas=[],sesiones=[],limite=40;
+const ids=["fAnio","fMes","fTipo","fSesion","fTema","fQ"];
+
 fetch("data.json?v="+Date.now()).then(r=>r.json()).then(d=>{
  sesiones=d.sesiones;
- sesiones.forEach((s,i)=>s.puntos.forEach(p=>filas.push({...p,s:i,tema:tema(p.asunto),texto:sinAcentos(p.asunto+" "+(p.clave||"")+" "+p.anexos.map(a=>a.clave||"").join(" "))})));
- const anios=[...new Set(filas.map(f=>(f.fecha||"").slice(0,4)).filter(Boolean))].sort().reverse();
+ sesiones.forEach((s,i)=>s.puntos.forEach(p=>filas.push({...p,s:i,tema:tema(p.asunto),texto:sinAcentos(p.asunto+" "+(p.clave||""))})));
+ const anios=[...new Set(sesiones.map(s=>(s.fecha||"").slice(0,4)).filter(Boolean))].sort().reverse();
  $("fAnio").innerHTML=anios.map(a=>`<option>${a}</option>`).join("")+`<option value="">Todos</option>`;
  MESES.forEach((m,i)=>$("fMes").insertAdjacentHTML("beforeend",`<option value="${String(i+1).padStart(2,"0")}">${m[0].toUpperCase()+m.slice(1)}</option>`));
- [...new Set(filas.map(f=>f.tipo))].sort().forEach(t=>$("fTipo").insertAdjacentHTML("beforeend",`<option>${esc(t)}</option>`));
- [...new Set(filas.map(f=>f.tema).filter(Boolean))].sort().forEach(t=>$("fTema").insertAdjacentHTML("beforeend",`<option>${esc(t)}</option>`));
+ ["Acuerdo","Resolución","Informe","Dictamen","Acta","Otro"].filter(t=>filas.some(f=>f.tipo===t)).forEach(t=>$("fTipo").insertAdjacentHTML("beforeend",`<option value="${t}">${PLURAL[t][0].toUpperCase()+PLURAL[t].slice(1)}</option>`));
+ [...new Set(filas.map(f=>f.tema).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es")).forEach(t=>$("fTema").insertAdjacentHTML("beforeend",`<option>${esc(t)}</option>`));
  const g=new Date(d.generado);
- $("pie").innerHTML=`Datos tomados de <a href="https://portal.ine.mx/sesiones-del-consejo-general-${anios[0]}/" target="_blank" rel="noopener">las sesiones del Consejo General</a> y del <a href="https://repositoriodocumental.ine.mx/" target="_blank" rel="noopener">Repositorio Documental del INE</a>. Actualizado el ${g.toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric"})} a las ${g.toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"})}.`;
- leerURL();pinta();
-}).catch(()=>{$("cuenta").textContent="Todavía no hay datos. Vuelve a intentar en unos minutos."});
-const ids=["fAnio","fMes","fTipo","fSesion","fTema","fQ"];
-ids.forEach(i=>$(i).addEventListener("input",()=>{pinta();guardaURL()}));
-$("limpiar").onclick=()=>{ids.forEach(i=>{if(i!=="fAnio")$(i).value=""});pinta();guardaURL()};
-function guardaURL(){const p=new URLSearchParams();ids.forEach(i=>{if($(i).value)p.set(i.slice(1).toLowerCase(),$(i).value)});history.replaceState(null,"","?"+p)}
+ $("pie").innerHTML=`Datos de <a href="https://portal.ine.mx/sesiones-del-consejo-general-${anios[0]}/" target="_blank" rel="noopener">las sesiones del Consejo General del INE</a>. Se actualiza todos los días; última revisión: ${g.toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric"})}.`;
+ leerURL();
+ if(matchMedia("(min-width:720px)").matches||ids.slice(1,5).some(i=>$(i).value))abrirFiltros(true);
+ pinta();
+}).catch(()=>{$("cuenta").textContent="No se pudieron cargar los datos. Recarga la página."});
+
+function abrirFiltros(v){$("panel").classList.toggle("abierto",v);$("btnFiltros").setAttribute("aria-expanded",v)}
+$("btnFiltros").onclick=()=>abrirFiltros(!$("panel").classList.contains("abierto"));
+let t;ids.forEach(i=>$(i).addEventListener("input",()=>{clearTimeout(t);t=setTimeout(()=>{limite=40;pinta();guardaURL()},i==="fQ"?150:0)}));
+$("limpiar").onclick=()=>{ids.forEach(i=>{if(i!=="fAnio")$(i).value=""});limite=40;pinta();guardaURL()};
+function guardaURL(){const p=new URLSearchParams();ids.forEach(i=>{if($(i).value)p.set(i.slice(1).toLowerCase(),$(i).value)});history.replaceState(null,"",p.toString()?"?"+p:location.pathname)}
 function leerURL(){const p=new URLSearchParams(location.search);ids.forEach(i=>{const v=p.get(i.slice(1).toLowerCase());if(v!==null)$(i).value=v})}
+
 function pinta(){
- const an=$("fAnio").value,me=$("fMes").value,ti=$("fTipo").value,se=$("fSesion").value,te=$("fTema").value,q=sinAcentos($("fQ").value.trim());
- const palabras=q.split(/\s+/).filter(Boolean);
- const ok=filas.filter(f=>(!an||(f.fecha||"").startsWith(an))&&(!me||(f.fecha||"").slice(5,7)===me)&&(!ti||f.tipo===ti)&&(!se||sesiones[f.s].tipo===se)&&(!te||f.tema===te)&&palabras.every(w=>f.texto.includes(w)));
- ok.sort((a,b)=>(b.fecha||"").localeCompare(a.fecha||"")||b.s-a.s||(parseFloat(a.punto)||0)-(parseFloat(b.punto)||0));
+ const an=$("fAnio").value,me=$("fMes").value,ti=$("fTipo").value,se=$("fSesion").value,te=$("fTema").value;
+ const palabras=sinAcentos($("fQ").value.trim()).split(/\s+/).filter(Boolean);
+ const ok=filas.filter(f=>{const s=sesiones[f.s],fe=s.fecha||"";return(!an||fe.startsWith(an))&&(!me||fe.slice(5,7)===me)&&(!ti||f.tipo===ti)&&(!se||s.tipo===se)&&(!te||f.tema===te)&&palabras.every(w=>f.texto.includes(w))});
+ $("limpiar").hidden=!ids.slice(1).some(i=>$(i).value);
+ // agrupar por sesión, la más reciente primero
+ const grupos=new Map();
+ ok.forEach(f=>{if(!grupos.has(f.s))grupos.set(f.s,[]);grupos.get(f.s).push(f)});
+ const orden=[...grupos.keys()].sort((a,b)=>(sesiones[b].fecha||"").localeCompare(sesiones[a].fecha||"")||b-a);
  const n={};ok.forEach(f=>n[f.tipo]=(n[f.tipo]||0)+1);
- $("cuenta").textContent=ok.length?`${ok.length} resultados · `+Object.entries(n).map(([t,c])=>`${c} ${t.toLowerCase()}`).join(" · "):"";
+ $("cuenta").textContent=ok.length?`${ok.length} ${ok.length===1?"resultado":"resultados"} en ${orden.length} ${orden.length===1?"sesión":"sesiones"} · `+Object.entries(n).sort((a,b)=>b[1]-a[1]).map(([k,c])=>`${c} ${c===1?k.toLowerCase():PLURAL[k]}`).join(", "):"Sin resultados";
  if(!ok.length){$("lista").innerHTML=`<p class="vacio">No hay resultados con esos filtros.</p>`;return}
- let html="",ult=-1;
- for(const f of ok.slice(0,600)){
-  const s=sesiones[f.s];
-  if(f.s!==ult){ult=f.s;html+=`<div class="sesion"><h2>Sesión ${esc(s.tipo)} · ${fechaLarga(s.fecha)}</h2><span class="docs">${s.docs.map(d=>`<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.nombre)}</a>`).join(" · ")} · <a href="${esc(s.url)}" target="_blank" rel="noopener">Ver en el INE</a></span></div>`}
-  const arch=u=>decodeURIComponent((u||"").split("?")[0].split("/").pop());
-  const an=f.anexos.map(a=>{const n=arch(a.url);return `<li><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.nombre&&a.nombre!==n?a.nombre:n)}</a>${a.nombre&&a.nombre!==n&&/\.\w{2,4}$/.test(n)?` <span class="cl">${esc(n)}</span>`:""}${a.clave?` <span class="cl">${esc(a.clave)}</span>`:""}</li>`}).join("");
-  const anexos=!f.anexos.length?"<span style='color:var(--gris)'>Sin anexos</span>":f.anexos.length>6?`<details><summary>${f.anexos.length} archivos</summary><ul class="anexos">${an}</ul></details>`:`<ul class="anexos">${an}</ul>`;
-  html+=`<article class="tarjeta"><div class="tabla">
-   <div class="et">Tema</div><div><span class="chip ${esc(f.tipo)}">${esc(f.tipo)}</span>Punto ${esc(f.punto)}${f.tema?" · "+esc(f.tema):""}</div>
-   <div class="et">Clave</div><div class="clave">${f.clave?esc(f.clave):f.tipo==="Informe"||f.tipo==="Acta"?`<span style='color:var(--gris);font-weight:400'>No lleva clave</span>`:f.ficha?`<a class="ficha" href="${esc(f.ficha)}" target="_blank" rel="noopener">Ver clave en el repositorio del INE</a>`:"<span style='color:var(--gris);font-weight:400'>—</span>"}</div>
-   <div class="et">Asunto</div><div class="asunto">${esc(f.asunto)}</div>
-   <div class="et">Fecha</div><div>${fechaLarga(f.fecha)}</div>
-   <div class="et">Documento</div><div>${f.doc?`<a class="btn" href="${esc(f.doc)}" target="_blank" rel="noopener">Abrir documento</a> <span class="cl" style="color:var(--gris);font-size:12px">${esc(arch(f.doc))}</span>`:"<span style='color:var(--gris)'>Aún no publicado</span>"}</div>
-   <div class="et">Anexos</div><div>${anexos}</div>
-  </div></article>`;
+ let html="";
+ for(const si of orden.slice(0,limite)){
+  const s=sesiones[si],ps=grupos.get(si).sort((a,b)=>cmpPunto(a.punto,b.punto));
+  html+=`<section class="sesion"><header>
+   <p class="fecha">${fechaLarga(s.fecha)}</p>
+   <div class="sub">Sesión ${esc(s.tipo.toLowerCase())}${extra(s)?" · "+esc(extra(s)):""} · ${s.puntos.length} ${s.puntos.length===1?"punto":"puntos"}</div>
+   <div class="docs">${s.docs.map(d=>`<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.nombre)}</a>`).join("")}<a href="${esc(s.url)}" target="_blank" rel="noopener">Página del INE ↗</a></div>
+  </header>${ps.map(punto).join("")}</section>`;
  }
- if(ok.length>600)html+=`<p class="vacio">Mostrando 600 de ${ok.length}. Usa los filtros para acotar.</p>`;
+ if(orden.length>limite)html+=`<button class="cargar" id="masSes" type="button">Mostrar más sesiones (${orden.length-limite} más)</button>`;
  $("lista").innerHTML=html;
+ if($("masSes"))$("masSes").onclick=()=>{limite+=40;pinta()};
 }
+
+function punto(f){
+ const num=String(f.punto);
+ let clave="";
+ if(f.clave)clave=`<span class="clave">${esc(f.clave)}</span>`;
+ else if((f.tipo==="Acuerdo"||f.tipo==="Resolución")&&f.ficha)clave=`<span class="clave"><a href="${esc(f.ficha)}" target="_blank" rel="noopener">Ver clave ↗</a></span>`;
+ const an=f.anexos.map(a=>{const n=arch(a.url),nom=a.nombre&&a.nombre!==n?a.nombre:n;return `<li><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(nom)}</a>${nom!==n?`<span>${esc(n)}</span>`:""}${a.clave?`<span>${esc(a.clave)}</span>`:""}</li>`}).join("");
+ const id="a"+Math.random().toString(36).slice(2,9);
+ return `<article class="punto">
+  <div class="num"><small>Punto</small><b class="${num.length>3?"largo":""}">${esc(num)}</b></div>
+  <div>
+   <div class="cab"><span class="chip ${esc(f.tipo)}">${esc(f.tipo)}</span>${clave}${f.tema?`<span class="tema">${esc(f.tema)}</span>`:""}</div>
+   <p class="asunto" title="Toca para ver completo">${esc(f.asunto)}</p>
+   <div class="acciones">
+    ${f.doc?`<a class="btn" href="${esc(f.doc)}" target="_blank" rel="noopener">Documento</a>`:`<span class="nodoc">Sin documento principal</span>`}
+    ${f.anexos.length?`<button class="btn sec" type="button" aria-expanded="false" aria-controls="${id}">Anexos (${f.anexos.length})</button>`:""}
+   </div>
+   ${f.doc?`<div class="arch">${esc(arch(f.doc))}</div>`:""}
+   ${f.anexos.length?`<ul class="anexos" id="${id}" hidden>${an}</ul>`:""}
+  </div>
+ </article>`;
+}
+
+$("lista").addEventListener("click",e=>{
+ const a=e.target.closest(".asunto");if(a){a.classList.toggle("todo");return}
+ const b=e.target.closest("button[aria-controls]");if(b){const l=$(b.getAttribute("aria-controls"));const v=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",v);l.hidden=!v}
+});
 </script>
 </body>
 </html>
