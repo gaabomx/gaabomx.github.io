@@ -72,6 +72,7 @@ td.c-clave a{color:var(--vino);font-size:12px}
   <input id="fQ" type="search" placeholder="Texto a buscar..." aria-label="Texto a buscar">
   <label class="grupo"><span>Año</span><select id="fAnio"></select></label>
   <label class="grupo"><span>Mes</span><select id="fMes"><option value="">todos</option></select></label>
+  <label class="grupo"><span>Día</span><select id="fDia"><option value="">todos</option></select></label>
   <button type="submit">Buscar</button>
  </form>
  <div class="resumen" id="cuenta">Cargando…</div>
@@ -119,6 +120,8 @@ fetch("data.json?v="+Date.now()).then(r=>r.json()).then(d=>{
  if(p.has("txt"))$("fQ").value=p.get("txt");
  if(p.has("year"))$("fAnio").value=p.get("year")==="0"?"":p.get("year");
  if(p.has("month"))$("fMes").value=p.get("month")==="0"?"":p.get("month");
+ llenaDias();
+ if(p.has("day"))$("fDia").value=p.get("day")==="0"?"":p.get("day");
  pagina=Math.max(1,parseInt(p.get("pag"))||1);
  const g=new Date(d.generado);
  $("pie").innerHTML=`Información tomada de <a href="https://portal.ine.mx/sesiones-del-consejo-general-${anios[0]}/" target="_blank" rel="noopener">las sesiones del Consejo General del INE</a>. Se actualiza diario; última revisión: ${g.toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric"})}.`;
@@ -126,15 +129,25 @@ fetch("data.json?v="+Date.now()).then(r=>r.json()).then(d=>{
 }).catch(()=>{$("cuenta").textContent="No se pudieron cargar los datos. Recarga la página."});
 
 $("forma").addEventListener("submit",e=>{e.preventDefault();pagina=1;filtra();guarda()});
-["fAnio","fMes"].forEach(i=>$(i).addEventListener("change",()=>{pagina=1;filtra();guarda()}));
+["fAnio","fMes"].forEach(i=>$(i).addEventListener("change",()=>{llenaDias();pagina=1;filtra();guarda()}));
+$("fDia").addEventListener("change",()=>{pagina=1;filtra();guarda()});
+// Días con sesión en el año y mes elegidos (si no hay mes, del 1 al 31).
+function llenaDias(){
+ const an=$("fAnio").value,me=$("fMes").value,antes=$("fDia").value;
+ let dias;
+ if(me)dias=[...new Set(filas.filter(f=>(!an||(f.fecha||"").startsWith(an))&&(f.fecha||"").slice(5,7)===me).map(f=>f.fecha.slice(8,10)))].sort();
+ else dias=Array.from({length:31},(_,i)=>String(i+1).padStart(2,"0"));
+ $("fDia").innerHTML=`<option value="">todos</option>`+dias.map(d=>`<option value="${d}">${+d}</option>`).join("");
+ $("fDia").value=dias.includes(antes)?antes:"";
+}
 
 function guarda(){
- const p=new URLSearchParams({txt:$("fQ").value,year:$("fAnio").value||"0",month:$("fMes").value||"0",pag:pagina});
+ const p=new URLSearchParams({txt:$("fQ").value,year:$("fAnio").value||"0",month:$("fMes").value||"0",day:$("fDia").value||"0",pag:pagina});
  history.replaceState(null,"","?"+p);
 }
 function filtra(){
- const an=$("fAnio").value,me=$("fMes").value,pal=sinAcentos($("fQ").value.trim()).split(/\s+/).filter(Boolean);
- resultado=filas.filter(f=>(!an||(f.fecha||"").startsWith(an))&&(!me||(f.fecha||"").slice(5,7)===me)&&pal.every(w=>f.texto.includes(w)));
+ const an=$("fAnio").value,me=$("fMes").value,di=$("fDia").value,pal=sinAcentos($("fQ").value.trim()).split(/\s+/).filter(Boolean);
+ resultado=filas.filter(f=>(!an||(f.fecha||"").startsWith(an))&&(!me||(f.fecha||"").slice(5,7)===me)&&(!di||(f.fecha||"").slice(8,10)===di)&&pal.every(w=>f.texto.includes(w)));
  pinta();
 }
 function docs(f){
