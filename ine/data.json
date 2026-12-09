@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-09T17:38:46+00:00",
+ "generado": "2026-12-09T17:44:34+00:00",
  "fuente": "https://portal.ine.mx",
  "anios": [
   2024,
@@ -903,6 +903,16 @@
    ],
    "puntos": [
     {
+     "punto": "1",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/164482/CGex202312-07-Acta.pdf",
+     "asunto": "Acta de la sesión extraordinaria celebrada el 7 de diciembre de 2023.",
+     "anexos": [],
+     "tipo": "Acta",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/164482",
+     "clave": "",
+     "fecha": "2024-02-08"
+    },
+    {
      "punto": "2",
      "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/164297/CGex202402-08-ip-2.pdf",
      "asunto": "Informe anual en materia de Transparencia, Acceso a la Información, Protección de Datos Personales y Gestión Documental 2023.",
@@ -1121,6 +1131,16 @@
     }
    ],
    "puntos": [
+    {
+     "punto": "1",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/166151/CGor202312-15-Acta.pdf",
+     "asunto": "Acta de la sesión ordinaria celebrada el 15 de diciembre de 2023.",
+     "anexos": [],
+     "tipo": "Acta",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/166151",
+     "clave": "",
+     "fecha": "2024-02-15"
+    },
     {
      "punto": "2",
      "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/164729/CGex202402-15-ap-2.pdf",
@@ -1939,6 +1959,16 @@
    ],
    "puntos": [
     {
+     "punto": "1",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/169815/CGex202312-21-Acta.pdf",
+     "asunto": "Acta de la sesión extraordinaria celebrada el 21 de diciembre de 2023.",
+     "anexos": [],
+     "tipo": "Acta",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/169815",
+     "clave": "",
+     "fecha": "2024-02-21"
+    },
+    {
      "punto": "2",
      "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/165533/CGex202402-21-rp-2.pdf",
      "asunto": "Resolución del Consejo General del Instituto Nacional Electoral respecto de la solicitud de registro de la modificación del Convenio de la Coalición denominada “Sigamos Haciendo Historia” para postular candidatura a la Presidencia de los Estados Unidos Mexicanos, y parcial para la postulación de cuarenta fórmulas de candidaturas a senadurías por el principio de mayoría relativa y doscientas sesenta fórmulas de candidaturas a diputaciones federales por el principio de mayoría relativa, presentado por el Partido del Trabajo, el Partido Verde Ecologista de México y el Partido Político Nacional denominado Morena, para contender bajo esa modalidad en el proceso electoral federal 2023-2024, aprobado mediante resolución identificada con la clave INE/CG679/2023, y modificado mediante Resolución identificada con la clave INE/CG04/2024.",
@@ -2004,6 +2034,16 @@
     }
    ],
    "puntos": [
+    {
+     "punto": "1",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/166150/CGex202401-11-Acta.pdf",
+     "asunto": "Acta de la sesión extraordinaria celebrada el 11 de enero de 2024.",
+     "anexos": [],
+     "tipo": "Acta",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/166150",
+     "clave": "",
+     "fecha": "2024-02-27"
+    },
     {
      "punto": "2",
      "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/166227/CGor202402-27-ap-2.pdf",
@@ -2780,6 +2820,16 @@
    ],
    "puntos": [
     {
+     "punto": "1",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/166446/CGex202401-18-Acta.pdf",
+     "asunto": "Acta de la sesión extraordinaria celebrada el 18 de enero de 2024.",
+     "anexos": [],
+     "tipo": "Acta",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/166446",
+     "clave": "",
+     "fecha": "2024-03-08"
+    },
+    {
      "punto": "2",
      "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/166448/CGex202403-08-ap-2.pdf",
      "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral por el que se modifica el Acuerdo INE/CG/551/2023 y los Lineamientos para la notificación electrónica prevista en el Reglamento de Radio y Televisión en Materia Electoral, en acatamiento a la sentencia dictada por la Sala Superior del Tribunal Electoral del Poder Judicial de la Federación en el expediente SUP-RAP-230/2023 y acumulados.",
@@ -3404,6 +3454,16 @@
    ],
    "puntos": [
     {
+     "punto": "1",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/168148/CGex202402-01-Acta.pdf",
+     "asunto": "Acta de la sesión extraordinaria celebrada el 1° de febrero de 2024.",
+     "anexos": [],
+     "tipo": "Acta",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/168148",
+     "clave": "",
+     "fecha": "2024-03-21"
+    },
+    {
      "punto": "2",
      "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/167069/CGex202403-21-ap-2.pdf",
      "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral relativo al desahogo de los requerimientos formulados mediante Acuerdo INE/CG273/2024, así como respecto a las solicitudes de sustituciones de las candidaturas a senadurías y diputaciones federales por ambos principios para el proceso electoral federal 2023-2024.",
@@ -3747,6 +3807,16 @@
     }
    ],
    "puntos": [
+    {
+     "punto": "1",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/168989/CGex202402-08-Acta.pdf",
+     "asunto": "Acta de la sesión extraordinaria celebrada el 8 de febrero de 2024.",
+     "anexos": [],
+     "tipo": "Acta",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/168989",
+     "clave": "",
+     "fecha": "2024-03-27"
+    },
     {
      "punto": "2",
      "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/168893/CGor202403-27-ip-2.pdf",
@@ -4374,6 +4444,16 @@
    ],
    "puntos": [
     {
+     "punto": "1",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/169110/CGex202402-15-Acta.pdf",
+     "asunto": "Acta de la sesión extraordinaria celebrada el 15 de febrero de 2024.",
+     "anexos": [],
+     "tipo": "Acta",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/169110",
+     "clave": "",
+     "fecha": "2024-03-28"
+    },
+    {
      "punto": "2",
      "doc": null,
      "asunto": "Dictámenes Consolidados que presenta la Comisión de Fiscalización y Resoluciones del Consejo General del Instituto Nacional Electoral respecto de las irregularidades encontradas en la revisión de los informes de ingresos y gastos de los periodos de obtención del Apoyo de la Ciudadanía de las personas aspirantes a candidaturas independientes y de Precampaña presentados por los partidos políticos, a diversos cargos, correspondientes al Proceso Electoral Local Ordinario y Concurrente 2023-2024 en los estados de Baja California Sur, Campeche, Chiapas, Coahuila de Zaragoza, Guerrero, Hidalgo, México, Michoacán de Ocampo, Nayarit, Oaxaca, Querétaro, Quintana Roo, San Luis Potosí, Sinaloa, Sonora, Veracruz de Ignacio de la Llave y Zacatecas.",
@@ -4434,6 +4514,16 @@
     }
    ],
    "puntos": [
+    {
+     "punto": "1",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/169235/CGex202402-19-Acta.pdf",
+     "asunto": "Acta de la sesión extraordinaria celebrada el 19 de febrero de 2024.",
+     "anexos": [],
+     "tipo": "Acta",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/169235",
+     "clave": "",
+     "fecha": "2024-04-04"
+    },
     {
      "punto": "2",
      "doc": null,
@@ -4574,6 +4664,16 @@
     }
    ],
    "puntos": [
+    {
+     "punto": "1",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/169545/CGex202402-21-Acta.pdf",
+     "asunto": "Acta de la sesión extraordinaria celebrada el 21 de febrero de 2024.",
+     "anexos": [],
+     "tipo": "Acta",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/169545",
+     "clave": "",
+     "fecha": "2024-04-11"
+    },
     {
      "punto": "2.1",
      "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/169407/CGex202404-11-rp-2-1.pdf",
@@ -5276,6 +5376,16 @@
     }
    ],
    "puntos": [
+    {
+     "punto": "1",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/169993/CGes202402-29-Acta.pdf",
+     "asunto": "Acta de la sesión especial celebrada el 29 de febrero de 2024.",
+     "anexos": [],
+     "tipo": "Acta",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/169993",
+     "clave": "",
+     "fecha": "2024-04-30"
+    },
     {
      "punto": "2",
      "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/169851/CGor202404-30-ip-02.pdf",
@@ -7979,6 +8089,96 @@
      "fecha": "2024-07-31"
     },
     {
+     "punto": "4.1",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/175281/CGor202431-07-rp-4-1.pdf",
+     "asunto": "Resolución del Consejo General del Instituto Nacional Electoral, respecto del procedimiento sancionador ordinario con número de expediente UT/SCG/Q/MRM/JD04/CHIS/263/2020, iniciado con motivo de veintiséis denuncias presentadas en contra del Partido de la Revolución Democrática, por la supuesta vulneración a la normativa electoral, consistente en la presunta contravención al derecho de libre afiliación de las personas denunciantes y, en su caso, el uso no autorizado de sus datos personales.",
+     "anexos": [],
+     "tipo": "Resolución",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/175281",
+     "clave": "",
+     "fecha": "2024-07-31"
+    },
+    {
+     "punto": "4.2",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/175282/CGor202431-07-rp-4-2.pdf",
+     "asunto": "Resolución del Consejo General del Instituto Nacional Electoral, respecto del procedimiento sancionador ordinario con número de expediente UT/SCG/Q/AMG/JD36/MEX/4/2022, iniciado con motivo de dos denuncias presentadas en contra del Partido Revolucionario Institucional, por presuntas vulneraciones a la normativa electoral, consistentes en la presunta contravención al derecho de libre afiliación de las personas denunciantes –vertiente positiva– y, en su caso, el uso no autorizado de sus datos personales.",
+     "anexos": [],
+     "tipo": "Resolución",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/175282",
+     "clave": "",
+     "fecha": "2024-07-31"
+    },
+    {
+     "punto": "4.3",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/175283/CGor202431-07-rp-4-3.pdf",
+     "asunto": "Resolución del Consejo General del Instituto Nacional Electoral, respecto del procedimiento sancionador ordinario con número de expediente UT/SCG/Q/CP/JD01/AGS/72/2022, iniciado con motivo de nueve denuncias presentadas en contra del Partido Revolucionario Institucional, por presuntas vulneraciones a la normativa electoral, consistentes en la presunta contravención al derecho de libre afiliación –modalidad positiva- de las personas denunciantes quienes aspiraban al cargo de Supervisor y/o Capacitador-Asistente Electoral en el marco del proceso electoral federal 2020-2021, y, en su caso, el uso no autorizado de sus datos personales.",
+     "anexos": [],
+     "tipo": "Resolución",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/175283",
+     "clave": "",
+     "fecha": "2024-07-31"
+    },
+    {
+     "punto": "4.4",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/175284/CGor202431-07-rp-4-4.pdf",
+     "asunto": "Resolución del Consejo General del Instituto Nacional Electoral, respecto del procedimiento sancionador ordinario con número de expediente UT/SCG/Q/ELM/CG/83/2022 iniciado con motivo de dos denuncias presentadas en contra del Partido Verde Ecologista de México, por la presunta contravención al derecho de libre afiliación de las personas denunciantes y, en su caso, el uso no autorizado de sus datos personales.",
+     "anexos": [],
+     "tipo": "Resolución",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/175284",
+     "clave": "",
+     "fecha": "2024-07-31"
+    },
+    {
+     "punto": "4.5",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/175285/CGor202431-07-rp-4-5.pdf",
+     "asunto": "Resolución del Consejo General del Instituto Nacional Electoral, respecto del procedimiento sancionador ordinario con número de expediente UT/SCG/Q/KJBS/JL/COAH/2/2023, iniciado con motivo de once denuncias presentadas en contra del Partido Revolucionario Institucional, por presuntas vulneraciones a la normativa electoral, consistentes en la presunta contravención al derecho de libre afiliación de las personas denunciantes -vertiente positiva- y, en su caso, el uso no autorizado de sus datos personales.",
+     "anexos": [],
+     "tipo": "Resolución",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/175285",
+     "clave": "",
+     "fecha": "2024-07-31"
+    },
+    {
+     "punto": "4.6",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/175287/CGor202431-07-rp-4-6.pdf",
+     "asunto": "Resolución del Consejo General del Instituto Nacional Electoral, respecto del procedimiento sancionador ordinario con número de expediente UT/SCG/Q/CRP/JD05/OAX/5/2024, iniciado con motivo de la denuncia presentada por seis personas, en contra del partido político MORENA, por la presunta contravención a su derecho de libre afiliación en su vertiente positiva y, en su caso, el uso no autorizado de sus datos personales.",
+     "anexos": [],
+     "tipo": "Resolución",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/175287",
+     "clave": "",
+     "fecha": "2024-07-31"
+    },
+    {
+     "punto": "4.7",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/175286/CGor202431-07-rp-4-7.pdf",
+     "asunto": "Resolución del Consejo General del Instituto Nacional Electoral, respecto del procedimiento sancionador ordinario oficioso con número de expediente UT/SCG/Q/CG/29/2024, iniciado con motivo de los oficios de desconocimiento de afiliación al partido político Movimiento Ciudadano, presentados por Karla Magaña García, Laura Isabel Barrera Salazar, Beatriz Balderas Ramírez, María de los Ángeles Vázquez Guzmán y Efrén Briones Juárez, -quienes aspiraban al cargo de supervisor/supervisora y/o capacitador/capacitadora asistente electoral dentro del Proceso Electoral Federal 2023-2024-, por supuestas vulneraciones a la normativa electoral, atribuibles al partido político Movimiento Ciudadano, consistentes en la presunta afiliación indebida al partido político referido, sin que hubiere mediado consentimiento alguno y, en su caso, el uso no autorizado de sus datos personales.",
+     "anexos": [
+      {
+       "nombre": "Voto Concurrente que emite la Consejera Electoral Norma Irene De La Cruz Magaña",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/175286/CGor202431-07-rp-4-7-VC-NICM.pdf"
+      }
+     ],
+     "tipo": "Resolución",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/175286",
+     "clave": "",
+     "fecha": "2024-07-31"
+    },
+    {
+     "punto": "4.8",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/175288/CGor202431-07-rp-4-8.pdf",
+     "asunto": "Resolución del Consejo General del Instituto Nacional Electoral, respecto del procedimiento sancionador ordinario con número de expediente UT/SCG/Q/INHF/JD04/COAH/108/2024, iniciado con motivo de un escrito de queja por indebida afiliación al Partido Revolucionario Institucional, presentado por una persona quien aspiraba al cargo de supervisor/supervisora y/o capacitador/capacitadora asistente electoral dentro del Proceso Electoral Federal 2023-2024.",
+     "anexos": [
+      {
+       "nombre": "Voto Concurrente que emite la Consejera Electoral Norma Irene De La Cruz Magaña",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/175288/CGor202431-07-rp-4-8-VC-NICM.pdf"
+      }
+     ],
+     "tipo": "Resolución",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/175288",
+     "clave": "",
+     "fecha": "2024-07-31"
+    },
+    {
      "punto": "5",
      "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/175231/CGor202407-31-ip-05.pdf",
      "asunto": "Informe mensual de avances del Voto de las Mexicanas y los Mexicanos Residentes en el Extranjero. Procesos Electorales Federal y Locales Concurrentes 2023-2024. Junio de 2024.",
@@ -8000,6 +8200,21 @@
      ],
      "tipo": "Informe",
      "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/175232",
+     "clave": "",
+     "fecha": "2024-07-31"
+    },
+    {
+     "punto": "7",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/175289/CGor202431-07-ap-7.pdf",
+     "asunto": "Acuerdo del Consejo General por el cual se emiten los Lineamientos para la inscripción en el padrón de registro voluntario de perfiles de redes sociales de mujeres que ocupan un cargo público federal de elección popular en cumplimiento a lo mandatado en la sentencia SRE-PSC-47/2023.",
+     "anexos": [
+      {
+       "nombre": "Anexos",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/175289/CGor202431-07-ap-7a.pdf"
+      }
+     ],
+     "tipo": "Acuerdo",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/175289",
      "clave": "",
      "fecha": "2024-07-31"
     },
@@ -9590,6 +9805,16 @@
     }
    ],
    "puntos": [
+    {
+     "punto": "1",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/176779/CGex202407-22-Acta.pdf",
+     "asunto": "Acta de la sesión extraordinaria celebrada el 22 de julio de 2024.",
+     "anexos": [],
+     "tipo": "Acta",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/176779",
+     "clave": "",
+     "fecha": "2024-09-19"
+    },
     {
      "punto": "2.1",
      "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/176780/CGex202409-19-rp-2-1.pdf",
@@ -12113,6 +12338,16 @@
    ],
    "puntos": [
     {
+     "punto": "1",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/181032/CGex202409-23-Acta.pdf",
+     "asunto": "Acta de la sesión extraordinaria celebrada el 23 de septiembre de 2024.",
+     "anexos": [],
+     "tipo": "Acta",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/181032",
+     "clave": "",
+     "fecha": "2024-11-21"
+    },
+    {
      "punto": "2",
      "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/177692/CGexu202411-21-ap-2.pdf",
      "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral por el que se aprueba el Plan Integral y Calendario del Proceso Electoral Extraordinario para la elección de diversos cargos del Poder Judicial de la Federación 2024-2025, y la Metodología de Seguimiento, a propuesta de la Junta General Ejecutiva.",
@@ -12213,6 +12448,16 @@
     }
    ],
    "puntos": [
+    {
+     "punto": "1",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/177762/CGor202409-26-Acta.pdf",
+     "asunto": "Acta de la sesión ordinaria celebrada el 26 de septiembre de 2024.",
+     "anexos": [],
+     "tipo": "Acta",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/177762",
+     "clave": "",
+     "fecha": "2024-11-27"
+    },
     {
      "punto": "2",
      "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/177768/CGex202411-27-rp-2.pdf",
@@ -12818,6 +13063,16 @@
     }
    ],
    "puntos": [
+    {
+     "punto": "1",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/181031/CGex202409-29-Acta.pdf",
+     "asunto": "Acta de la sesión extraordinaria celebrada el 29 de septiembre de 2024.",
+     "anexos": [],
+     "tipo": "Acta",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/181031",
+     "clave": "",
+     "fecha": "2024-12-13"
+    },
     {
      "punto": "2",
      "doc": null,
@@ -14361,6 +14616,16 @@
    ],
    "puntos": [
     {
+     "punto": "1",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/178684/CGex202412-13-Acta.pdf",
+     "asunto": "Acta de la sesión extraordinaria celebrada el 13 de diciembre de 2024.",
+     "anexos": [],
+     "tipo": "Acta",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/178684",
+     "clave": "",
+     "fecha": "2025-01-13"
+    },
+    {
      "punto": "2",
      "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/178694/CGex202501-13-ap-02.pdf",
      "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral por el que se aprueba el Programa de Promoción de la Participación Ciudadana en el Proceso Electoral Extraordinario para la Elección de diversos cargos del Poder Judicial de la Federación 2024-2025.",
@@ -14965,6 +15230,16 @@
    ],
    "puntos": [
     {
+     "punto": "1",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/180999/CG2ex202412-20-Acta.pdf",
+     "asunto": "Acta de la sesión extraordinaria celebrada el 20 de diciembre de 2024.",
+     "anexos": [],
+     "tipo": "Acta",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/180999",
+     "clave": "",
+     "fecha": "2025-01-23"
+    },
+    {
      "punto": "2",
      "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/181066/CGex202501-23-ip-2.pdf",
      "asunto": "Segundo informe sobre el Plan Integral y Calendario del Proceso Electoral Extraordinario para la elección de diversos cargos del Poder Judicial de la Federación 2024-2025.",
@@ -15233,6 +15508,16 @@
     }
    ],
    "puntos": [
+    {
+     "punto": "1",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/178983/CGex202412-30-Acta.pdf",
+     "asunto": "Acta de la sesión extraordinaria celebrada el 30 de diciembre de 2024.",
+     "anexos": [],
+     "tipo": "Acta",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/178983",
+     "clave": "",
+     "fecha": "2025-01-30"
+    },
     {
      "punto": "2.1",
      "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/178913/CGex202501-30-ip-2-1.pdf",
@@ -15993,6 +16278,16 @@
     }
    ],
    "puntos": [
+    {
+     "punto": "1",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/179154/CGex202501-16-Acta.pdf",
+     "asunto": "Acta de la sesión extraordinaria celebrada el 16 de enero de 2025.",
+     "anexos": [],
+     "tipo": "Acta",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/179154",
+     "clave": "",
+     "fecha": "2025-02-13"
+    },
     {
      "punto": "2",
      "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/179197/CGex202502-13-ip-2.pdf",
@@ -35933,6 +36228,29 @@
      ],
      "tipo": "Acuerdo",
      "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/189761",
+     "clave": "",
+     "fecha": "2026-09-03"
+    },
+    {
+     "punto": "24",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/189748/CGex202608-31-ap-24.pdf",
+     "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral por el que, en atención al oficio IEEBCS-PS-0238-2026 se modifica la fecha homologada para la conclusión del periodo de obtención del apoyo de la ciudadanía para las personas aspirantes a candidaturas independientes en Baja California Sur, establecida mediante la Resolución INE/CG478/2026, y se da atención a la solicitud formulada por el Organismo Público Local de Sonora en el IEEYPC/PRESI-0737/2026 y su alcance.",
+     "anexos": [
+      {
+       "nombre": "Anexo 1",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/189748/CGex202608-31-ap-24-a1.zip"
+      },
+      {
+       "nombre": "Anexo 3",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/189748/CGex202608-31-ap-24-a3.pdf"
+      },
+      {
+       "nombre": "Anexo 2",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/189748/CGex202608-31-ap-24-a2.zip"
+      }
+     ],
+     "tipo": "Acuerdo",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/189748",
      "clave": "",
      "fecha": "2026-09-03"
     },
