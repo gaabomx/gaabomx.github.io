@@ -150,8 +150,7 @@ def parsea_sesion(path, anio):
         f = fecha_archivo(url)
         return bool(f and md and f != md)
 
-    quitados = [p["punto"] for p in puntos if p["doc"] and ajeno(p["doc"])]
-    puntos = [p for p in puntos if not (p["doc"] and ajeno(p["doc"]))]
+    quitados = []  # los puntos copiados se quitan en main(), comparando entre sesiones
     cuenta = {}
     for p in puntos:
         for a in p["anexos"]:
@@ -228,6 +227,24 @@ def main():
         if url not in nuevas and s.get("fecha") and int(s["fecha"][:4]) not in anios:
             datos["sesiones"].append(s)
     datos["anios"] = sorted({int(s["fecha"][:4]) for s in datos["sesiones"] if s.get("fecha")})
+
+    # Puntos copiados de otra sesión: su documento es de otra fecha y ese mismo documento
+    # está como punto en la sesión de su fecha. (Un punto "Actas" cuyo documento es el acta
+    # de una sesión anterior no se toca: esa acta no es un punto de la otra sesión.)
+    dueno = {}
+    for i, s in enumerate(datos["sesiones"]):
+        md = (s["fecha"] or "")[5:]
+        for p in s["puntos"]:
+            if p["doc"] and fecha_archivo(p["doc"]) == md:
+                dueno.setdefault(p["doc"], set()).add(i)
+    for i, s in enumerate(datos["sesiones"]):
+        md = (s["fecha"] or "")[5:]
+        fuera = [p["punto"] for p in s["puntos"] if p["doc"] and fecha_archivo(p["doc"]) not in (None, md)
+                 and dueno.get(p["doc"], set()) - {i}]
+        if fuera:
+            print(f"  · {s['url'].rsplit('/', 2)[-2]}: quité puntos copiados de otra sesión: {fuera}")
+            s["puntos"] = [p for p in s["puntos"] if not (
+                p["doc"] and fecha_archivo(p["doc"]) not in (None, md) and dueno.get(p["doc"], set()) - {i})]
 
     # Anexos copiados de otra sesión: su archivo es de otra fecha y además aparece
     # en dos o más sesiones (p. ej. el mismo .zip del 25 de junio en varias páginas).
