@@ -92,7 +92,7 @@ function pinta(){
  const an=$("fAnio").value,me=$("fMes").value,ti=$("fTipo").value,se=$("fSesion").value,te=$("fTema").value,q=sinAcentos($("fQ").value.trim());
  const palabras=q.split(/\s+/).filter(Boolean);
  const ok=filas.filter(f=>(!an||(f.fecha||"").startsWith(an))&&(!me||(f.fecha||"").slice(5,7)===me)&&(!ti||f.tipo===ti)&&(!se||sesiones[f.s].tipo===se)&&(!te||f.tema===te)&&palabras.every(w=>f.texto.includes(w)));
- ok.sort((a,b)=>(b.fecha||"").localeCompare(a.fecha||"")||b.s-a.s||parseFloat(a.punto)-parseFloat(b.punto));
+ ok.sort((a,b)=>(b.fecha||"").localeCompare(a.fecha||"")||b.s-a.s||(parseFloat(a.punto)||0)-(parseFloat(b.punto)||0));
  const n={};ok.forEach(f=>n[f.tipo]=(n[f.tipo]||0)+1);
  $("cuenta").textContent=ok.length?`${ok.length} resultados · `+Object.entries(n).map(([t,c])=>`${c} ${t.toLowerCase()}`).join(" · "):"";
  if(!ok.length){$("lista").innerHTML=`<p class="vacio">No hay resultados con esos filtros.</p>`;return}

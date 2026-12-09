@@ -105,9 +105,10 @@ def parsea_sesion(path, anio):
         texto = limpia(w.get_text(" "))
         links = [(limpia(a.get_text(" ")), a["href"].strip()) for a in w.find_all("a", href=True)
                  if a["href"].strip() and not a["href"].strip().startswith("#")]
-        m = re.match(r"^Punto\s+([\d.]+[a-z]?)\b", texto, re.I)
+        m = re.match(r"^Punto\s+(\d+(?:\.\d+)*[a-z]?|[ÚU]nico)(?!\w)", texto, re.I)
         if m and tipo_w.startswith("icon-box"):
-            actual = {"punto": m.group(1), "doc": links[0][1] if links else None,
+            num = "Único" if m.group(1).lower() in ("único", "unico") else m.group(1)
+            actual = {"punto": num, "doc": links[0][1] if links else None,
                       "asunto": "", "anexos": []}
             puntos.append(actual)
             continue
@@ -187,6 +188,23 @@ def main():
                 continue
             print(f"  {s['fecha']} {s['tipo']:<15} {len(s['puntos']):>3} puntos  {p}")
             datos["sesiones"].append(s)
+
+    # Anexos copiados de otra sesión: su archivo es de otra fecha y además aparece
+    # en dos o más sesiones (p. ej. el mismo .zip del 25 de junio en varias páginas).
+    apariciones = {}
+    for i, s in enumerate(datos["sesiones"]):
+        for p in s["puntos"]:
+            for a in p["anexos"]:
+                apariciones.setdefault(a["url"], set()).add(i)
+    quitados = 0
+    for s in datos["sesiones"]:
+        md = (s["fecha"] or "")[5:]
+        for p in s["puntos"]:
+            antes = len(p["anexos"])
+            p["anexos"] = [a for a in p["anexos"] if not (
+                len(apariciones[a["url"]]) > 1 and fecha_archivo(a["url"]) not in (None, md))]
+            quitados += antes - len(p["anexos"])
+    print("anexos copiados de otras sesiones quitados:", quitados)
 
     # El Repositorio Documental no deja consultas automáticas (responde 403), así que la
     # clave sale de ine/claves.json (registro del repositorio -> clave), que se llena a mano.
