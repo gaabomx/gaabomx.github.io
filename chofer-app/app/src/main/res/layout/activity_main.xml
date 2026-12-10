@@ -64,7 +64,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:text="¿Qué dice el letrero? (hacia dónde va)"
+                android:text="Va hacia (lo que dice el letrero)"
                 android:textColor="@color/gris"
                 android:textSize="14sp" />
 

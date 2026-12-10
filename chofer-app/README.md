@@ -4,7 +4,7 @@ App nativa en Kotlin para que los choferes compartan la ubicación del camión
 mientras están en turno. Paquete `mx.gaabomx.binnirutas.chofer`: separada de la
 app de pasajeros (`binni-app/`), que **no** pide ubicación en segundo plano.
 
-- Pantalla: ruta (de `binnibus/routes.js`), letrero/destino, hora de apagado
+- Pantalla: ruta (de `binnibus/routes.js`), «Va hacia» (letrero), hora de apagado
   automático (22:00 por defecto), Iniciar / Terminar turno.
 - `TurnoService`: servicio en primer plano (tipo `location`) con notificación fija
   y `FusedLocationProviderClient`.
@@ -19,12 +19,11 @@ app de pasajeros (`binni-app/`), que **no** pide ubicación en segundo plano.
   `p_sesion` es un UUID fijo por celular. Al terminar manda `p_activo:false`.
   El servidor ignora los pings fuera del horario de `bb_horario_ok()`.
 
-## Letreros
+## Va hacia (letrero)
 
-`app/src/main/assets/rutas.json` lo genera `scripts/rutas.mjs` (también en cada build):
-usa los mismos nombres de destino que el mapa de pasajeros (OSM vía
-`bb_rutas_todas`, luego `stops.js`, luego el recorrido de `routes.js`), para que el
-camión quede pegado a su recorrido. Siempre hay opción «Otro (escribir)…».
+`app/src/main/assets/rutas.json` lo genera `scripts/rutas.mjs` (también en cada build)
+desde `binnibus/routes.js`: las opciones de «Va hacia» son los extremos del
+recorrido (separado por " – "). Siempre hay «Otro destino (escribir)…».
 
 ## Compilar
 

@@ -171,6 +171,11 @@ class TurnoService : Service() {
             return START_NOT_STICKY
         }
         tomarWakeLock()
+        if (modo != null) {
+            // Ya estaba en turno: puede que solo cambió "Va hacia". Se avisa de inmediato.
+            actualizarNotificacion("Va hacia $destino")
+            ultima?.let { ultimoEnvio = 0L; enviar(it) }
+        }
         if (modo == null) {
             prefs.estado = "Buscando GPS…"
             cambiarModo(Modo.MOVIMIENTO)

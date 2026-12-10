@@ -3,48 +3,48 @@
   "c": "RT-01",
   "n": "Kayaal",
   "d": [
-   "Xoxocotlán",
-   "Yuroo Viguera"
+   "Yuroo Viguera",
+   "Yuroo Xoxocotlán"
   ]
  },
  {
   "c": "RT-02",
   "n": "Yii Gap",
   "d": [
-   "Puente Peatonal",
-   "Yuroo Viguera"
+   "Yuroo Viguera",
+   "Ciudad Administrativa"
   ]
  },
  {
   "c": "RA-01",
   "n": "Jnòn",
   "d": [
-   "Central de Abastos",
-   "Esquipulas"
+   "San Isidro Monjas",
+   "Centro"
   ]
  },
  {
   "c": "RA-02",
   "n": "Mo'",
   "d": [
-   "Guadalupe Victoria",
-   "Santa Maria Atzompa"
+   "Santa María Atzompa",
+   "Guadalupe Victoria"
   ]
  },
  {
   "c": "RA-03",
   "n": "Ladxidó",
   "d": [
-   "Camino a Huayápam",
-   "Parque del Amor"
+   "Yuroo Parque del Amor",
+   "Huayápam Centro"
   ]
  },
  {
   "c": "RA-04",
   "n": "Naa",
   "d": [
-   "Santa Cruz",
-   "Tecnológico"
+   "Monumento a la Madre / Tecnológico",
+   "Santa Cruz Amilpas"
   ]
  },
  {
@@ -52,23 +52,23 @@
   "n": "Guié",
   "d": [
    "Colonia Jardín",
-   "CRIT"
+   "Anáhuac"
   ]
  },
  {
   "c": "RA-06",
   "n": "Wagul",
   "d": [
-   "Primera Etapa",
-   "San Martín"
+   "San Martín Mexicapam",
+   "Primera Etapa"
   ]
  },
  {
   "c": "RA-07",
   "n": "Uxacha",
   "d": [
-   "Colonia Moctezuma",
-   "Guadalupe Victoria 2da Sección"
+   "Guadalupe Victoria 2ª sección",
+   "Colonia Moctezuma"
   ]
  },
  {
@@ -83,7 +83,7 @@
   "c": "RA-09",
   "n": "Moog",
   "d": [
-   "Los Álamos",
+   "Fraccionamiento Los Álamos",
    "Panteón Jardín"
   ]
  },
@@ -91,39 +91,39 @@
   "c": "RA-10",
   "n": "Tza' Tøk",
   "d": [
-   "El Rosario",
-   "La Cuevita"
+   "La Cuevita",
+   "Fracc. El Rosario 5ª Etapa"
   ]
  },
  {
   "c": "RA-11",
   "n": "Tüchi",
   "d": [
-   "Colonia Jardín",
-   "Montoya"
+   "Montoya",
+   "Colonia Jardín"
   ]
  },
  {
   "c": "RA-12",
   "n": "Najmé",
   "d": [
-   "Primera Etapa",
-   "Colonia La Soledad"
+   "Colonia La Soledad",
+   "Primera Etapa"
   ]
  },
  {
   "c": "RA-14",
   "n": "Poj",
   "d": [
-   "El Rosario 5ª Etapa",
-   "Mercado Montoya"
+   "Montoya",
+   "Fracc. El Rosario"
   ]
  },
  {
   "c": "RA-15",
   "n": "Xra'",
   "d": [
-   "Monte Albán",
+   "Colonia Monte Albán",
    "Santo Domingo Tomaltepec"
   ]
  },
@@ -131,119 +131,119 @@
   "c": "RA-16",
   "n": "Ri'nin",
   "d": [
-   "Plaza del Valle",
-   "Colonia Guelaguetza"
+   "Colonia Guelaguetza",
+   "Plaza del Valle"
   ]
  },
  {
   "c": "RA-17",
   "n": "Bakku Nunni",
   "d": [
-   "Monte Albán",
-   "Símbolos Patrios"
+   "Colonia Monte Albán",
+   "Base Símbolos Patrios"
   ]
  },
  {
   "c": "RA-18",
   "n": "Nave'e",
   "d": [
-   "Centro de Rehabilitación DIF",
-   "Yuroo Viguera"
+   "Yuroo Viguera",
+   "Centro de Rehabilitación DIF"
   ]
  },
  {
   "c": "RA-19",
   "n": "Nandá",
   "d": [
-   "Monumento",
-   "Yuroo Viguera"
+   "Yuroo Viguera",
+   "Huitzo / Telixtlahuaca"
   ]
  },
  {
   "c": "RC-01",
   "n": "Dugue",
   "d": [
-   "Donají",
-   "La Joya"
+   "Pueblo Nuevo «La Joya»",
+   "Agencia Donají"
   ]
  },
  {
   "c": "RC-02",
   "n": "Fane Kantsini",
   "d": [
-   "Río Verde (Primera Etapa)",
-   "Viguera"
+   "Viguera",
+   "Primera Etapa"
   ]
  },
  {
   "c": "RC-03",
   "n": "Nisa",
   "d": [
-   "Plaza del Valle",
-   "San Felipe del Agua"
+   "San Felipe del Agua",
+   "Plaza del Valle"
   ]
  },
  {
   "c": "RC-04",
   "n": "Atlantekomatl",
   "d": [
-   "Monte Albán",
-   "Símbolos Patrios"
+   "Santa Cruz Etla",
+   "Plaza del Valle"
   ]
  },
  {
   "c": "RC-05",
   "n": "Xuujx",
   "d": [
-   "Jardín Madero",
-   "Libramiento"
+   "San Pablo Etla",
+   "Centro (Jardín Madero)"
   ]
  },
  {
   "c": "RC-06",
   "n": "Mondok",
   "d": [
-   "Camino a Huayápam",
-   "San Jacinto Amilpas"
+   "San Jerónimo Yahuiche",
+   "Huayápam"
   ]
  },
  {
   "c": "RC-07",
   "n": "Vitú Vií",
   "d": [
-   "Monte Bello",
-   "Porfirio Díaz"
+   "Colonia Monte Bello",
+   "Centro"
   ]
  },
  {
   "c": "RC-08",
   "n": "Ruja",
   "d": [
-   "Colonia Heladio Ramírez López",
-   "San Luis Beltrán"
+   "San Luis Beltrán",
+   "Col. Heladio Ramírez López"
   ]
  },
  {
   "c": "RC-09",
   "n": "Kítsian Jan",
   "d": [
-   "Bugambilias",
-   "El Rosario"
+   "Colonia Bugambilias",
+   "Fracc. El Rosario"
   ]
  },
  {
   "c": "RC-10",
   "n": "Kaymo",
   "d": [
-   "Ánimas Trujano",
-   "Manzana L"
+   "Manzana L",
+   "Ánimas Trujano"
   ]
  },
  {
   "c": "RC-11",
   "n": "Má",
   "d": [
-   "La Raya",
+   "La Raya / Aeropuerto",
    "Módulo Azul"
   ]
  },
@@ -259,24 +259,24 @@
   "c": "RC-13",
   "n": "Yuku Tay",
   "d": [
-   "CRIT",
-   "Hospital Issste"
+   "Hospital ISSSTE",
+   "Base CRIT"
   ]
  },
  {
   "c": "RC-14",
   "n": "Laba'",
   "d": [
-   "San Sebastián Tutla",
-   "Yuroo Viguera"
+   "Yuroo Viguera",
+   "San Sebastián Tutla"
   ]
  },
  {
   "c": "RC-15",
   "n": "Yu Ngta'",
   "d": [
-   "Módulo Azul",
-   "Reyes Mantecón"
+   "Hospital de la Mujer y la Niñez",
+   "Módulo Azul"
   ]
  }
 ]

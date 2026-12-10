@@ -39,7 +39,7 @@ class MainActivity : Activity() {
         const val REQ_NOTIF = 2
         const val REQ_FONDO = 3
         const val REQ_BATERIA = 4
-        const val OTRO = "Otro (escribir)…"
+        const val OTRO = "Otro destino (escribir)…"
     }
 
     private lateinit var prefs: Prefs
@@ -91,7 +91,9 @@ class MainActivity : Activity() {
         spRuta.onItemSelectedListener = alElegir { llenarDestinos() }
         spDestino.onItemSelectedListener = alElegir {
             etOtro.visibility = if (spDestino.selectedItem == OTRO) View.VISIBLE else View.GONE
+            cambiarDestinoEnTurno()
         }
+        etOtro.setOnEditorActionListener { _, _, _ -> cambiarDestinoEnTurno(); false }
         llenarDestinos()
 
         btnHora.setOnClickListener {
@@ -156,6 +158,17 @@ class MainActivity : Activity() {
         etOtro.visibility = if (spDestino.selectedItem == OTRO) View.VISIBLE else View.GONE
     }
 
+    /** En turno se puede cambiar "Va hacia" al dar la vuelta, sin terminar el turno. */
+    private fun cambiarDestinoEnTurno() {
+        if (!prefs.activo) return
+        val d = destinoElegido().take(60)
+        if (d.isBlank() || d == prefs.destino) return
+        prefs.destino = d
+        TurnoService.iniciar(this) // avisa al servicio del cambio
+        aviso("Ahora va hacia: $d")
+        pintar()
+    }
+
     private fun destinoElegido(): String {
         val s = spDestino.selectedItem as? String ?: return ""
         return if (s == OTRO) etOtro.text.toString().trim() else s
@@ -167,7 +180,7 @@ class MainActivity : Activity() {
         val r = rutaElegida()
         val d = destinoElegido()
         if (r == null) { aviso("Elige la ruta"); return }
-        if (d.isBlank()) { aviso("Escribe lo que dice el letrero"); return }
+        if (d.isBlank()) { aviso("Escribe hacia dónde va"); return }
         prefs.ruta = r.clave
         prefs.destino = d.take(60)
         pidioNotif = false
@@ -330,8 +343,7 @@ class MainActivity : Activity() {
     private fun pintar() {
         val activo = prefs.activo
         spRuta.isEnabled = !activo
-        spDestino.isEnabled = !activo
-        etOtro.isEnabled = !activo
+
         btnHora.isEnabled = !activo
         btnHora.text = "Apagado automático: ${Prefs.hhmm(prefs.apagado)}"
         btnTurno.text = if (activo) "Terminar turno" else "Iniciar turno"
