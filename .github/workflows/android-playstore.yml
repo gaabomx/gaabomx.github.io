@@ -12,6 +12,7 @@ on:
     paths:
       - "binni-app/**"
       - "binnibus/**"
+      - "!binnibus/chofer.html"
       - ".github/workflows/android-playstore.yml"
 
 permissions:

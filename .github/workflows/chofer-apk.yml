@@ -1,0 +1,115 @@
+# Compila la app Android "BinniRutas Chofer" (APK firmado, para instalar directo, sin Play Store).
+# Corre sola cuando cambia chofer-app/ o las rutas, o a mano en
+# GitHub > Actions > "App Chofer (APK)" > Run workflow.
+#
+# Firma con la llave guardada en los secretos del repositorio:
+#   CHOFER_KEYSTORE_B64  = el archivo .keystore en base64
+#   CHOFER_KEYSTORE_PASS = su contraseña (alias "chofer")
+# ¡No cambies esa llave! Si cambia, los celulares no aceptan la actualización
+# y hay que desinstalar e instalar de nuevo.
+#
+# Desde main, el APK se guarda en la rama "chofer-build"
+# (binnibus/chofer.html lo descarga de ahí). Desde otras ramas solo
+# queda como artefacto de la ejecución, para probar.
+name: App Chofer (APK)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, "claude/**"]
+    paths:
+      - "chofer-app/**"
+      - "binnibus/routes.js"
+      - "binnibus/stops.js"
+      - ".github/workflows/chofer-apk.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: chofer-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: chofer-app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Lista de rutas y letreros (routes.js + Supabase)
+        run: node scripts/rutas.mjs
+
+      - name: Llave de firma
+        env:
+          KS_B64: ${{ secrets.CHOFER_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.CHOFER_KEYSTORE_PASS }}
+        run: |
+          if [ -n "$KS_B64" ] && [ -n "$KS_PASS" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/chofer.keystore"
+            echo "CHOFER_KEYSTORE=$RUNNER_TEMP/chofer.keystore" >> "$GITHUB_ENV"
+            echo "CHOFER_KEYSTORE_PASS=$KS_PASS" >> "$GITHUB_ENV"
+            echo "FIRMADO=1" >> "$GITHUB_ENV"
+          elif [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            echo "::error::Faltan los secretos CHOFER_KEYSTORE_B64 y CHOFER_KEYSTORE_PASS (ver chofer-app/README.md)"
+            exit 1
+          else
+            echo "::warning::Sin llave de firma: el APK sale SIN firmar (solo para probar que compila)."
+          fi
+
+      - name: Compilar el APK
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: Revisar firma
+        if: env.FIRMADO == '1'
+        run: |
+          APK=app/build/outputs/apk/release/app-release.apk
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/apksigner" verify --print-certs "$APK"
+          mkdir -p "$RUNNER_TEMP/out"
+          cp "$APK" "$RUNNER_TEMP/out/binnirutas-chofer.apk"
+
+      - name: Copiar APK sin firmar
+        if: env.FIRMADO != '1'
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          cp app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/out/binnirutas-chofer-SIN-FIRMAR.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: binnirutas-chofer-${{ github.run_number }}
+          path: ${{ runner.temp }}/out/*.apk
+          retention-days: 14
+
+      - name: Publicar en la rama chofer-build
+        if: github.ref == 'refs/heads/main' && env.FIRMADO == '1'
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+        run: |
+          cd "$RUNNER_TEMP/out"
+          SHA=$(sha256sum binnirutas-chofer.apk | cut -d' ' -f1)
+          FECHA=$(TZ=America/Mexico_City date '+%Y-%m-%d %H:%M')
+          printf '{"versionCode":%s,"versionName":"1.%s","sha256":"%s","fecha":"%s","commit":"%s"}\n' \
+            "$VERSION_CODE" "$VERSION_CODE" "$SHA" "$FECHA" "$GITHUB_SHA" > version.json
+          echo "versión 1.$VERSION_CODE · $FECHA · commit $GITHUB_SHA" > VERSION.txt
+          git init -q -b chofer-build
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add . && git commit -qm "APK chofer 1.$VERSION_CODE"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" chofer-build

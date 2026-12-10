@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="teal">#0F766E</color>
+    <color name="teal_osc">#0B5550</color>
+    <color name="verde">#15803D</color>
+    <color name="rojo">#B91C1C</color>
+    <color name="fondo">#F4F6F5</color>
+    <color name="texto">#111827</color>
+    <color name="gris">#4B5563</color>
+    <color name="aviso">#FEF3C7</color>
+</resources>

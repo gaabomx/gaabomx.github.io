@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>App para choferes · Binni Rutas Oax</title>
+<link rel="icon" href="favicon.png">
+<style>
+body{margin:0;background:#f6f2ea;color:#1d1a16;font:17px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:680px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:27px;margin:0 0 4px;line-height:1.2}h2{font-size:19px;margin:30px 0 8px}
+.muted{color:#6b6358;font-size:14px}ol,ul{padding-left:22px}li{margin:6px 0}
+a{color:#0f766e}
+.dl{display:flex;align-items:center;justify-content:center;gap:10px;margin:22px 0 6px;padding:18px;border-radius:16px;background:#ea580c;color:#fff;font-size:21px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px #ea580c40}
+.dl:active{transform:scale(.98)}
+.ver{text-align:center;margin:0}
+.box{background:#fff;border:1px solid #e7e0d4;border-radius:14px;padding:4px 16px 10px;margin-top:12px}
+.box h3{font-size:17px;margin:12px 0 2px}
+.warn{background:#fef3c7;border-radius:14px;padding:12px 16px;margin-top:16px}
+b.k{background:#efe9de;border-radius:6px;padding:0 6px;font-weight:600;white-space:nowrap}
+header{display:flex;gap:14px;align-items:center}
+header img{width:64px;height:64px;border-radius:14px}
+</style>
+</head>
+<body>
+<main>
+<header><img src="icono.png" alt=""><div>
+<h1>BinniRutas Chofer</h1>
+<p class="muted" style="margin:0">App para choferes del BinniBus · Android</p></div></header>
+
+<p>Con esta app el camión aparece <b>en vivo</b> en el mapa de <a href="./">Binni Rutas</a>, para que los pasajeros sepan por dónde viene. Solo manda la ubicación <b>mientras el turno está iniciado</b> y se apaga sola a la hora que elijas (22:00 si no la cambias).</p>
+
+<a class="dl" id="dl" href="https://raw.githubusercontent.com/gaabomx/gaabomx.github.io/chofer-build/binnirutas-chofer.apk" download="binnirutas-chofer.apk">⬇️ Descargar la app (APK)</a>
+<p class="ver muted" id="ver">Android 7 o más nuevo</p>
+
+<h2>1. Instalarla</h2>
+<ol>
+<li>Abre esta página <b>en el celular del camión</b> y toca <b>Descargar la app</b>.</li>
+<li>Al terminar, toca el archivo <b class="k">binnirutas-chofer.apk</b> (en la notificación o en <b class="k">Descargas</b>).</li>
+<li>Si dice que no se pueden instalar apps de fuentes desconocidas, toca <b class="k">Ajustes</b> y activa <b class="k">Permitir de esta fuente</b>. Regresa y toca <b class="k">Instalar</b>.</li>
+<li>Si aparece <i>«Play Protect»</i>, toca <b class="k">Más detalles</b> → <b class="k">Instalar de todas formas</b>. Es normal: la app no viene de la Play Store.</li>
+</ol>
+
+<h2>2. La primera vez</h2>
+<ol>
+<li>Abre <b>BinniRutas Chofer</b>, elige tu <b>ruta</b> (por ejemplo RA-06) y lo que dice el <b>letrero</b>.</li>
+<li>Toca <b>Iniciar turno</b> y acepta los permisos:
+<ul>
+<li>Ubicación: <b class="k">Mientras se usa la app</b>.</li>
+<li>Luego te pedirá ubicación <b class="k">Permitir todo el tiempo</b>: elígela, si no se corta con la pantalla apagada.</li>
+<li>Notificaciones: <b class="k">Permitir</b>.</li>
+<li>Batería: <b class="k">Permitir</b> (que no la optimice).</li>
+</ul></li>
+<li>Haz los pasos de tu marca de celular (abajo). <b>Solo se hace una vez.</b></li>
+</ol>
+
+<div class="box">
+<h3>Xiaomi / Redmi / POCO</h3>
+<ol>
+<li>En la app toca <b class="k">Inicio automático (Xiaomi)</b> y activa <b>BinniRutas Chofer</b>.<br><span class="muted">O: Ajustes → Apps → Administrar apps → BinniRutas Chofer → <b>Inicio automático</b>.</span></li>
+<li>En la misma pantalla de la app: <b class="k">Ahorro de batería</b> → <b class="k">Sin restricciones</b>.</li>
+<li>Abre las apps recientes, deja presionada la tarjeta de BinniRutas Chofer y toca el <b>candado 🔒</b> para que no se cierre al limpiar.</li>
+</ol>
+<h3>Motorola</h3>
+<ol>
+<li>Ajustes → Apps → BinniRutas Chofer → <b class="k">Batería</b> → <b class="k">Sin restricciones</b> (en algunos: <i>Uso de batería de la app → Permitir uso en segundo plano</i>).</li>
+<li>Ajustes → Apps → BinniRutas Chofer → <b class="k">Permisos</b> → <b class="k">Ubicación</b> → <b class="k">Permitir todo el tiempo</b>.</li>
+</ol>
+<h3>Samsung</h3>
+<ol>
+<li>Ajustes → Apps → BinniRutas Chofer → <b class="k">Batería</b> → <b class="k">Sin restricciones</b>.</li>
+<li>Ajustes → Cuidado del dispositivo → Batería → Límites de uso en segundo plano: que la app <b>no</b> esté en «Aplicaciones en suspensión».</li>
+</ol>
+<p class="muted">Otra marca: busca en los ajustes de la app «Batería → Sin restricciones» y «Inicio automático».</p>
+</div>
+
+<h2>3. Cada día</h2>
+<ul>
+<li>Al empezar: abre la app, revisa ruta y letrero, toca <b>Iniciar turno</b>. Arriba queda una notificación fija: así sabes que está mandando.</li>
+<li>Puedes apagar la pantalla o usar otras apps. <b>No cierres la app deslizándola</b> desde recientes.</li>
+<li>Al cambiar de sentido (letrero), toca <b>Terminar turno</b>, cambia el letrero e inicia otra vez.</li>
+<li>Al acabar: <b>Terminar turno</b> (también desde la notificación). Si se te olvida, se apaga sola a la hora elegida.</li>
+</ul>
+
+<div class="warn"><b>Consume datos y batería:</b> unos pocos MB al día. Conviene traer el celular conectado al cargador del camión.</div>
+
+<h2>Actualizar</h2>
+<p>Descarga otra vez desde esta página e instala encima; no se pierde nada. No hace falta desinstalar.</p>
+
+<h2>Privacidad</h2>
+<p>Mientras el turno está iniciado se envían la posición del camión, la ruta, el letrero, la velocidad y un número aleatorio del celular (sin nombre ni teléfono). La posición se borra a los 3 minutos de dejar de enviarse. Más en el <a href="privacidad.html">aviso de privacidad</a>.</p>
+<p class="muted">Binni Rutas Oax · No es la app oficial de BinniBus.</p>
+</main>
+<script>
+fetch("https://raw.githubusercontent.com/gaabomx/gaabomx.github.io/chofer-build/version.json",{cache:"no-store"})
+ .then(r=>r.ok?r.json():null).then(v=>{if(v)document.getElementById("ver").textContent=`Versión ${v.versionName} · ${v.fecha} · Android 7 o más nuevo`}).catch(()=>{});
+</script>
+</body>
+</html>

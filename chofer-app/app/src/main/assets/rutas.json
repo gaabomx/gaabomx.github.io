@@ -1,0 +1,282 @@
+[
+ {
+  "c": "RT-01",
+  "n": "Kayaal",
+  "d": [
+   "Xoxocotlán",
+   "Yuroo Viguera"
+  ]
+ },
+ {
+  "c": "RT-02",
+  "n": "Yii Gap",
+  "d": [
+   "Puente Peatonal",
+   "Yuroo Viguera"
+  ]
+ },
+ {
+  "c": "RA-01",
+  "n": "Jnòn",
+  "d": [
+   "Central de Abastos",
+   "Esquipulas"
+  ]
+ },
+ {
+  "c": "RA-02",
+  "n": "Mo'",
+  "d": [
+   "Guadalupe Victoria",
+   "Santa Maria Atzompa"
+  ]
+ },
+ {
+  "c": "RA-03",
+  "n": "Ladxidó",
+  "d": [
+   "Camino a Huayápam",
+   "Parque del Amor"
+  ]
+ },
+ {
+  "c": "RA-04",
+  "n": "Naa",
+  "d": [
+   "Santa Cruz",
+   "Tecnológico"
+  ]
+ },
+ {
+  "c": "RA-05",
+  "n": "Guié",
+  "d": [
+   "Colonia Jardín",
+   "CRIT"
+  ]
+ },
+ {
+  "c": "RA-06",
+  "n": "Wagul",
+  "d": [
+   "Primera Etapa",
+   "San Martín"
+  ]
+ },
+ {
+  "c": "RA-07",
+  "n": "Uxacha",
+  "d": [
+   "Colonia Moctezuma",
+   "Guadalupe Victoria 2da Sección"
+  ]
+ },
+ {
+  "c": "RA-08",
+  "n": "Koo",
+  "d": [
+   "Agencia Donají",
+   "Colonia Satélite"
+  ]
+ },
+ {
+  "c": "RA-09",
+  "n": "Moog",
+  "d": [
+   "Los Álamos",
+   "Panteón Jardín"
+  ]
+ },
+ {
+  "c": "RA-10",
+  "n": "Tza' Tøk",
+  "d": [
+   "El Rosario",
+   "La Cuevita"
+  ]
+ },
+ {
+  "c": "RA-11",
+  "n": "Tüchi",
+  "d": [
+   "Colonia Jardín",
+   "Montoya"
+  ]
+ },
+ {
+  "c": "RA-12",
+  "n": "Najmé",
+  "d": [
+   "Primera Etapa",
+   "Colonia La Soledad"
+  ]
+ },
+ {
+  "c": "RA-14",
+  "n": "Poj",
+  "d": [
+   "El Rosario 5ª Etapa",
+   "Mercado Montoya"
+  ]
+ },
+ {
+  "c": "RA-15",
+  "n": "Xra'",
+  "d": [
+   "Monte Albán",
+   "Santo Domingo Tomaltepec"
+  ]
+ },
+ {
+  "c": "RA-16",
+  "n": "Ri'nin",
+  "d": [
+   "Plaza del Valle",
+   "Colonia Guelaguetza"
+  ]
+ },
+ {
+  "c": "RA-17",
+  "n": "Bakku Nunni",
+  "d": [
+   "Monte Albán",
+   "Símbolos Patrios"
+  ]
+ },
+ {
+  "c": "RA-18",
+  "n": "Nave'e",
+  "d": [
+   "Centro de Rehabilitación DIF",
+   "Yuroo Viguera"
+  ]
+ },
+ {
+  "c": "RA-19",
+  "n": "Nandá",
+  "d": [
+   "Monumento",
+   "Yuroo Viguera"
+  ]
+ },
+ {
+  "c": "RC-01",
+  "n": "Dugue",
+  "d": [
+   "Donají",
+   "La Joya"
+  ]
+ },
+ {
+  "c": "RC-02",
+  "n": "Fane Kantsini",
+  "d": [
+   "Río Verde (Primera Etapa)",
+   "Viguera"
+  ]
+ },
+ {
+  "c": "RC-03",
+  "n": "Nisa",
+  "d": [
+   "Plaza del Valle",
+   "San Felipe del Agua"
+  ]
+ },
+ {
+  "c": "RC-04",
+  "n": "Atlantekomatl",
+  "d": [
+   "Monte Albán",
+   "Símbolos Patrios"
+  ]
+ },
+ {
+  "c": "RC-05",
+  "n": "Xuujx",
+  "d": [
+   "Jardín Madero",
+   "Libramiento"
+  ]
+ },
+ {
+  "c": "RC-06",
+  "n": "Mondok",
+  "d": [
+   "Camino a Huayápam",
+   "San Jacinto Amilpas"
+  ]
+ },
+ {
+  "c": "RC-07",
+  "n": "Vitú Vií",
+  "d": [
+   "Monte Bello",
+   "Porfirio Díaz"
+  ]
+ },
+ {
+  "c": "RC-08",
+  "n": "Ruja",
+  "d": [
+   "Colonia Heladio Ramírez López",
+   "San Luis Beltrán"
+  ]
+ },
+ {
+  "c": "RC-09",
+  "n": "Kítsian Jan",
+  "d": [
+   "Bugambilias",
+   "El Rosario"
+  ]
+ },
+ {
+  "c": "RC-10",
+  "n": "Kaymo",
+  "d": [
+   "Ánimas Trujano",
+   "Manzana L"
+  ]
+ },
+ {
+  "c": "RC-11",
+  "n": "Má",
+  "d": [
+   "La Raya",
+   "Módulo Azul"
+  ]
+ },
+ {
+  "c": "RC-12",
+  "n": "Ñunda",
+  "d": [
+   "Tlalixtac de Cabrera",
+   "Yuroo Parque del Amor"
+  ]
+ },
+ {
+  "c": "RC-13",
+  "n": "Yuku Tay",
+  "d": [
+   "CRIT",
+   "Hospital Issste"
+  ]
+ },
+ {
+  "c": "RC-14",
+  "n": "Laba'",
+  "d": [
+   "San Sebastián Tutla",
+   "Yuroo Viguera"
+  ]
+ },
+ {
+  "c": "RC-15",
+  "n": "Yu Ngta'",
+  "d": [
+   "Módulo Azul",
+   "Reyes Mantecón"
+  ]
+ }
+]
