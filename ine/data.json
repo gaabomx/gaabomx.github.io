@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-09T17:50:57+00:00",
+ "generado": "2026-12-10T09:33:30+00:00",
  "fuente": "https://portal.ine.mx",
  "anios": [
   2024,
@@ -38858,13 +38858,108 @@
     {
      "nombre": "Video de la sesión",
      "url": "https://www.youtube.com/watch?v=rlfuHcOG19U"
-    },
-    {
-     "nombre": "PT",
-     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/179437/CGex202502-19-rp-1-04-PT.pdf"
     }
    ],
    "puntos": [
+    {
+     "punto": "2",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191204/CGex202612-03-dp-2.pdf",
+     "asunto": "Dictamen Consolidado que presenta la Comisión de Fiscalización y Resolución del Consejo General del Instituto Nacional Electoral respecto de la revisión de los informes anuales de los ingresos y gastos que presentan los Partidos Políticos Nacionales y Locales, correspondientes al ejercicio 2025.",
+     "anexos": [
+      {
+       "nombre": "PAN",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191197/CGex202612-03-rp-2-PAN.pdf"
+      },
+      {
+       "nombre": "PRI",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191198/CGex202612-03-rp-2-PRI.pdf"
+      },
+      {
+       "nombre": "PT",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191199/CGex202612-03-rp-2-PT.pdf"
+      },
+      {
+       "nombre": "PVEM",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191200/CGex202612-03-rp-2-PVEM.pdf"
+      },
+      {
+       "nombre": "MC",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191201/CGex202612-03-rp-2-MC.pdf"
+      },
+      {
+       "nombre": "MORENA",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191202/CGex202612-03-rp-2-MORENA.pdf"
+      },
+      {
+       "nombre": "PPL",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191203/CGex202612-03-rp-2-PPL.pdf"
+      },
+      {
+       "nombre": "Anexo",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191204/CGex202612-03-dp-2-a1.pdf"
+      },
+      {
+       "nombre": "PAN",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191204/CGex202612-03-dp-2-a2.zip"
+      },
+      {
+       "nombre": "PRI",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191204/CGex202612-03-dp-2-a3.zip"
+      },
+      {
+       "nombre": "PT",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191204/CGex202612-03-dp-2-a4.zip"
+      },
+      {
+       "nombre": "PVEM",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191204/CGex202612-03-dp-2-a5.zip"
+      },
+      {
+       "nombre": "MC",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191204/CGex202612-03-dp-2-a6.zip"
+      },
+      {
+       "nombre": "MORENA",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191204/CGex202612-03-dp-2-a7.zip"
+      },
+      {
+       "nombre": "PPL",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191204/CGex202612-03-dp-2-a8.zip"
+      },
+      {
+       "nombre": "PAN",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191204/CGex202612-03-dp-2-a9.zip"
+      },
+      {
+       "nombre": "PRI",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191204/CGex202612-03-dp-2-a10.zip"
+      },
+      {
+       "nombre": "PT",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191204/CGex202612-03-dp-2-a11.zip"
+      },
+      {
+       "nombre": "PVEM",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191204/CGex202612-03-dp-2-a12.zip"
+      },
+      {
+       "nombre": "MC",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191204/CGex202612-03-dp-2-a13.zip"
+      },
+      {
+       "nombre": "MORENA",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191204/CGex202612-03-dp-2-a14.zip"
+      },
+      {
+       "nombre": "PPL",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191204/CGex202612-03-dp-2-a15.zip"
+      }
+     ],
+     "tipo": "Dictamen",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191204",
+     "clave": "",
+     "fecha": "2026-12-03"
+    },
     {
      "punto": "3",
      "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191171/CGex202612-03-dp-3.pdf",
