@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-11T05:51:33+00:00",
+ "generado": "2026-12-11T23:25:51+00:00",
  "fuente": "https://portal.ine.mx",
  "anios": [
   2024,
@@ -39021,6 +39021,25 @@
     }
    ],
    "puntos": [
+    {
+     "punto": "1",
+     "doc": null,
+     "asunto": "Actas de las sesiones extraordinarias celebradas el 11 y 13 de noviembre de 2026.",
+     "anexos": [
+      {
+       "nombre": "Acta 11 de noviembre Extraordinaria Urgente",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191224/CGex202611-11-Acta.pdf"
+      },
+      {
+       "nombre": "Acta 13 de noviembre Extraordinaria",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191224/CGex202611-13-Acta.pdf"
+      }
+     ],
+     "tipo": "Acta",
+     "ficha": "",
+     "clave": "",
+     "fecha": "2026-12-10"
+    },
     {
      "punto": "2",
      "doc": null,
