@@ -16,10 +16,23 @@ android {
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // APK para instalar directo (fuera de Play Store): solo se firma
+    // cuando el workflow define APK_FIRMA. El .aab de Play sigue sin firmar.
+    signingConfigs {
+        if (System.getenv("APK_FIRMA")) {
+            apk {
+                storeFile rootProject.file('../apk.keystore')
+                storePassword 'binnirutasapk'
+                keyAlias 'binni'
+                keyPassword 'binnirutasapk'
+            }
+        }
+    }
     buildTypes {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            if (System.getenv("APK_FIRMA")) signingConfig signingConfigs.apk
         }
     }
 }

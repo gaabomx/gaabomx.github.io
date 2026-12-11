@@ -64,3 +64,37 @@ jobs:
           git config user.email "github-actions@users.noreply.github.com"
           git add . && git commit -qm "Build Android $VERSION_CODE"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" android-build
+
+      - name: Compilar el APK para instalar directo
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+          APK_FIRMA: "1"
+        run: |
+          cd android
+          set -o pipefail
+          ./gradlew assembleRelease --no-daemon 2>&1 | tee "$RUNNER_TEMP/apk.log"
+
+      - name: Guardar el APK en la rama binni-apk
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/apk"
+          cp android/app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/apk/binni-rutas.apk"
+          echo "versión 1.0.$VERSION_CODE · $(date -u +%F) · commit $GITHUB_SHA" > "$RUNNER_TEMP/apk/VERSION.txt"
+          cd "$RUNNER_TEMP/apk"
+          git init -q -b binni-apk
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add . && git commit -qm "APK Binni Rutas $VERSION_CODE"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" binni-apk
+
+      - name: Guardar el error del APK (si falló)
+        if: failure()
+        run: |
+          mkdir -p "$RUNNER_TEMP/err" && cd "$RUNNER_TEMP/err"
+          tail -n 300 "$RUNNER_TEMP/apk.log" > build.log 2>/dev/null || echo "falló antes del APK" > build.log
+          git init -q -b binni-apk-log
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add . && git commit -qm "Error ${{ github.run_number }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" binni-apk-log
