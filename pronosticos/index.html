@@ -181,10 +181,21 @@ function market(comp){
 /* ---------- events ---------- */
 async function load(l,days){
  const key=l.id+'|'+days;if(cache[key])return cache[key];
- const now=new Date(),from=addD(now,-7),to=addD(now,days);
- const [sb,T]=await Promise.all([j(API+l.s+'/'+l.id+'/scoreboard?limit=500&dates='+ymd(from)+'-'+ymd(to)).catch(()=>({events:[]})),standings(l)]);
+ const now=new Date(),base=API+l.s+'/'+l.id+'/scoreboard';
+ const [def,T]=await Promise.all([j(base).catch(()=>({events:[]})),standings(l)]);
+ const cal=def.leagues?.[0]?.calendar;
+ const lo=ymd(addD(now,-7)),hi=ymd(addD(now,days));
+ let dts=[];
+ if(Array.isArray(cal)&&typeof cal[0]==='string'&&def.leagues[0].calendarIsWhitelist!==false&&cal.length<400){
+  dts=[...new Set(cal.map(s=>s.slice(0,10).replace(/-/g,'')))].filter(d=>d>=lo&&d<=hi);
+ }else{for(let i=-2;i<=days;i++)dts.push(ymd(addD(now,i)))}
+ if(dts.length>40)dts=dts.filter(d=>d>=ymd(addD(now,-2))).slice(0,40);
+ const evs=new Map();(def.events||[]).forEach(e=>evs.set(e.id,e));
+ let q=[...dts];
+ const worker=async()=>{while(q.length){const d=q.shift();try{const r=await j(base+'?dates='+d);(r.events||[]).forEach(e=>evs.set(e.id,e))}catch(e){}}};
+ await Promise.all([1,2,3,4,5,6].map(worker));
  const out=[];
- (sb.events||[]).forEach(ev=>{const c=ev.competitions?.[0];if(!c)return;
+ [...evs.values()].forEach(ev=>{const c=ev.competitions?.[0];if(!c)return;
   const H=c.competitors.find(x=>x.homeAway==='home'),A=c.competitors.find(x=>x.homeAway==='away');if(!H||!A)return;
   const neutral=!!c.neutralSite;
   const m=l.f?soccer(H.team.id,A.team.id,T,neutral):us(l,H.team.id,A.team.id,T,H,A,neutral);
@@ -291,6 +302,8 @@ async function open(id){
  try{dlg.showModal()}catch(err){dlg.setAttribute('open','')}
  if(s){
   const [rh,ra]=await Promise.all([roster(e,e.H),roster(e,e.A)]);
+  const fromL=(side,arr)=>{if(arr.some(p=>p.g))return;const g=(side.leaders||[]).find(x=>x.name==='goals'||x.name==='goalsLeaders');(g?.leaders||[]).forEach(x=>{const n=x.athlete?.displayName;if(!n)return;const ex=arr.find(p=>p.n===n);if(ex)ex.g=+x.value||0;else arr.push({n,pos:x.athlete.position?.abbreviation||'',g:+x.value||0,ap:0,y:0,r:0})})};
+  fromL(e.H,rh);fromL(e.A,ra);
   const T=e.T,th=T[H.id],ta=T[A.id];
   const sh=scorers(rh,e.m.lh,th?.pf),sa=scorers(ra,e.m.la,ta?.pf);
   const yh=rh.reduce((s,p)=>s+p.y,0),ya=ra.reduce((s,p)=>s+p.y,0);
