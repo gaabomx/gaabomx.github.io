@@ -58,9 +58,29 @@ main{max-width:1000px;margin:0 auto;padding:12px 16px 40px}
 .empty{background:var(--pan);border:1px dashed var(--line);border-radius:14px;padding:22px;color:var(--mut);text-align:center}
 .trk{background:var(--pan2);border-radius:14px;padding:12px 14px;margin:6px 0 4px;font-size:14px;color:var(--mut)}
 .trk b{color:var(--ink);font-size:18px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+.lvb{background:#3a1212;color:#ffd6d6;border:1px solid #6b2020;border-radius:999px;padding:0 14px;min-height:44px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.lvb[aria-pressed=true]{background:var(--bad);color:#fff;border-color:var(--bad)}
+.lv{display:inline-flex;align-items:center;gap:5px;color:var(--bad);font-weight:700}
+.lv i,.lvb i{width:8px;height:8px;border-radius:50%;background:#ff4040;box-shadow:0 0 0 0 rgba(255,64,64,.7);animation:pulse 1.4s infinite}
+.lvh{color:#ff7b7b;display:flex;align-items:center;gap:8px}
+.card.live{border-color:#5a2a2a;background:linear-gradient(180deg,#221a1a,var(--pan))}
+.card.in{animation:up .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0ms)}
+.card.in .pb span{animation:grow .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0ms) + 150ms);transform-origin:left}
+.pb span{transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.card{transition:transform .15s,border-color .15s}
+.card:active{transform:scale(.985)}
+.card.goal{animation:goal 1.6s ease-out}
+.card.goal .sc{animation:pop .8s ease-out}
+.num{display:inline-block}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,64,64,.7)}70%{box-shadow:0 0 0 8px rgba(255,64,64,0)}100%{box-shadow:0 0 0 0 rgba(255,64,64,0)}}
+@keyframes goal{0%{box-shadow:0 0 0 0 var(--acc);border-color:var(--acc)}30%{box-shadow:0 0 24px 4px rgba(198,244,50,.5)}100%{box-shadow:none}}
+@keyframes pop{0%{transform:scale(1)}30%{transform:scale(1.35);color:var(--acc)}100%{transform:scale(1)}}
 </style>
 <main>
-<div class="bar"><select id="range" aria-label="Rango de días"><option value="3">Próximos 3 días</option><option value="7" selected>Próximos 7 días</option><option value="14">Próximos 14 días</option><option value="30">Próximos 30 días</option></select><span class="status" id="status">Cargando…</span></div>
+<div class="bar"><div class="ctl"><select id="range" aria-label="Rango de días"><option value="3">Próximos 3 días</option><option value="7" selected>Próximos 7 días</option><option value="14">Próximos 14 días</option><option value="30">Próximos 30 días</option></select><button id="livebtn" class="lvb" hidden aria-pressed="false"></button></div><span class="status" id="status">Cargando…</span></div>
 <div id="track"></div>
 <div id="list"></div>
 </main>
@@ -68,6 +88,10 @@ main{max-width:1000px;margin:0 auto;padding:12px 16px 40px}
 <style>
 dialog{width:min(720px,100vw);max-height:92vh;margin:auto;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);padding:0}
 dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog[open]{animation:dlg .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes dlg{from{opacity:0;transform:translateY(30px) scale(.98)}to{opacity:1;transform:none}}
+.sec{animation:up .45s cubic-bezier(.2,.8,.2,1) both}.sec:nth-child(2){animation-delay:.08s}.sec:nth-child(3){animation-delay:.16s}
+.hb i{animation:grow .8s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
 .dh{position:sticky;top:0;background:var(--pan);padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center;z-index:2}
 .dh h2{font-size:24px}
 .x{background:var(--pan2);border:0;border-radius:10px;width:44px;height:44px;font-size:22px;flex:none}
@@ -195,37 +219,63 @@ async function load(l,days){
  const worker=async()=>{while(q.length){const d=q.shift();try{const r=await j(base+'?dates='+d);(r.events||[]).forEach(e=>evs.set(e.id,e))}catch(e){}}};
  await Promise.all([1,2,3,4,5,6].map(worker));
  const out=[];
- [...evs.values()].forEach(ev=>{const c=ev.competitions?.[0];if(!c)return;
-  const H=c.competitors.find(x=>x.homeAway==='home'),A=c.competitors.find(x=>x.homeAway==='away');if(!H||!A)return;
-  const neutral=!!c.neutralSite;
-  const m=l.f?soccer(H.team.id,A.team.id,T,neutral):us(l,H.team.id,A.team.id,T,H,A,neutral);
-  const mk=market(c);
-  const st=ev.status?.type||{};
-  out.push({id:ev.id,l,date:new Date(ev.date),H,A,m,mk,done:st.completed,live:st.state==='in',stTxt:st.shortDetail||'',T,neutral,venue:c.venue?.fullName||''});
- });
+ [...evs.values()].forEach(ev=>{const e=buildEv(ev,l,T);if(e)out.push(e)});
  return cache[key]=out;
 }
+function buildEv(ev,l,T){
+ const c=ev.competitions?.[0];if(!c)return null;
+ const H=c.competitors.find(x=>x.homeAway==='home'),A=c.competitors.find(x=>x.homeAway==='away');if(!H||!A)return null;
+ const neutral=!!c.neutralSite;
+ const m=l.f?soccer(H.team.id,A.team.id,T,neutral):us(l,H.team.id,A.team.id,T,H,A,neutral);
+ const st=ev.status||{},ty=st.type||{};
+ const e={id:ev.id,l,date:new Date(ev.date),H,A,m,mk:market(c),done:!!ty.completed,live:ty.state==='in',stTxt:ty.shortDetail||'',clock:st.displayClock||'',period:st.period||0,T,neutral,venue:c.venue?.fullName||''};
+ e.ml=e.live?liveModel(e):null;
+ return e;
+}
+/* ---------- live model: what's left of the game + current score ---------- */
+function minuteOf(e){const m=String(e.clock).match(/(\d+)(?:'\s*\+\s*(\d+))?/);let x=m?+m[1]+(+m[2]||0):0;if(/HT|half/i.test(e.stTxt))x=45;return x}
+function clockSec(c){const p=String(c).split(':').map(Number);return p.length===2?p[0]*60+p[1]:(+p[0]||0)}
+function invPhi(p){let lo=-6,hi=6;for(let i=0;i<50;i++){const m=(lo+hi)/2;Phi(m)<p?lo=m:hi=m}return(lo+hi)/2}
+function liveModel(e){
+ const hs=+e.H.score||0,as=+e.A.score||0,m=e.m;
+ if(m.type==='s'){
+  const min=Math.min(minuteOf(e),95),r=Math.max(0,(93-min)/93),lh=m.lh*r,la=m.la*r;
+  let ph=0,pd=0,pa=0;const sc=[];
+  for(let i=0;i<=8;i++)for(let k=0;k<=8;k++){const p=pois(i,lh)*pois(k,la),fh=hs+i,fa=as+k;sc.push([fh,fa,p]);if(fh>fa)ph+=p;else if(fh===fa)pd+=p;else pa+=p}
+  const s=ph+pd+pa;sc.sort((x,y)=>y[2]-x[2]);
+  return{type:'s',ph:ph/s,pd:pd/s,pa:pa/s,lh,la,top:sc.slice(0,6),min};
+ }
+ const L={nfl:[4,900],nba:[4,720],nhl:[3,1200]}[e.l.id];
+ let f=L?((L[0]-e.period)*L[1]+clockSec(e.clock))/(L[0]*L[1]):(9-e.period+.5)/9;
+ if(e.period>(L?L[0]:9))f=.04;f=Math.max(0,Math.min(1,f));
+ const d=hs-as,mg=m.margin!=null?m.margin:invPhi(Math.min(.99,Math.max(.01,m.ph)))*e.l.sd;
+ let ph=f<.002?(d>0?1:d<0?0:.5):Phi((d+mg*f)/(e.l.sd*Math.sqrt(f)));
+ ph=Math.min(.995,Math.max(.005,ph));
+ return{type:'u',ph,pa:1-ph,f};
+}
 function blend(e){
+ if(e.ml)return{ph:e.ml.ph,pd:e.ml.pd||0,pa:e.ml.pa};
  const m=e.m,k=e.mk;if(!k)return{ph:m.ph,pd:m.pd||0,pa:m.pa};
  const w=.5;return{ph:w*m.ph+(1-w)*k.ph,pd:m.type==='s'?w*m.pd+(1-w)*(k.pd??m.pd):0,pa:w*m.pa+(1-w)*k.pa};
 }
 function pickOf(e){const b=blend(e);const o=[['H',b.ph],['D',b.pd],['A',b.pa]].sort((x,y)=>y[1]-x[1])[0];return{k:o[0],p:o[1],b}}
 function nameOf(e,k){return k==='H'?e.H.team.shortDisplayName||e.H.team.displayName:k==='A'?e.A.team.shortDisplayName||e.A.team.displayName:'Empate'}
-function edge(e){if(!e.mk)return null;const m=e.m,k=e.mk,c=[['H',m.ph-k.ph],['A',m.pa-k.pa]];if(m.type==='s'&&k.pd!=null)c.push(['D',m.pd-k.pd]);c.sort((x,y)=>y[1]-x[1]);return c[0][1]>=.05?c[0]:null}
+function edge(e){if(!e.mk||e.live||e.done)return null;const m=e.m,k=e.mk,c=[['H',m.ph-k.ph],['A',m.pa-k.pa]];if(m.type==='s'&&k.pd!=null)c.push(['D',m.pd-k.pd]);c.sort((x,y)=>y[1]-x[1]);return c[0][1]>=.05?c[0]:null}
 
 /* ---------- render ---------- */
 function logo(t){return t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:''}
 function card(e){
  const p=pickOf(e),b=p.b,s=e.m.type==='s';
  const top=s?e.m.top[0]:null;
- const scr=e.done||e.live?`${esc(e.H.score)} - ${esc(e.A.score)}<small>${e.live?'En vivo':'Final'}</small>`:s?`${top[0]} - ${top[1]}<small>probable</small>`:e.m.lh!=null?`${Math.round(e.m.lh)} - ${Math.round(e.m.la)}<small>probable</small>`:'vs';
+ const lt=e.live?(s?(/HT|half/i.test(e.stTxt)?'Medio tiempo':esc(e.clock||e.stTxt)):esc(e.stTxt)):'';
+ const scr=e.done||e.live?`<span class="num">${esc(e.H.score)}</span> - <span class="num">${esc(e.A.score)}</span><small>${e.live?lt:'Final'}</small>`:s?`${top[0]} - ${top[1]}<small>probable</small>`:e.m.lh!=null?`${Math.round(e.m.lh)} - ${Math.round(e.m.la)}<small>probable</small>`:'vs';
  const ed=edge(e);
  const t=e.date.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
- return `<button class="card" data-id="${esc(e.l.id+'|'+e.id)}">
- <div class="meta"><span>${esc(e.l.n)} · ${esc(t)}</span><span>${esc(e.venue)}</span></div>
+ return `<button class="card${e.live?' live':''}" data-id="${esc(e.l.id+'|'+e.id)}">
+ <div class="meta"><span>${e.live?'<span class="lv"><i></i>EN VIVO</span> ':''}${esc(e.l.n)} · ${esc(t)}</span><span>${esc(e.venue)}</span></div>
  <div class="teams"><div class="tm">${logo(e.H.team)}<span>${esc(e.H.team.shortDisplayName||e.H.team.displayName)}</span></div><div class="sc">${scr}</div><div class="tm r"><span>${esc(e.A.team.shortDisplayName||e.A.team.displayName)}</span>${logo(e.A.team)}</div></div>
  <div class="pb"><span style="width:${b.ph*100}%;background:var(--home)">${b.ph>.12?pct(b.ph):''}</span>${s?`<span style="width:${b.pd*100}%;background:var(--draw)">${b.pd>.12?pct(b.pd):''}</span>`:''}<span style="width:${b.pa*100}%;background:var(--away)">${b.pa>.12?pct(b.pa):''}</span></div>
- <div class="pick">Pronóstico: <b>${esc(nameOf(e,p.k))} (${pct(p.p)})</b>${ed?`<span class="val">Valor: ${esc(nameOf(e,ed[0]))}</span>`:''}</div>
+ <div class="pick">${e.live?'Probabilidad ahora':'Pronóstico'}: <b>${esc(nameOf(e,p.k))} (${pct(p.p)})</b>${ed?`<span class="val">Valor: ${esc(nameOf(e,ed[0]))}</span>`:''}</div>
  </button>`;
 }
 function track(list){
@@ -247,12 +297,52 @@ async function render(){
  const now=new Date();
  const up=all.filter(e=>!e.done&&e.date>=addD(now,-1)).sort((a,b)=>a.date-b.date);
  $('#track').innerHTML=tk;
+ const lv=up.filter(e=>e.live);
+ $('#livebtn').hidden=!lv.length;$('#livebtn').innerHTML=`<i></i>${lv.length} en vivo`;$('#livebtn').setAttribute('aria-pressed',liveOnly);
+ if(liveOnly&&!lv.length)liveOnly=false;
  if(!up.length){$('#list').innerHTML=`<div class="empty">No hay partidos programados en este rango. ${cur==='mlb'?'La MLB está en pretemporada; vuelve en marzo.':'Prueba con un rango más largo.'}</div>`;$('#status').textContent='Sin partidos';return}
- let html='',lastD='';
- up.forEach(e=>{const d=e.date.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});if(d!==lastD){html+=`<h2 class="day">${esc(d)}</h2>`;lastD=d}html+=card(e)});
+ let html='',lastD='',n=0;
+ const cd=e=>{const h=card(e).replace('<button class="card','<button style="--d:'+Math.min(n++,12)*45+'ms" class="in card');return h};
+ if(lv.length)html+=`<h2 class="day lvh"><span class="lv"><i></i></span>En vivo ahora</h2>`+lv.map(cd).join('');
+ if(!liveOnly)up.filter(e=>!e.live).forEach(e=>{const d=e.date.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});if(d!==lastD){html+=`<h2 class="day">${esc(d)}</h2>`;lastD=d}html+=cd(e)});
  $('#list').innerHTML=html;
  $('#status').textContent=up.length+' partidos';
 }
+
+/* ---------- live refresh: every 30 s, patch cards in place so bars glide ---------- */
+let liveOnly=false,busy=false;
+function patch(e){
+ const o=document.querySelector(`.card[data-id="${CSS.escape(e.l.id+'|'+e.id)}"]`);if(!o)return;
+ const t=document.createElement('div');t.innerHTML=card(e);const nw=t.firstElementChild;
+ const before=o.querySelector('.sc').textContent;
+ ['.meta','.sc','.pick'].forEach(s=>{o.querySelector(s).innerHTML=nw.querySelector(s).innerHTML});
+ const os=o.querySelectorAll('.pb span'),ns=nw.querySelectorAll('.pb span');
+ if(os.length===ns.length)os.forEach((s,i)=>{s.style.width=ns[i].style.width;s.textContent=ns[i].textContent});
+ o.classList.toggle('live',e.live);
+ const a=+e.H.score||0,b=+e.A.score||0,p=String(before).match(/^(\d+)\s*-\s*(\d+)/);
+ if(e.live&&p&&(+p[1]!==a||+p[2]!==b)){o.classList.remove('goal');void o.offsetWidth;o.classList.add('goal')}
+}
+async function refreshLive(){
+ if(busy||document.hidden)return;busy=true;
+ try{
+  const now=Date.now(),ls=cur==='all'?LG.slice(1):[LG.find(l=>l.id===cur)];
+  const hot=ls.filter(l=>Object.values(events).some(e=>e.l===l&&!e.done&&(e.live||Math.abs(e.date-now)<3*36e5)));
+  let changed=false;
+  await Promise.all(hot.map(async l=>{
+   const r=await j(API+l.s+'/'+l.id+'/scoreboard').catch(()=>null);if(!r)return;
+   const T=cache['st'+l.id]||{};
+   (r.events||[]).forEach(ev=>{const k=l.id+'|'+ev.id,old=events[k];if(!old)return;const e=buildEv(ev,l,T);if(!e)return;
+    if(old.live!==e.live)changed=true;
+    events[k]=e;for(const ck in cache){const arr=cache[ck];if(Array.isArray(arr)){const i=arr.indexOf(old);if(i>=0)arr[i]=e}}
+    patch(e);
+   });
+  }));
+  if(changed)render(true);
+  if(hot.length)$('#status').textContent='Actualizado '+new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+ }finally{busy=false}
+}
+setInterval(refreshLive,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshLive()});
 
 /* ---------- detail ---------- */
 function rows(arr){return arr.map(([a,b,p])=>`<div class="row"><span>${a}${p!=null?`<div class="hb"><i style="width:${Math.min(100,p*100)}%"></i></div>`:''}</span><span>${b}</span></div>`).join('')}
@@ -282,7 +372,7 @@ async function open(id){
  const e=events[id];if(!e)return;
  const dlg=$('#dlg'),H=e.H.team,A=e.A.team,s=e.m.type==='s',b=blend(e);
  $('#dt').textContent=(H.shortDisplayName||H.displayName)+' vs '+(A.shortDisplayName||A.displayName);
- let h=`<div class="sec"><h3>¿Quién gana?</h3><div class="grid3"><div><b style="color:var(--home)">${pct(b.ph)}</b><small>${esc(H.shortDisplayName||H.displayName)}</small></div>${s?`<div><b>${pct(b.pd)}</b><small>Empate</small></div>`:'<div><b>—</b><small>Sin empate</small></div>'}<div><b style="color:var(--away)">${pct(b.pa)}</b><small>${esc(A.shortDisplayName||A.displayName)}</small></div></div>`;
+ let h=`<div class="sec"><h3>${e.live?'¿Quién gana? <span class="lv"><i></i>EN VIVO</span>':'¿Quién gana?'}</h3>${e.live?`<p class="note" style="margin-top:0">Va ${esc(e.H.score)} - ${esc(e.A.score)} (${esc(e.clock||e.stTxt)}). El porcentaje se recalcula con el marcador y el tiempo que falta.</p>`:''}<div class="grid3"><div><b style="color:var(--home)">${pct(b.ph)}</b><small>${esc(H.shortDisplayName||H.displayName)}</small></div>${s?`<div><b>${pct(b.pd)}</b><small>Empate</small></div>`:'<div><b>—</b><small>Sin empate</small></div>'}<div><b style="color:var(--away)">${pct(b.pa)}</b><small>${esc(A.shortDisplayName||A.displayName)}</small></div></div>`;
  const mk=e.mk;
  h+=rows([['Solo modelo estadístico',s?`${pct(e.m.ph)} / ${pct(e.m.pd)} / ${pct(e.m.pa)}`:`${pct(e.m.ph)} / ${pct(e.m.pa)}`],
   ['Según los momios (sin comisión)',mk?(s&&mk.pd!=null?`${pct(mk.ph)} / ${pct(mk.pd)} / ${pct(mk.pa)}`:`${pct(mk.ph)} / ${pct(mk.pa)}`):'No publicados'],
@@ -290,7 +380,7 @@ async function open(id){
  const ed=edge(e);
  h+=`<p class="note">${ed?`El modelo ve <b style="color:var(--acc)">${esc(nameOf(e,ed[0]))}</b> ${pct(ed[1])} más probable que los momios. Eso es "valor", no seguridad.`:'El porcentaje grande mezcla 50% modelo y 50% momios; los momios suelen ser la referencia más precisa.'}</p></div>`;
  if(s){
-  h+=`<div class="sec"><h3>Marcadores más probables</h3>${rows(e.m.top.map(([i,k,p])=>[`${i} - ${k}`,pct(p),p*4]))}
+  h+=`<div class="sec"><h3>${e.ml?'Marcador final más probable (en vivo)':'Marcadores más probables'}</h3>${rows((e.ml||e.m).top.map(([i,k,p])=>[`${i} - ${k}`,pct(p),p*4]))}
   <div class="row"><span>Goles esperados</span><span>${e.m.lh.toFixed(1)} - ${e.m.la.toFixed(1)}</span></div>
   <div class="row"><span>Más de 2.5 goles</span><span>${pct(e.m.o25)}</span></div>
   <div class="row"><span>Ambos anotan</span><span>${pct(e.m.btts)}</span></div></div>
@@ -326,7 +416,8 @@ async function open(id){
 /* ---------- init ---------- */
 $('#tabs').innerHTML=LG.map(l=>`<button data-id="${l.id}" aria-pressed="${l.id===cur}">${l.n}</button>`).join('');
 $('#tabs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;cur=b.dataset.id;try{localStorage.setItem('pr_tab',cur)}catch(e){}render()});
-$('#range').addEventListener('change',render);
+$('#range').addEventListener('change',()=>render());
+$('#livebtn').addEventListener('click',()=>{liveOnly=!liveOnly;render()});
 $('#list').addEventListener('click',ev=>{const c=ev.target.closest('.card');if(c)open(c.dataset.id)});
 $('#dx').addEventListener('click',()=>$('#dlg').close());
 $('#dlg').addEventListener('click',ev=>{if(ev.target.id==='dlg')$('#dlg').close()});
