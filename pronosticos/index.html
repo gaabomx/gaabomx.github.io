@@ -40,7 +40,7 @@ main{max-width:1000px;margin:0 auto;padding:12px 16px 40px}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:4px 0 14px}
 .bar select{background:var(--pan);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px;min-height:44px}
 .status{color:var(--mut);font-size:14px}
-.day{font-family:"Barlow Condensed";font-size:22px;margin:22px 0 8px;color:var(--acc);text-transform:capitalize}
+.day{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;font-size:22px;margin:22px 0 8px;color:var(--acc);text-transform:capitalize}
 .card{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;width:100%;text-align:left;display:block}
 .card:hover{border-color:#3c5446}
 .meta{display:flex;justify-content:space-between;gap:8px;color:var(--mut);font-size:13px;margin-bottom:8px}
@@ -48,14 +48,14 @@ main{max-width:1000px;margin:0 auto;padding:12px 16px 40px}
 .tm{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
 .tm.r{justify-content:flex-end;text-align:right}
 .tm img{width:28px;height:28px;object-fit:contain;flex:none}
-.sc{font-family:"Barlow Condensed";font-size:24px;text-align:center;padding:0 6px}
-.sc small{display:block;font:500 11px Barlow;color:var(--mut)}
+.sc{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;font-size:24px;text-align:center;padding:0 6px}
+.sc small{display:block;font:500 11px Barlow,system-ui,sans-serif;color:var(--mut)}
 .pb{display:flex;height:26px;border-radius:7px;overflow:hidden;margin-top:10px;font-size:12px;font-weight:700}
 .pb span{display:flex;align-items:center;justify-content:center;color:#071016;white-space:nowrap;overflow:hidden}
 .pick{margin-top:8px;font-size:14px;color:var(--mut)}
 .pick b{color:var(--ink)}
 .vd{display:inline-block;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700;margin-left:6px}.vd.ok{background:#173d22;color:#5be37d}.vd.ko{background:#46191a;color:var(--bad)}
-.sc .pr{display:block;font:600 12px Barlow;color:var(--acc);margin-top:2px}
+.sc .pr{display:block;font:600 12px Barlow,system-ui,sans-serif;color:var(--acc);margin-top:2px}
 .val{display:inline-block;background:#2b3d10;color:var(--acc);border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700;margin-left:6px}
 .empty{background:var(--pan);border:1px dashed var(--line);border-radius:14px;padding:22px;color:var(--mut);text-align:center}
 .trk{background:var(--pan2);border-radius:14px;padding:12px 14px;margin:6px 0 4px;font-size:14px;color:var(--mut)}
@@ -110,7 +110,7 @@ dialog[open]{animation:dlg .35s cubic-bezier(.2,.8,.2,1)}
 .note{font-size:13px;color:var(--mut);margin-top:8px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
 .grid3 div{background:var(--pan2);border-radius:10px;padding:8px 4px}
-.grid3 b{display:block;font-family:"Barlow Condensed";font-size:26px}
+.grid3 b{display:block;font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;font-size:26px}
 .grid3 small{color:var(--mut);font-size:12px}
 </style>
 <dialog id="dlg"><div class="dh"><h2 id="dt">Partido</h2><button class="x" id="dx" aria-label="Cerrar">×</button></div><div class="db" id="dbody"></div></dialog>
@@ -151,7 +151,7 @@ const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 let cur='all',cache={},events={};
 
 
-async function j(u){const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json()}
+async function j(u,ms=12000){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);try{const r=await fetch(u,{signal:ac.signal});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}}
 
 /* ---------- standings → team ratings ---------- */
 function flat(node,out){if(!node)return out;if(node.standings&&node.standings.entries)out.push(...node.standings.entries);(node.children||[]).forEach(c=>flat(c,out));return out}
@@ -296,37 +296,41 @@ function track(list){
  let ok=0;d.forEach(e=>{const h=+e.H.score,a=+e.A.score,r=h>a?'H':h<a?'A':'D';if(pickOf(e).k===r)ok++});
  return `<div class="trk">Últimos 7 días, ${d.length} partidos terminados: el pronóstico principal acertó <b>${ok} (${pct(ok/d.length)})</b>. Ojo: usa la tabla actual, que ya incluye esos partidos, así que el número real sería un poco menor.</div>`;
 }
-async function render(){
- const days=+$('#range').value;
- document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===cur));
- $('#status').textContent='Cargando…';$('#list').innerHTML='';$('#track').innerHTML='';
- const ls=cur==='all'?LG.slice(1):[LG.find(l=>l.id===cur)];
- let all=[];
- try{
-  const res=await Promise.all(ls.map(l=>load(l,days).catch(()=>[])));
-  res.forEach(r=>r.forEach(e=>{events[e.l.id+'|'+e.id]=e;all.push(e)}));
- }catch(e){}
+let rid=0;
+async function render(silent){
+ const id=++rid,days=+$('#range').value,sel=cur;
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===sel));
+ if(!silent){$('#status').textContent='Cargando…';$('#list').innerHTML='';$('#track').innerHTML=''}
+ const ls=sel==='all'?LG.slice(1):[LG.find(l=>l.id===sel)];
+ const got=[];let left=ls.length,anim=!silent;
+ const paint=()=>{if(id!==rid)return;draw(got.flat(),days,sel,left>0,anim);if(got.flat().length)anim=false};
+ await Promise.all(ls.map(l=>load(l,days).catch(()=>[]).then(r=>{if(id!==rid)return;r.forEach(e=>{events[e.l.id+'|'+e.id]=e});got.push(r);left--;paint()})));
+}
+function draw(all,days,sel,pending,anim){
  const tk=track(all);
  const now=new Date();
  const up=all.filter(e=>!e.done&&e.date>=addD(now,-1)).sort((a,b)=>a.date-b.date);
  $('#track').innerHTML=tk;
  const lv=up.filter(e=>e.live);
- $('#livebtn').hidden=!lv.length;$('#livebtn').innerHTML=`<i></i>${lv.length} en vivo`;$('#livebtn').setAttribute('aria-pressed',liveOnly);
  if(liveOnly&&!lv.length)liveOnly=false;
+ $('#livebtn').hidden=!lv.length;$('#livebtn').innerHTML=`<i></i>${lv.length} en vivo`;$('#livebtn').setAttribute('aria-pressed',liveOnly);
+ let n=0;
+ const cd=e=>anim?card(e).replace('<button class="card','<button style="--d:'+Math.min(n++,12)*45+'ms" class="in card'):card(e);
+ const more=pending?' · cargando más…':'';
  if(!up.length){
-  const nm=cur==='all'?'':LG.find(l=>l.id===cur).n+' ';
+  if(pending){$('#status').textContent='Cargando…';return}
+  const nm=sel==='all'?'':LG.find(l=>l.id===sel).n+' ';
   const rec=all.filter(e=>e.done).sort((a,b)=>b.date-a.date).slice(0,12);
-  let h=`<div class="empty">${nm?esc(nm)+'no tiene':'No hay'} partidos programados en ${days===3?'los próximos 3 días':'los próximos '+days+' días'}. ${cur==='mlb'?'La MLB está en pretemporada; vuelve en marzo.':'Prueba con un rango más largo o toca <b>Todo</b>.'}</div>`;
-  if(rec.length){let k=0;h+=`<h2 class="day">Últimos resultados</h2>`+rec.map(e=>card(e).replace('<button class="card','<button style="--d:'+Math.min(k++,12)*45+'ms" class="in card')).join('')}
+  let h=`<div class="empty">${nm?esc(nm)+'no tiene':'No hay'} partidos programados en ${days===3?'los próximos 3 días':'los próximos '+days+' días'}. ${sel==='mlb'?'La MLB está en pretemporada; vuelve en marzo.':'Prueba con un rango más largo o toca <b>Todo</b>.'}</div>`;
+  if(rec.length)h+=`<h2 class="day">Últimos resultados</h2>`+rec.map(cd).join('');
   $('#list').innerHTML=h;$('#status').textContent='Sin partidos próximos';return}
- let html='',lastD='',n=0;
- const cd=e=>{const h=card(e).replace('<button class="card','<button style="--d:'+Math.min(n++,12)*45+'ms" class="in card');return h};
+ let html='',lastD='';
  if(lv.length)html+=`<h2 class="day lvh"><span class="lv"><i></i></span>En vivo ahora</h2>`+lv.map(cd).join('');
  const td=ymd(now),fin=all.filter(e=>e.done&&ymd(e.date)===td).sort((a,b)=>b.date-a.date);
  if(!liveOnly&&fin.length)html+=`<h2 class="day">Terminados hoy</h2>`+fin.map(cd).join('');
  if(!liveOnly)up.filter(e=>!e.live).forEach(e=>{const d=e.date.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});if(d!==lastD){html+=`<h2 class="day">${esc(d)}</h2>`;lastD=d}html+=cd(e)});
  $('#list').innerHTML=html;
- $('#status').textContent=up.length+' partidos';
+ $('#status').textContent=up.length+' partidos'+more;
 }
 
 /* ---------- live refresh: every 30 s, patch cards in place so bars glide ---------- */
@@ -440,7 +444,7 @@ async function open(id){
 $('#tabs').innerHTML=LG.map(l=>`<button data-id="${l.id}" aria-pressed="${l.id===cur}">${l.n}</button>`).join('');
 $('#tabs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;cur=b.dataset.id;render()});
 $('#range').addEventListener('change',()=>render());
-$('#livebtn').addEventListener('click',()=>{liveOnly=!liveOnly;render()});
+$('#livebtn').addEventListener('click',()=>{liveOnly=!liveOnly;render(true)});
 $('#list').addEventListener('click',ev=>{const c=ev.target.closest('.card');if(c)open(c.dataset.id)});
 $('#dx').addEventListener('click',()=>$('#dlg').close());
 $('#dlg').addEventListener('click',ev=>{if(ev.target.id==='dlg')$('#dlg').close()});
