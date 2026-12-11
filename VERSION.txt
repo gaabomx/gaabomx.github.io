@@ -1,0 +1,1 @@
+versión 1.0.8 · 2026-12-11 · commit ade0f9001ee7800ec5fe486ab301070d4f45b9d0
