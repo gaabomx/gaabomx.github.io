@@ -362,8 +362,10 @@ async function refreshLive(){
  }finally{busy=false}
 }
 setInterval(refreshLive,20000);
-addEventListener('pageshow',()=>refreshLive());addEventListener('focus',()=>refreshLive());
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshLive()});
+let loadedAt=Date.now();
+function wake(){if(Date.now()-loadedAt>3*60e3){loadedAt=Date.now();cache={};events={};render()}else refreshLive()}
+addEventListener('pageshow',wake);addEventListener('focus',wake);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
 
 /* ---------- detail ---------- */
 function rows(arr){return arr.map(([a,b,p])=>`<div class="row"><span>${a}${p!=null?`<div class="hb"><i style="width:${Math.min(100,p*100)}%"></i></div>`:''}</span><span>${b}</span></div>`).join('')}
