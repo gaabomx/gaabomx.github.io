@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-10T09:33:30+00:00",
+ "generado": "2026-12-11T05:51:33+00:00",
  "fuente": "https://portal.ine.mx",
  "anios": [
   2024,
@@ -39006,6 +39006,48 @@
    "titulo": "Sesión Extraordinaria del Consejo General, 10 de diciembre de 2026",
    "tipo": "Extraordinaria",
    "fecha": "2026-12-10",
+   "docs": [
+    {
+     "nombre": "Orden del día",
+     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191209/CGex202612-10-Orden.pdf"
+    },
+    {
+     "nombre": "Versión Estenográfica",
+     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191211/CGex202612-10-VE.pdf"
+    },
+    {
+     "nombre": "Video de la sesión",
+     "url": "https://www.youtube.com/watch?v=mWnvkzcUPrs"
+    }
+   ],
+   "puntos": [
+    {
+     "punto": "2",
+     "doc": null,
+     "asunto": "Procedimiento mediante el cual se realiza el sorteo del mes que, junto con el que le sigue en su orden, serán tomados como base para la insaculación de la ciudadanía que integrará las Mesas Directivas de Casilla en el Proceso Electoral Concurrente 2026-2027.",
+     "anexos": [],
+     "tipo": "Otro",
+     "ficha": "",
+     "clave": "",
+     "fecha": "2026-12-10"
+    },
+    {
+     "punto": "4",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191210/CGex202612-10-ip-4.pdf",
+     "asunto": "Informe trimestral de avances del Voto de las Mexicanas y los Mexicanos Residentes en el Extranjero, periodo del 1° de septiembre al 30 de noviembre de 2026.",
+     "anexos": [],
+     "tipo": "Informe",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191210",
+     "clave": "",
+     "fecha": "2026-12-10"
+    }
+   ]
+  },
+  {
+   "url": "https://portal.ine.mx/sesion-ordinaria-del-consejo-general-17-de-diciembre-de-2026/",
+   "titulo": "Sesión Ordinaria del Consejo General, 17 de diciembre de 2026",
+   "tipo": "Ordinaria",
+   "fecha": "2026-12-17",
    "docs": [],
    "puntos": []
   }
