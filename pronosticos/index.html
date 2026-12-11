@@ -54,6 +54,8 @@ main{max-width:1000px;margin:0 auto;padding:12px 16px 40px}
 .pb span{display:flex;align-items:center;justify-content:center;color:#071016;white-space:nowrap;overflow:hidden}
 .pick{margin-top:8px;font-size:14px;color:var(--mut)}
 .pick b{color:var(--ink)}
+.vd{display:inline-block;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700;margin-left:6px}.vd.ok{background:#173d22;color:#5be37d}.vd.ko{background:#46191a;color:var(--bad)}
+.sc .pr{display:block;font:600 12px Barlow;color:var(--acc);margin-top:2px}
 .val{display:inline-block;background:#2b3d10;color:var(--acc);border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700;margin-left:6px}
 .empty{background:var(--pan);border:1px dashed var(--line);border-radius:14px;padding:22px;color:var(--mut);text-align:center}
 .trk{background:var(--pan2);border-radius:14px;padding:12px 14px;margin:6px 0 4px;font-size:14px;color:var(--mut)}
@@ -219,6 +221,7 @@ async function load(l,days){
  let q=[...dts];
  const worker=async()=>{while(q.length){const d=q.shift();try{const r=await j(base+'?dates='+d);(r.events||[]).forEach(e=>evs.set(e.id,e))}catch(e){}}};
  await Promise.all([1,2,3,4,5,6].map(worker));
+ (def.events||[]).forEach(e=>evs.set(e.id,e));
  const out=[];
  [...evs.values()].forEach(ev=>{const e=buildEv(ev,l,T);if(e)out.push(e)});
  return cache[key]=out;
@@ -260,6 +263,14 @@ function blend(e){
  const w=.5;return{ph:w*m.ph+(1-w)*k.ph,pd:m.type==='s'?w*m.pd+(1-w)*(k.pd??m.pd):0,pa:w*m.pa+(1-w)*k.pa};
 }
 function pickOf(e){const b=blend(e);const o=[['H',b.ph],['D',b.pd],['A',b.pa]].sort((x,y)=>y[1]-x[1])[0];return{k:o[0],p:o[1],b}}
+function prePick(e){const b=blend({...e,ml:null});const o=[['H',b.ph],['D',b.pd],['A',b.pa]].sort((x,y)=>y[1]-x[1])[0];return{k:o[0],p:o[1]}}
+function preScore(e){const m=e.m;if(m.type==='s'&&m.top)return[m.top[0][0],m.top[0][1]];if(m.lh!=null)return[Math.round(m.lh),Math.round(m.la)];return null}
+function verdict(e){
+ if(!(e.live||e.done)||e.H.score==null)return'';
+ const h=+e.H.score,a=+e.A.score,r=h>a?'H':h<a?'A':'D',pk=prePick(e),ok=pk.k===r,ps=preScore(e),ex=ps&&ps[0]===h&&ps[1]===a;
+ const t=e.done?(ok?'✓ Se cumplió':'✗ No se cumplió'):(ok?'✓ Se está cumpliendo':'✗ Va fallando');
+ return `<span class="vd ${ok?'ok':'ko'}">${t}${ex?' · marcador exacto':''}</span>`;
+}
 function nameOf(e,k){return k==='H'?e.H.team.shortDisplayName||e.H.team.displayName:k==='A'?e.A.team.shortDisplayName||e.A.team.displayName:'Empate'}
 function edge(e){if(!e.mk||e.live||e.done)return null;const m=e.m,k=e.mk,c=[['H',m.ph-k.ph],['A',m.pa-k.pa]];if(m.type==='s'&&k.pd!=null)c.push(['D',m.pd-k.pd]);c.sort((x,y)=>y[1]-x[1]);return c[0][1]>=.05?c[0]:null}
 
@@ -269,14 +280,15 @@ function card(e){
  const p=pickOf(e),b=p.b,s=e.m.type==='s';
  const top=s?e.m.top[0]:null;
  const lt=e.live?(s?(/HT|half/i.test(e.stTxt)?'Medio tiempo':esc(e.clock||e.stTxt)):esc(e.stTxt)):'';
- const scr=e.done||e.live?`<span class="num">${esc(e.H.score)}</span> - <span class="num">${esc(e.A.score)}</span><small>${e.live?lt:'Final'}</small>`:s?`${top[0]} - ${top[1]}<small>probable</small>`:e.m.lh!=null?`${Math.round(e.m.lh)} - ${Math.round(e.m.la)}<small>probable</small>`:'vs';
+ const ps=preScore(e);
+ const scr=e.done||e.live?`<span class="num">${esc(e.H.score)}</span> - <span class="num">${esc(e.A.score)}</span><small>${e.live?lt:'Final'}</small>${ps?`<span class="pr">Pron. ${ps[0]} - ${ps[1]}</span>`:''}`:s?`${top[0]} - ${top[1]}<small>probable</small>`:e.m.lh!=null?`${Math.round(e.m.lh)} - ${Math.round(e.m.la)}<small>probable</small>`:'vs';
  const ed=edge(e);
  const t=e.date.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
  return `<button class="card${e.live?' live':''}" data-id="${esc(e.l.id+'|'+e.id)}">
  <div class="meta"><span>${e.live?'<span class="lv"><i></i>EN VIVO</span> ':''}${esc(e.l.n)} · ${esc(t)}</span><span>${esc(e.venue)}</span></div>
  <div class="teams"><div class="tm">${logo(e.H.team)}<span>${esc(e.H.team.shortDisplayName||e.H.team.displayName)}</span></div><div class="sc">${scr}</div><div class="tm r"><span>${esc(e.A.team.shortDisplayName||e.A.team.displayName)}</span>${logo(e.A.team)}</div></div>
  <div class="pb"><span style="width:${b.ph*100}%;background:var(--home)">${b.ph>.12?pct(b.ph):''}</span>${s?`<span style="width:${b.pd*100}%;background:var(--draw)">${b.pd>.12?pct(b.pd):''}</span>`:''}<span style="width:${b.pa*100}%;background:var(--away)">${b.pa>.12?pct(b.pa):''}</span></div>
- <div class="pick">${e.live?'Probabilidad ahora':'Pronóstico'}: <b>${esc(nameOf(e,p.k))} (${pct(p.p)})</b>${ed?`<span class="val">Valor: ${esc(nameOf(e,ed[0]))}</span>`:''}</div>
+ <div class="pick">${e.live||e.done?`Pronóstico: <b>${esc(nameOf(e,prePick(e).k))} (${pct(prePick(e).p)})</b>${verdict(e)}${e.live?`<br>Ahora: <b>${esc(nameOf(e,p.k))} ${pct(p.p)}</b>`:''}`:`Pronóstico: <b>${esc(nameOf(e,p.k))} (${pct(p.p)})</b>`}${ed?`<span class="val">Valor: ${esc(nameOf(e,ed[0]))}</span>`:''}</div>
  </button>`;
 }
 function track(list){
@@ -305,6 +317,8 @@ async function render(){
  let html='',lastD='',n=0;
  const cd=e=>{const h=card(e).replace('<button class="card','<button style="--d:'+Math.min(n++,12)*45+'ms" class="in card');return h};
  if(lv.length)html+=`<h2 class="day lvh"><span class="lv"><i></i></span>En vivo ahora</h2>`+lv.map(cd).join('');
+ const td=ymd(now),fin=all.filter(e=>e.done&&ymd(e.date)===td).sort((a,b)=>b.date-a.date);
+ if(!liveOnly&&fin.length)html+=`<h2 class="day">Terminados hoy</h2>`+fin.map(cd).join('');
  if(!liveOnly)up.filter(e=>!e.live).forEach(e=>{const d=e.date.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});if(d!==lastD){html+=`<h2 class="day">${esc(d)}</h2>`;lastD=d}html+=cd(e)});
  $('#list').innerHTML=html;
  $('#status').textContent=up.length+' partidos';
@@ -342,7 +356,8 @@ async function refreshLive(){
   if(hot.length)$('#status').textContent='Actualizado '+new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
  }finally{busy=false}
 }
-setInterval(refreshLive,30000);
+setInterval(refreshLive,20000);
+addEventListener('pageshow',()=>refreshLive());addEventListener('focus',()=>refreshLive());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshLive()});
 
 /* ---------- detail ---------- */
