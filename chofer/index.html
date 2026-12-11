@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Binni Chofer · Descargar</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../binnibus/favicon.png">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0c0703;color:#f5f5f4}
+  main{max-width:520px;margin:0 auto;padding:28px 20px 48px}
+  .top{display:flex;align-items:center;gap:14px}
+  .top img{width:64px;height:64px;border-radius:16px}
+  h1{font-size:28px;margin:0;line-height:1.1}
+  .sub{color:#a8a29e;margin:4px 0 0}
+  .btn{display:block;text-align:center;margin:26px 0 8px;padding:18px;border-radius:16px;
+       background:linear-gradient(90deg,#f97316,#ec4899);color:#fff;font-weight:700;font-size:19px;text-decoration:none}
+  .ver{text-align:center;color:#78716c;font-size:13px}
+  h2{font-size:18px;margin:30px 0 10px}
+  ol{padding-left:22px;margin:0}
+  li{margin:0 0 10px}
+  .card{background:#1c1917;border:1px solid #292524;border-radius:14px;padding:14px 16px;margin-top:12px}
+  .card b{color:#fdba74}
+  small{color:#a8a29e}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <img src="../binnibus/icono.png" alt="">
+    <div>
+      <h1>Binni Chofer</h1>
+      <p class="sub">Comparte tu camión en vivo en BinniRutas</p>
+    </div>
+  </div>
+
+  <a class="btn" href="https://github.com/gaabomx/gaabomx.github.io/raw/chofer-build/binni-chofer.apk">⬇️ Descargar app (Android)</a>
+  <p class="ver" id="ver">Solo Android · 2.4 MB</p>
+
+  <h2>Instalar</h2>
+  <ol>
+    <li>Toca <b>Descargar app</b> y abre el archivo <b>binni-chofer.apk</b>.</li>
+    <li>Si sale “instalar apps desconocidas”, toca <b>Configuración</b> y activa <b>Permitir de esta fuente</b>. Regresa e instala.</li>
+    <li>Si Play Protect avisa, toca <b>Más detalles → Instalar de todas formas</b>. Es normal porque la app no está en Play Store.</li>
+  </ol>
+
+  <h2>Usar en el turno</h2>
+  <ol>
+    <li>Elige tu <b>ruta</b> y el <b>letrero</b> (hacia dónde vas).</li>
+    <li>Toca <b>Iniciar turno</b> y permite la ubicación y las notificaciones.</li>
+    <li>Toca <b>Quitar ahorro de batería</b> y acepta.</li>
+    <li>Al llegar al final de la ruta, toca <b>Cambiar sentido</b>.</li>
+    <li>Ya puedes apagar la pantalla. Mientras veas la notificación, el camión sale en vivo en el mapa.</li>
+  </ol>
+
+  <div class="card">
+    <b>Xiaomi, Redmi, Poco, Oppo, Huawei o Motorola:</b> además entra a
+    Ajustes → Apps → Binni Chofer y activa <b>Inicio automático</b> y batería <b>Sin restricciones</b>.
+    En apps recientes, deja presionada la app y toca el <b>candado</b> 🔒.
+  </div>
+  <div class="card">
+    <b>Tip:</b> deja el celular en el cargador del camión. La app gasta poca batería: cuando el camión está parado, manda la ubicación con menos frecuencia.
+  </div>
+  <p><small>No es la app oficial de BinniBus ni está afiliada al Gobierno del Estado de Oaxaca.</small></p>
+</main>
+<script>
+fetch("https://raw.githubusercontent.com/gaabomx/gaabomx.github.io/chofer-build/VERSION.txt",{cache:"no-store"})
+ .then(r=>r.ok?r.text():"").then(t=>{const v=(t.match(/versión [\d.]+/)||[])[0];if(v)document.getElementById("ver").textContent="Solo Android · "+v}).catch(()=>{});
+</script>
+</body>
+</html>
