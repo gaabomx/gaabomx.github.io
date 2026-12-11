@@ -176,6 +176,7 @@ class TurnoService : Service() {
             put("p_lon", loc.longitude)
             put("p_vel", if (activo && loc.hasSpeed()) Math.round(loc.speed * 3.6f) else JSONObject.NULL)
             put("p_activo", activo)
+            put("p_fuente", "chofer")
         }.toString()
         red.execute {
             var ok = false

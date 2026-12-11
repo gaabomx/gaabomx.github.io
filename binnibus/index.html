@@ -1280,12 +1280,13 @@ $("quick").addEventListener("touchmove",e=>{tY=null;topEl.style.transform=""},{p
 const SBR="https://gwissessaumhyyoinhjz.supabase.co/rest/v1/rpc/",SBK="sb_publishable_WllAMZGS7m9_jx-SGCyr_Q_H5riVU2x";
 function sb(fn,body){try{fetch(SBR+fn,{method:"POST",keepalive:true,headers:{apikey:SBK,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(body)}).catch(()=>{})}catch(e){}}
 const SES=(()=>{let s=null;try{s=localStorage.getItem("bb-ses")}catch(e){}if(!s){s=(crypto.randomUUID?crypto.randomUUID():"10000000-1000-4000-8000-100000000000".replace(/[018]/g,c=>(c^Math.random()*16>>c/4).toString(16)));try{localStorage.setItem("bb-ses",s)}catch(e){}}return s})();
+const PLAT=(()=>{try{const C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform())return "app-"+C.getPlatform()}catch(e){}try{if(navigator.standalone||matchMedia("(display-mode: standalone)").matches)return "web-inicio"}catch(e){}return "web"})();
 const UA=navigator.userAgent,DISP=/iPhone/.test(UA)?"iphone":/iPad/.test(UA)?"ipad":/Android/.test(UA)?(/Mobi/.test(UA)?"android":"tablet"):/Mac/.test(UA)?"mac":/Windows/.test(UA)?"windows":/Linux/.test(UA)?"linux":"otro";
 (()=>{let ya=false;try{ya=!!sessionStorage.getItem("bb-v");sessionStorage.setItem("bb-v","1")}catch(e){}
   let org=null;try{const r=document.referrer&&new URL(document.referrer).hostname;if(r&&r!==location.hostname)org=r.replace(/^www\./,"").replace(/^(l\.|lm\.)/,"")}catch(e){}
   const u=new URLSearchParams(location.search).get("utm_source");if(u)org=u;
-  if(!ya&&!YO&&!/build\.html/.test(location.pathname))sb("bb_visita",{p_sesion:SES,p_dispositivo:DISP,p_origen:org});
-  let t=null;const on=()=>{if(t)return;sb("bb_latido",{p_sesion:SES,p_activo:true,p_dispositivo:DISP});t=setInterval(()=>sb("bb_latido",{p_sesion:SES,p_activo:true,p_dispositivo:DISP}),20000)};
+  if(!ya&&!YO&&!/build\.html/.test(location.pathname))sb("bb_visita",{p_sesion:SES,p_dispositivo:DISP,p_origen:org,p_plataforma:PLAT});
+  let t=null;const on=()=>{if(t)return;sb("bb_latido",{p_sesion:SES,p_activo:true,p_dispositivo:DISP,p_plataforma:PLAT});t=setInterval(()=>sb("bb_latido",{p_sesion:SES,p_activo:true,p_dispositivo:DISP,p_plataforma:PLAT}),20000)};
   const off=()=>{if(!t)return;clearInterval(t);t=null;sb("bb_latido",{p_sesion:SES,p_activo:false})};
   document.addEventListener("visibilitychange",()=>document.visibilityState==="visible"?on():off());
   addEventListener("pagehide",off);if(document.visibilityState==="visible")on();

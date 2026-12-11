@@ -60,7 +60,29 @@ button{font:700 15px Inter;border:0;border-radius:10px;padding:12px;background:v
 .bk-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;margin-top:14px;padding-top:12px;border-top:1px solid var(--borde)}
 .bk-stats div{display:flex;justify-content:space-between;gap:6px;font-size:12.5px}.bk-stats span{color:var(--suave)}.bk-stats b{font:600 12.5px var(--mono)}
 @media (max-width:420px){.bk-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
+.lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.lv div{background:#f3ede2;border-radius:12px;padding:10px 8px;text-align:center}
+.lv b{display:block;font:900 30px/1.1 Archivo}
+.lv span{font-size:11.5px;color:var(--muted);line-height:1.2;display:block;margin-top:2px}
+.lv .web b{color:#2563eb}.lv .and b{color:#16a34a}.lv .ios b{color:#7c3aed}.lv .ini b{color:#c2410c}
+.lv.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lv .cho b{color:#0f766e}.lv .pas b{color:#b45309}
+.pl{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.pl.web{background:#dbeafe;color:#1d4ed8}.pl.and{background:#dcfce7;color:#15803d}.pl.ios{background:#ede9fe;color:#6d28d9}.pl.ini{background:#ffedd5;color:#c2410c}
+.pl.cho{background:#ccfbf1;color:#0f766e}.pl.pas{background:#fef3c7;color:#b45309}
+.lista{margin-top:10px}
+.lista .row{align-items:center}
+.lista .row small{color:var(--muted);font-size:12px;white-space:nowrap}
+.stk{display:flex;align-items:flex-end;gap:4px;height:120px;margin-top:6px}
+.stk>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:10px;color:var(--muted)}
+.stk i{display:block;width:100%;min-height:0}.stk .a{background:#16a34a;border-radius:4px 4px 0 0}.stk .w{background:#2563eb}
+.stk em{font-style:normal;font-weight:700;color:var(--ink);font-size:10px}
+.ley{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:6px}.ley i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.cmp{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.cmp th{font-size:12px;color:var(--muted);font-weight:600;text-align:right;padding:4px 6px}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+.cmp td{padding:7px 6px;border-top:1px solid var(--line);text-align:right;font-weight:600}
+@media (max-width:420px){.lv{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -79,7 +101,39 @@ button{font:700 15px Inter;border:0;border-radius:10px;padding:12px;background:v
   </div>
 
   <div class="card">
-    <div class="vivo"><b id="ahora">0</b><div><h2 style="margin:0">Viéndola ahorita</h2><div class="muted" id="vivosTxt"></div></div></div>
+    <div class="vivo"><b id="ahora">0</b><div><h2 style="margin:0">Conectados ahorita</h2><div class="muted">Se actualiza cada 5 segundos</div></div></div>
+    <div class="lv">
+      <div class="web"><b id="cWeb">0</b><span>🌐 Página web</span></div>
+      <div class="and"><b id="cAnd">0</b><span>🤖 App Android</span></div>
+      <div class="ios"><b id="cIos">0</b><span>🍎 App iPhone</span></div>
+      <div class="ini"><b id="cIni">0</b><span>📲 Web en inicio</span></div>
+    </div>
+    <div class="lista" id="conectados"></div>
+  </div>
+
+  <div class="card">
+    <h2>🚌 Camiones en vivo</h2>
+    <div class="lv dos">
+      <div class="cho"><b id="bCho">0</b><span>🧑‍✈️ De choferes (app Binni Chofer)</span></div>
+      <div class="pas"><b id="bPas">0</b><span>🙋 Compartidos por pasajeros</span></div>
+    </div>
+    <div class="lista" id="buses"></div>
+  </div>
+
+  <div class="card">
+    <h2>Web vs App</h2>
+    <table class="cmp">
+      <tr><th></th><th>Hoy</th><th>7 días</th><th>Total</th><th>Personas</th></tr>
+      <tr><td><span class="pl web">🌐 Web</span></td><td id="wHoy">0</td><td id="w7">0</td><td id="wTot">0</td><td id="wPer">0</td></tr>
+      <tr><td><span class="pl and">📱 App</span></td><td id="aHoy">0</td><td id="a7">0</td><td id="aTot">0</td><td id="aPer">0</td></tr>
+    </table>
+    <h2 style="margin:16px 0 0">Visitas por día</h2>
+    <div class="stk" id="diasPlat"></div>
+    <div class="ley"><span><i style="background:#2563eb"></i>Web</span><span><i style="background:#16a34a"></i>App</span></div>
+    <p class="muted" style="margin:8px 0 0">"Web" incluye a quien la agregó a su pantalla de inicio. Antes del 10 de diciembre todo cuenta como web.</p>
+  </div>
+
+  <div class="card">
     <div class="card bk"><h2>📈 Bolsa de Binni Rutas</h2><p style="margin:0 0 8px;color:#8d8a84;font-size:13px">Visitas y gente conectada, como en la bolsa de valores.</p>
       <div class="bk-top">
         <div class="bk-tabs" id="bkModo"><button data-m="v">Visitas</button><button data-m="a" class="on">Conectados</button></div>
@@ -105,7 +159,7 @@ button{font:700 15px Inter;border:0;border-radius:10px;padding:12px;background:v
     <div><b id="total">0</b><span>visitas en total · <span id="ptotal">0</span> personas</span></div>
   </div>
 
-  <div class="card"><h2>Visitas por día</h2><div class="bars" id="dias"></div></div>
+  <div class="bars" id="dias" hidden></div>
   <div class="card"><h2>¿A qué hora entran?</h2><p class="muted" style="margin:-6px 0 0">Últimos 7 días</p><div class="bars" id="horas" style="height:90px"></div></div>
 
   <div class="card"><h2>¿A dónde quieren ir?</h2><p class="muted" style="margin:-6px 0 6px" id="bTxt"></p><div id="destinos"></div></div>
@@ -113,7 +167,7 @@ button{font:700 15px Inter;border:0;border-radius:10px;padding:12px;background:v
 
   <div class="card"><h2>¿De dónde llegan?</h2><div id="origenes"></div></div>
   <div class="card"><h2>Dispositivos</h2><div id="disp"></div></div>
-  <p class="muted" style="text-align:center;margin-top:16px">Se actualiza solo cada 15 segundos. Una persona = un celular o compu.</p>
+  <p class="muted" style="text-align:center;margin-top:16px">Lo de en vivo se actualiza cada 5 segundos y lo demás cada 15. Una persona = un celular o compu.</p>
 </main>
 
 <script>
@@ -128,8 +182,6 @@ function bars(el,data,lab){const m=Math.max(1,...data.map(d=>d.n));el.innerHTML=
 function list(el,data,name,extra){if(!data.length){el.innerHTML='<p class="muted">Todavía no hay datos.</p>';return}const m=Math.max(...data.map(d=>d.n));el.innerHTML=data.map(d=>`<div class="row"><span>${esc(name(d))}${extra?extra(d):""}</span><span class="bar"><i style="width:${d.n/m*100}%"></i></span><b>${d.n}</b></div>`).join("")}
 function hace(t){const s=(Date.now()-new Date(t))/1000;return s<60?"hace un momento":s<3600?`hace ${Math.round(s/60)} min`:`hace ${Math.round(s/3600)} h`}
 function pintar(d){
-  $("ahora").textContent=d.ahora;
-  $("vivosTxt").textContent=d.vivos.length?d.vivos.map(v=>`${DISP[v.dispositivo]||"Otro"} (${hace(v.desde)})`).join(" · "):"Nadie en este momento";
   $("hoy").textContent=d.hoy;$("phoy").textContent=d.personas_hoy;$("semana").textContent=d.semana;$("total").textContent=d.total;$("ptotal").textContent=d.personas_total;
   const dd=["D","L","M","M","J","V","S"];
   bars($("dias"),d.dias,x=>{const f=new Date(x.dia+"T12:00");return dd[f.getDay()]+"<br>"+f.getDate()});
@@ -193,17 +245,40 @@ function bkPintar(){const d=BK.d;if(!d)return;const P=d.puntos||[],k=BK.m,vals=P
 document.querySelectorAll("#bkRango button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#bkRango button").forEach(x=>x.classList.toggle("on",x===b));BK.r=b.dataset.r;bkCargar()});
 document.querySelectorAll("#bkModo button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#bkModo button").forEach(x=>x.classList.toggle("on",x===b));BK.m=b.dataset.m;bkPintar()});
 addEventListener("resize",()=>bkPintar());
+/* ---------- En vivo: web vs app, choferes vs pasajeros ---------- */
+const PLAT={"web":["web","🌐 Web"],"web-inicio":["ini","📲 Web en inicio"],"app-android":["and","🤖 App Android"],"app-ios":["ios","🍎 App iPhone"]};
+const plat=p=>PLAT[p]||["web",p||"Web"];
+const suma=(o,f)=>Object.entries(o||{}).filter(([k])=>f(k)).reduce((a,[,n])=>a+n,0);
+const esApp=k=>/^app/.test(k),esWeb=k=>!/^app/.test(k);
+function haceS(s){return s<60?`hace ${s} s`:`hace ${Math.round(s/60)} min`}
+function pintarVivo(d){
+  const c=d.conectados||[],cnt=k=>c.filter(x=>x.plataforma===k).length;
+  $("ahora").textContent=c.length;
+  $("cWeb").textContent=cnt("web");$("cAnd").textContent=cnt("app-android");$("cIos").textContent=cnt("app-ios");$("cIni").textContent=cnt("web-inicio");
+  $("conectados").innerHTML=c.length?c.map(x=>{const[p,n]=plat(x.plataforma);return `<div class="row"><span class="pl ${p}">${n}</span><span>${DISP[x.dispositivo]||"Otro"}</span><small>${hace(x.desde)}</small></div>`}).join(""):'<p class="muted" style="margin:8px 0 0">Nadie conectado en este momento.</p>';
+  const b=d.buses||[];
+  $("bCho").textContent=b.filter(x=>x.fuente==="chofer").length;$("bPas").textContent=b.filter(x=>x.fuente!=="chofer").length;
+  $("buses").innerHTML=b.length?b.map(x=>`<div class="row"><span><b>${esc(x.ruta)}</b> → ${esc(x.destino||"")}</span><span class="pl ${x.fuente==="chofer"?"cho":"pas"}">${x.fuente==="chofer"?"🧑‍✈️ Chofer":"🙋 Pasajero"}</span><small>${x.vel!=null?x.vel+" km/h · ":""}${haceS(x.hace)}</small></div>`).join(""):'<p class="muted" style="margin:8px 0 0">Ningún camión compartiendo en este momento.</p>';
+  $("wHoy").textContent=fmtN(suma(d.plat_hoy,esWeb));$("aHoy").textContent=fmtN(suma(d.plat_hoy,esApp));
+  $("w7").textContent=fmtN(suma(d.plat_7d,esWeb));$("a7").textContent=fmtN(suma(d.plat_7d,esApp));
+  $("wTot").textContent=fmtN(suma(d.plat_total,esWeb));$("aTot").textContent=fmtN(suma(d.plat_total,esApp));
+  $("wPer").textContent=fmtN(suma(d.personas_plat,esWeb));$("aPer").textContent=fmtN(suma(d.personas_plat,esApp));
+  const dd=["D","L","M","M","J","V","S"],D=d.dias||[],m=Math.max(1,...D.map(x=>x.web+x.app));
+  $("diasPlat").innerHTML=D.map(x=>{const f=new Date(x.dia+"T12:00");return `<div><em>${x.web+x.app||""}</em><i class="a" style="height:${x.app/m*80}%"></i><i class="w" style="height:${x.web/m*80}%;${x.app?"":"border-radius:4px 4px 0 0"}"></i>${dd[f.getDay()]}<br>${f.getDate()}</div>`}).join("");
+}
+let vivoTimer=null;
+async function cargarVivo(){if(!clave||document.visibilityState!=="visible")return;try{pintarVivo(await rpc("panel_bb_vivo",{p_clave:clave}))}catch(e){}}
 async function cargar(){
   try{pintar(await rpc("panel_binnibus",{p_clave:clave}));if(BK.r==="LIVE"){if(!bkTimer)bkStart()}else if(!BK.d||Date.now()-(BK.t||0)>30000){BK.t=Date.now();bkCargar()}$("estado").className="estado on";$("estadoTxt").textContent="en vivo"}
   catch(e){if(e.status===400||e.status===401||e.status===403){salir("Clave incorrecta.");return}$("estado").className="estado";$("estadoTxt").textContent="sin conexión, reintentando…"}
 }
 async function abrir(k){clave=k;try{await rpc("panel_binnibus",{p_clave:k})}catch(e){salir(e.status?"Clave incorrecta.":"No hay conexión.");return}
   try{localStorage.setItem("panel_clave",k);localStorage.setItem("bb-yo","1")}catch(e){}
-  $("login").hidden=true;$("app").hidden=false;cargar();clearInterval(timer);timer=setInterval(()=>{if(document.visibilityState==="visible")cargar()},15000)}
-function salir(msg){clearInterval(timer);clearInterval(bkTimer);bkTimer=null;clave="";try{localStorage.removeItem("panel_clave")}catch(e){}$("app").hidden=true;$("login").hidden=false;$("err").textContent=msg||""}
+  $("login").hidden=true;$("app").hidden=false;cargar();cargarVivo();clearInterval(vivoTimer);vivoTimer=setInterval(cargarVivo,5000);clearInterval(timer);timer=setInterval(()=>{if(document.visibilityState==="visible")cargar()},15000)}
+function salir(msg){clearInterval(timer);clearInterval(vivoTimer);clearInterval(bkTimer);bkTimer=null;clave="";try{localStorage.removeItem("panel_clave")}catch(e){}$("app").hidden=true;$("login").hidden=false;$("err").textContent=msg||""}
 $("login").onsubmit=e=>{e.preventDefault();$("err").textContent="Entrando…";abrir($("clave").value)};
 $("salir").onclick=()=>salir();
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&clave)cargar()});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&clave){cargar();cargarVivo()}});
 try{const k=localStorage.getItem("panel_clave");if(k)abrir(k)}catch(e){}
 </script>
 </body>
