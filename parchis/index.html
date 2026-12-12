@@ -172,6 +172,9 @@ const SK='parchis-asist-v2';
 let S;try{S=JSON.parse(localStorage.getItem(SK))}catch(e){}
 if(!S||!S.pos)S=JSON.parse(JSON.stringify(DEF));
 S.opt=Object.assign({},DEF.opt,S.opt||{});S.d=[null,null];
+{const H={amarillo:0,azul:1,rojo:2,verde:3},h=(location.hash||'').slice(1).toLowerCase().split('-vs-');
+ if(H[h[0]]!=null){S.me=H[h[0]];if(h[1]&&H[h[1]]!=null){S.act=[0,0,0,0];S.act[S.me]=1;S.act[H[h[1]]]=1}else S.act[S.me]=1;
+  try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}try{history.replaceState(null,'',location.pathname)}catch(e){}}}
 let sel=null,last=null,hist=[],items=[],anim=null,queue=[],onDone=null,parts=[],busy=false,hl=[];
 const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
 const snap=()=>{hist.push(JSON.stringify(S.pos));if(hist.length>60)hist.shift()};
