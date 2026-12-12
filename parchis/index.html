@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asistente de parchís</title>
+<meta name="claude:search" content="Asistente para ganar al parchís: copias en un tablero las posiciones de tus fichas y las de tus rivales, eliges el dado y la página te dice qué ficha mover. Tablero clásico de cuatro colores sobre fondo verde de fieltro, con las mejores jugadas ordenadas y su riesgo. Parecido a un analizador de jugadas o calculadora de estrategia para parchís o parqués.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#0e3a33;--ink:#f3efe2;--card:light-dark(#fffaf0,#163f39);--cink:light-dark(#1d2a27,#eef2ea);--mute:light-dark(#5d6b67,#a9bdb6);--line:light-dark(#e4dccb,#2b5a52);--acc:#ffcf3a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+main{max-width:640px;margin:0 auto;padding:14px 12px 40px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+h1{font-size:34px;line-height:1.05;margin:4px 0 4px;font-weight:800}
+.lead{margin:0 0 12px;color:#cfe3dc;font-size:15px}
+#wrap{background:#0a2c27;border-radius:16px;padding:8px;box-shadow:0 10px 30px #0006}
+canvas{display:block;margin:0 auto;border-radius:8px;touch-action:manipulation}
+#toast{min-height:26px;font-size:14px;color:var(--acc);text-align:center;margin:6px 0 0}
+</style>
+<h1>Asistente de parchís</h1>
+<p class="lead">Copia aquí cómo va tu partida: toca una ficha y luego la casilla donde está. Elige lo que te salió en el dado y te digo qué mover.</p>
+<div id="wrap"><canvas id="cv"></canvas><div id="toast"></div></div>
+
+<style>
+.panel{background:var(--card);color:var(--cink);border-radius:16px;padding:14px;margin-top:12px}
+.panel h2{font-size:18px;margin:0 0 8px;line-height:1.2}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:14px;color:var(--mute);width:100%;margin-top:6px}
+.chip{background:transparent;color:var(--cink);border:2px solid var(--line);padding:4px 12px;display:inline-flex;align-items:center;gap:6px}
+.chip.on{border-color:var(--cink);background:light-dark(#fff,#0e2f2a)}
+.chip i{width:16px;height:16px;border-radius:50%;display:inline-block}
+.chip.off{opacity:.45;text-decoration:line-through}
+.die{width:48px;height:48px;font-size:22px;font-weight:800;background:light-dark(#fff,#0e2f2a);color:var(--cink);border:2px solid var(--line)}
+.die.on{background:var(--acc);border-color:#b48d00;color:#1d1a00}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border-radius:0;background:transparent;color:var(--cink);padding:0 14px}
+.seg button.on{background:var(--cink);color:var(--card)}
+</style>
+<section class="panel">
+<h2>Tu partida</h2>
+<div class="lbl">Tu color</div>
+<div class="row" id="me"></div>
+<div class="lbl">Quién juega (toca para quitar o poner)</div>
+<div class="row" id="act"></div>
+<div class="lbl">Dados</div>
+<div class="row"><div class="seg" id="mode"><button data-m="1">1 dado</button><button data-m="2">2 dados</button></div></div>
+<div class="lbl" id="l1">Dado</div>
+<div class="row" id="d0"></div>
+<div class="lbl" id="l2">Dado 2</div>
+<div class="row" id="d1"></div>
+</section>
+
+<style>
+#res .plan{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px}
+#res .plan.best{border-color:#1f9d4c;background:light-dark(#effaf2,#123d2c)}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:8px;padding:0 8px;margin:0 6px 4px 0;background:light-dark(#eee6d4,#24504a)}
+.tag.g{background:#1f9d4c;color:#fff}.tag.r{background:#e2383f;color:#fff}
+.plan ol{margin:6px 0;padding-left:22px}
+.plan .ap{background:var(--cink);color:var(--card);padding:0 16px;margin-top:4px}
+.empty{color:var(--mute);margin:0}
+</style>
+<section class="panel" id="resp">
+<h2>Qué te conviene mover</h2>
+<div id="res"><p class="empty">Elige el dado para ver la mejor jugada.</p></div>
+</section>
+
+<style>
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tools button{background:#ffffff1a;color:var(--ink);padding:0 16px;flex:1}
+details.panel summary{cursor:pointer;font-weight:700;min-height:32px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.opt select,.opt input{font:inherit;font-size:16px;min-height:40px}
+.opt input[type=checkbox]{width:24px;height:24px}
+.help{font-size:14px;color:var(--mute)}
+</style>
+<div class="tools"><button id="undo">Deshacer</button><button id="reset">Nueva partida</button></div>
+<details class="panel">
+<summary>Reglas de tu juego</summary>
+<p class="help">Ajústalas a la app o mesa donde juegas; cambian qué jugada conviene.</p>
+<div class="opt"><span>Se sale de casa con</span><select id="o-sale"><option value="5">5</option><option value="6">6</option></select></div>
+<div class="opt"><span>Casillas extra por comer</span><select id="o-cap"><option>20</option><option>10</option><option value="0">Ninguna</option></select></div>
+<div class="opt"><span>Casillas extra por llegar a la meta</span><select id="o-meta"><option>10</option><option value="0">Ninguna</option></select></div>
+<div class="opt"><label for="o-forced">Sacar ficha es obligatorio si se puede</label><input type="checkbox" id="o-forced"></div>
+<div class="opt"><label for="o-seven">Con 1 dado, el 6 cuenta 7 si no tienes fichas en casa</label><input type="checkbox" id="o-seven"></div>
+<div class="opt"><label for="o-sum">Con 2 dados, también se sale si la suma da el número de salida</label><input type="checkbox" id="o-sum"></div>
+<p class="help">Las recomendaciones son una estimación: cuentan cuánto avanzas, a quién comes y la probabilidad de que te coman en el siguiente turno.</p>
+</details>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const COL=[{n:'Amarillo',c:'#f4c20d',d:'#8a6d00',l:'#fbe9a6'},{n:'Azul',c:'#2f6fe4',d:'#173f8f',l:'#bcd1f7'},{n:'Rojo',c:'#e2383f',d:'#8f1c21',l:'#f6c0c2'},{n:'Verde',c:'#1f9d4c',d:'#0f5f2c',l:'#bfe6cc'}];
+const SAL=[13,30,47,64];
+const SAFE=new Set();[0,17,34,51].forEach(b=>{SAFE.add(b+4);SAFE.add(b+8);SAFE.add(b+13)});
+const BASEO=[[0,0],[11,0],[11,11],[0,11]];
+const META=[[8,9],[9,8],[10,9],[9,10]];
+function loopRC(idx){const a=Math.floor(idx/17),k=idx%17;let r,c;
+ if(a===0){if(k<8){r=7-k;c=8}else if(k===8){r=0;c=9}else{r=k-9;c=10}}
+ else if(a===1){if(k<8){r=8;c=11+k}else if(k===8){r=9;c=18}else{r=10;c=18-(k-9)}}
+ else if(a===2){if(k<8){r=11+k;c=10}else if(k===8){r=18;c=9}else{r=18-(k-9);c=8}}
+ else{if(k<8){r=10;c=7-k}else if(k===8){r=9;c=0}else{r=8;c=k-9}}
+ return[r,18-c]}
+const homeRC=(a,j)=>[[1+j,9],[9,1+j],[17-j,9],[9,17-j]][a];
+const LMAP={};for(let i=0;i<68;i++){const[r,c]=loopRC(i);LMAP[r+','+c]=i}
+const HMAP={};for(let a=0;a<4;a++)for(let j=0;j<7;j++){const[r,c]=homeRC(a,j);HMAP[r+','+c]=[a,j]}
+const num=idx=>((idx-13+68)%68+4)%68+1;
+const key=(c,s)=>s<0?'B'+c:s<=63?'L'+(SAL[c]+s)%68:s<=70?'H'+c+'_'+(s-64):'M'+c;
+const rcOf=(c,s)=>s<=63?loopRC((SAL[c]+s)%68):s<=70?homeRC(c,s-64):META[c];
+
+const DEF={pos:[[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]],act:[1,1,1,1],me:2,mode:1,d:[null,null],opt:{sale:5,cap:20,meta:10,forced:true,seven:true,sum:true}};
+let S;try{S=JSON.parse(localStorage.getItem('parchis-asist-v1'))}catch(e){}
+if(!S||!S.pos)S=JSON.parse(JSON.stringify(DEF));
+S.opt=Object.assign({},DEF.opt,S.opt||{});
+let sel=null,plansList=[],hist=[],items=[];
+const save=()=>{try{localStorage.setItem('parchis-asist-v1',JSON.stringify(S))}catch(e){}};
+const snap=()=>{hist.push(JSON.stringify(S.pos));if(hist.length>60)hist.shift()};
+function toast(t){$('#toast').textContent=t}
+
+/* ---------- reglas ---------- */
+function occ(st,k,ec,ei){const o=[];for(let c=0;c<4;c++){if(!st.act[c])continue;for(let i=0;i<4;i++){if(c===ec&&i===ei)continue;if(key(c,st.pos[c][i])===k)o.push({c,i})}}return o}
+function legal(st,c,i,n,bonus){const O=S.opt,s=st.pos[c][i];if(s===71)return null;
+ if(s<0){if(bonus||n!==O.sale)return null;const o=occ(st,key(c,0));if(o.filter(x=>x.c===c).length>=2)return null;return{c,i,from:-1,to:0,n,cap:o.find(x=>x.c!==c)||null}}
+ const t=s+n;if(t>71)return null;
+ for(let q=s+1;q<t;q++)if(occ(st,key(c,q)).length>=2)return null;
+ if(t===71)return{c,i,from:s,to:71,n,cap:null};
+ const k=key(c,t),o=occ(st,k,c,i);if(o.length>=2)return null;
+ let cap=null;if(o.length===1&&o[0].c!==c&&k[0]==='L'&&!SAFE.has(+k.slice(1)))cap=o[0];
+ return{c,i,from:s,to:t,n,cap}}
+function movesFor(st,c,n,bonus){const seen=new Set(),out=[];
+ for(let i=0;i<4;i++){const m=legal(st,c,i,n,bonus);if(m&&!seen.has(m.from)){seen.add(m.from);out.push(m)}}
+ if(!bonus&&n===S.opt.sale&&S.opt.forced){const ex=out.filter(m=>m.from<0);if(ex.length)return ex}
+ return out}
+function apply(st,m){const pos=st.pos.map(a=>a.slice());pos[m.c][m.i]=m.to;const bon=[];
+ if(m.cap){pos[m.cap.c][m.cap.i]=-1;if(S.opt.cap)bon.push(S.opt.cap)}
+ if(m.to===71&&S.opt.meta)bon.push(S.opt.meta);
+ return{st:{pos,act:st.act},bon}}
+function full(st,m,dp=0){const r=apply(st,m);let cur=r.st,seq=[m];
+ for(const b of r.bon){if(dp>2)break;const ms=movesFor(cur,m.c,b,true);if(!ms.length)continue;let best=null;
+  for(const x of ms){const f=full(cur,x,dp+1);const v=evalS(f.st,m.c);if(!best||v>best.v)best={v,f}}
+  best.f.seq[0]=Object.assign({},best.f.seq[0],{bonus:b});cur=best.f.st;seq=seq.concat(best.f.seq)}
+ return{st:cur,seq}}
+
+/* ---------- probabilidades ---------- */
+function hitTable(){const h=new Array(14).fill(0);
+ if(S.mode===1){for(let d=1;d<=6;d++)h[d]=1/6;if(S.opt.seven)h[7]=1/12}
+ else{for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)for(let d=1;d<=12;d++)if(a===d||b===d||a+b===d)h[d]+=1/36}
+ return h}
+function saleProb(){if(S.mode===1)return 1/6;let p=0;const v=S.opt.sale;for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)if(a===v||b===v||(S.opt.sum&&a+b===v))p+=1/36;return p}
+let HIT=hitTable(),PS=saleProb();
+function risk(st,me,s){if(s<0||s>63)return 0;const L=(SAL[me]+s)%68,safe=SAFE.has(L);let q=1;
+ for(let o=0;o<4;o++){if(o===me||!st.act[o])continue;let base=false;
+  for(const t of st.pos[o]){if(t<0){base=true;continue}
+   if(t<=63&&!safe){const d=(L-(SAL[o]+t)%68+68)%68;if(d>=1&&d<14&&t+d<=63)q*=1-HIT[d]}}
+  if(base&&L===SAL[o])q*=1-PS}
+ return 1-q}
+const val=s=>s<0?0:s<=63?12+s:s<=70?85+(s-64)*2:110;
+function evalS(st,me){let sc=0;const cnt={};
+ for(let c=0;c<4;c++){if(!st.act[c])continue;for(const s of st.pos[c]){const v=val(s);
+  if(c===me){sc+=v;if(s>=0&&s<=63){sc-=risk(st,me,s)*(v+15);const k=key(c,s);cnt[k]=(cnt[k]||0)+1}}else sc-=.55*v}}
+ for(const k in cnt)if(cnt[k]>=2)sc+=4;
+ return sc}
+
+/* ---------- planes ---------- */
+function compute(){HIT=hitTable();PS=saleProb();plansList=[];
+ const st={pos:S.pos,act:S.act},me=S.me,out=[];
+ if(!S.act[me]){render();return}
+ if(S.mode===1){let n=S.d[0];if(n==null){render();return}
+  if(n===6&&S.opt.seven&&!st.pos[me].includes(-1))n=7;
+  for(const m of movesFor(st,me,n,false)){const f=full(st,m);out.push({seq:f.seq,st:f.st})}}
+ else{const[a,b]=S.d;if(a==null||b==null){render();return}
+  for(const[x,y]of(a===b?[[a,b]]:[[a,b],[b,a]])){const m1=movesFor(st,me,x,false);
+   const firsts=m1.length?m1.map(m=>full(st,m)):[{st,seq:[]}];
+   for(const f1 of firsts){const m2=movesFor(f1.st,me,y,false);
+    if(!m2.length){if(f1.seq.length)out.push(f1);continue}
+    for(const m of m2){const f2=full(f1.st,m);out.push({seq:f1.seq.concat(f2.seq),st:f2.st})}}}
+  const v=S.opt.sale;if(S.opt.sum&&a+b===v&&a!==v&&b!==v){const i=st.pos[me].indexOf(-1);
+   if(i>=0){const m=legal(st,me,i,v,false);if(m){const f=full(st,Object.assign({},m,{sum:true}));out.push(f)}}}}
+ const by={};
+ for(const p of out){p.v=evalS(p.st,me);const sig=p.st.pos.map(a=>a.slice().sort((x,y)=>x-y).join(',')).join('|');if(!by[sig]||by[sig].v<p.v)by[sig]=p}
+ plansList=Object.values(by).sort((x,y)=>y.v-x.v).slice(0,3);
+ render()}
+
+function where(c,s){return s<0?'casa':s<=63?'casilla '+num((SAL[c]+s)%68):s<=70?'pasillo '+(s-63)+' de 7':'meta'}
+function desc(m){let t=m.from<0?'Saca una ficha de casa':'Mueve la ficha de '+where(m.c,m.from)+' a '+where(m.c,m.to);
+ const n=m.sum?'suma '+S.opt.sale:m.bonus?'+'+m.bonus+' de premio':m.n;
+ t+=' ('+n+')';if(m.cap)t+=' y <b>come a '+COL[m.cap.c].n+'</b>';if(m.to===71)t+=' y <b>llega a la meta</b>';
+ if(m.from<=63&&m.to>63&&m.to<71)t+=', entra a su pasillo';return t}
+
+function render(){const r=$('#res');
+ if(!S.act[S.me]){r.innerHTML='<p class="empty">Tu color no está jugando. Actívalo arriba.</p>';draw();return}
+ const need=S.mode===1?S.d[0]==null:(S.d[0]==null||S.d[1]==null);
+ if(need){r.innerHTML='<p class="empty">Elige el dado para ver la mejor jugada.</p>';draw();return}
+ if(!plansList.length){r.innerHTML='<p class="empty">Con ese tiro no puedes mover ninguna ficha. Pasa el turno.</p>';draw();return}
+ const top=plansList[0].v;
+ r.innerHTML=plansList.map((p,k)=>{const me=S.me;let mx=0,dang=0;
+  for(const s of p.st.pos[me]){const x=risk(p.st,me,s);if(x>mx)mx=x;if(x>.15)dang++}
+  const caps=p.seq.filter(m=>m.cap).length,ex=p.seq.filter(m=>m.from<0).length,met=p.seq.filter(m=>m.to===71).length;
+  const tags=[k===0?'<span class="tag g">Mejor jugada</span>':'<span class="tag">'+Math.round(top-p.v)+' pts peor</span>'];
+  if(caps)tags.push('<span class="tag g">Comes '+caps+'</span>');if(met)tags.push('<span class="tag g">Meta</span>');if(ex)tags.push('<span class="tag">Sacas ficha</span>');
+  tags.push(mx>.15?'<span class="tag r">'+dang+' en peligro (hasta '+Math.round(mx*100)+'%)</span>':'<span class="tag">Fichas seguras</span>');
+  return '<div class="plan'+(k?'':' best')+'"><div>'+tags.join('')+'</div><ol>'+p.seq.map(m=>'<li>'+desc(m)+'</li>').join('')+'</ol><button class="ap" data-k="'+k+'">Ya la hice, aplicar</button></div>'}).join('');
+ draw()}
+
+$('#res').addEventListener('click',e=>{const b=e.target.closest('.ap');if(!b)return;const p=plansList[+b.dataset.k];snap();
+ S.pos=p.st.pos.map(a=>a.slice());S.d=[null,null];plansList=[];save();ui();render();toast('Listo. Ahora copia lo que muevan tus rivales.')});
+
+/* ---------- tablero ---------- */
+const cv=$('#cv'),ctx=cv.getContext('2d');let cs=0;
+function size(){const w=Math.min(cv.parentElement.clientWidth-16,600),dpr=devicePixelRatio||1;cv.width=w*dpr;cv.height=w*dpr;cv.style.width=cv.style.height=w+'px';ctx.setTransform(dpr,0,0,dpr,0,0);cs=w/19;draw()}
+function sq(r,c,f){ctx.fillStyle=f;ctx.fillRect(c*cs,r*cs,cs,cs);ctx.strokeStyle='#00000040';ctx.lineWidth=1;ctx.strokeRect(c*cs+.5,r*cs+.5,cs-1,cs-1)}
+function draw(){if(!cs)return;const W=cs*19;ctx.fillStyle='#fbf6ea';ctx.fillRect(0,0,W,W);
+ for(let a=0;a<4;a++){const[r0,c0]=BASEO[a];ctx.fillStyle=S.act[a]?COL[a].c:'#c9c4b8';ctx.fillRect(c0*cs,r0*cs,8*cs,8*cs);
+  ctx.fillStyle='#fffdf6';ctx.beginPath();ctx.arc((c0+4)*cs,(r0+4)*cs,3.1*cs,0,7);ctx.fill();
+  if(a===S.me){ctx.fillStyle=COL[a].d;ctx.font='700 '+(cs*.75)+'px "Baloo 2",sans-serif';ctx.textAlign='center';ctx.fillText('TÚ',(c0+4)*cs,(r0+(r0?7.6:1))*cs)}}
+ ctx.textAlign='center';ctx.textBaseline='middle';
+ for(let i=0;i<68;i++){const[r,c]=loopRC(i);const sa=SAL.indexOf(i);sq(r,c,sa>=0?COL[sa].l:'#ffffff');
+  if(SAFE.has(i)){ctx.strokeStyle=sa>=0?COL[sa].d:'#7a7466';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc((c+.5)*cs,(r+.5)*cs,cs*.36,0,7);ctx.stroke()}
+  ctx.fillStyle='#8d8676';ctx.font='600 '+(cs*.36)+'px "Baloo 2",sans-serif';ctx.fillText(num(i),(c+.5)*cs,(r+.53)*cs)}
+ for(let a=0;a<4;a++)for(let j=0;j<7;j++){const[r,c]=homeRC(a,j);sq(r,c,COL[a].l)}
+ const T=[[8,8],[11,8],[11,11],[8,11]].map(([x,y])=>[x*cs,y*cs]),C=[9.5*cs,9.5*cs];
+ [[0,1,0],[0,3,1],[3,2,2],[1,2,3]].forEach(([p,q,a])=>{ctx.fillStyle=COL[a].c;ctx.beginPath();ctx.moveTo(...T[p]);ctx.lineTo(...T[q]);ctx.lineTo(...C);ctx.fill()});
+ const best=plansList[0];
+ if(best)best.seq.forEach(m=>{if(m.c!==S.me)return;const[r,c]=m.to<0?BASEO[m.c]:rcOf(m.c,m.to);
+  ctx.save();ctx.setLineDash([4,3]);ctx.lineWidth=3;ctx.strokeStyle='#111';ctx.strokeRect(c*cs+1.5,r*cs+1.5,cs-3,cs-3);ctx.restore()});
+ items=[];const groups={};
+ for(let c=0;c<4;c++){if(!S.act[c])continue;for(let i=0;i<4;i++){const s=S.pos[c][i];
+  if(s<0){const[r0,c0]=BASEO[c];items.push({c,i,x:(c0+4+((i&1)?1.45:-1.45))*cs,y:(r0+4+((i&2)?1.45:-1.45))*cs,r:cs*.95});continue}
+  const[r,cc]=rcOf(c,s),k=r+','+cc;(groups[k]=groups[k]||{r,c:cc,l:[]}).l.push({c,i})}}
+ for(const k in groups){const g=groups[k],n=g.l.length;g.l.forEach((p,j)=>{let dx=0,dy=0,rad=cs*.4;
+  if(n===2){dx=(j?1:-1)*cs*.2;rad=cs*.3}else if(n>2){dx=((j&1)?1:-1)*cs*.2;dy=((j&2)?1:-1)*cs*.2;rad=cs*.25}
+  items.push({c:p.c,i:p.i,x:(g.c+.5)*cs+dx,y:(g.r+.5)*cs+dy,r:rad})})}
+ const mv=best?best.seq.filter(m=>m.c===S.me):[];
+ for(const it of items){ctx.fillStyle='#0004';ctx.beginPath();ctx.arc(it.x+1.5,it.y+2,it.r,0,7);ctx.fill();
+  ctx.fillStyle=COL[it.c].c;ctx.beginPath();ctx.arc(it.x,it.y,it.r,0,7);ctx.fill();
+  ctx.lineWidth=Math.max(1.5,it.r*.16);ctx.strokeStyle=COL[it.c].d;ctx.stroke();
+  ctx.fillStyle='#ffffff80';ctx.beginPath();ctx.arc(it.x-it.r*.3,it.y-it.r*.3,it.r*.3,0,7);ctx.fill();
+  if(mv.some(m=>m.i===it.i&&it.c===S.me&&m===mv[0])){ctx.lineWidth=3;ctx.strokeStyle='#111';ctx.setLineDash([3,2]);ctx.beginPath();ctx.arc(it.x,it.y,it.r+4,0,7);ctx.stroke();ctx.setLineDash([])}
+  if(sel&&sel.c===it.c&&sel.i===it.i){ctx.lineWidth=4;ctx.strokeStyle='#fff';ctx.beginPath();ctx.arc(it.x,it.y,it.r+4,0,7);ctx.stroke();ctx.lineWidth=2;ctx.strokeStyle='#111';ctx.beginPath();ctx.arc(it.x,it.y,it.r+7,0,7);ctx.stroke()}}}
+
+function targetAt(r,c,col){
+ for(let a=0;a<4;a++){const[r0,c0]=BASEO[a];if(r>=r0&&r<r0+8&&c>=c0&&c<c0+8)return a===col?-1:null}
+ const k=r+',';if(LMAP[k+c]!=null){const st=(LMAP[k+c]-SAL[col]+68)%68;if(st>63){toast('Las fichas '+COL[col].n.toLowerCase()+'s no pasan por esa casilla.');return undefined}return st}
+ if(HMAP[k+c]){const[a,j]=HMAP[k+c];if(a!==col){toast('Ese pasillo es de '+COL[a].n+'.');return undefined}return 64+j}
+ if(r>=8&&r<=10&&c>=8&&c<=10)return 71;return null}
+function place(p,st){const{c,i}=p;
+ if(st>=0&&st<=63){const k=key(c,st),o=occ(S,k,c,i);
+  if(o.length>=2){toast('Ya hay 2 fichas en esa casilla.');return}
+  snap();if(o.length===1&&o[0].c!==c&&!SAFE.has(+k.slice(1))){S.pos[o[0].c][o[0].i]=-1;toast(COL[c].n+' come a '+COL[o[0].c].n+'.')}else toast('')}
+ else snap();
+ S.pos[c][i]=st;plansList=[];save();compute()}
+cv.addEventListener('click',e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+ const hit=items.map(it=>({it,d:Math.hypot(it.x-x,it.y-y)})).filter(o=>o.d<=Math.max(o.it.r,cs*.55)).sort((p,q)=>p.d-q.d)[0];
+ const r=Math.floor(y/cs),c=Math.floor(x/cs);
+ if(sel){if(hit&&hit.it.c===sel.c&&hit.it.i===sel.i){sel=null;toast('');draw();return}
+  const t=targetAt(r,c,sel.c);if(t===undefined){draw();return}
+  if(t!==null){place(sel,t);sel=null;return}
+  if(hit){sel={c:hit.it.c,i:hit.it.i};toast('Ficha '+COL[sel.c].n.toLowerCase()+': toca la casilla donde está.')}draw();return}
+ if(hit){sel={c:hit.it.c,i:hit.it.i};toast('Ficha '+COL[sel.c].n.toLowerCase()+': toca la casilla donde está.')}draw()});
+
+/* ---------- controles ---------- */
+function ui(){
+ $('#me').innerHTML=COL.map((x,k)=>'<button class="chip'+(k===S.me?' on':'')+'" data-k="'+k+'"><i style="background:'+x.c+'"></i>'+x.n+'</button>').join('');
+ $('#act').innerHTML=COL.map((x,k)=>'<button class="chip'+(S.act[k]?'':' off')+'" data-k="'+k+'"><i style="background:'+x.c+'"></i>'+x.n+'</button>').join('');
+ document.querySelectorAll('#mode button').forEach(b=>b.classList.toggle('on',+b.dataset.m===S.mode));
+ [0,1].forEach(j=>{$('#d'+j).innerHTML=[1,2,3,4,5,6].map(n=>'<button class="die'+(S.d[j]===n?' on':'')+'" data-n="'+n+'" aria-label="Dado '+n+'">'+n+'</button>').join('')});
+ $('#d1').style.display=$('#l2').style.display=S.mode===2?'':'none';$('#l1').textContent=S.mode===2?'Dado 1':'Dado';
+ const O=S.opt;$('#o-sale').value=O.sale;$('#o-cap').value=O.cap;$('#o-meta').value=O.meta;$('#o-forced').checked=O.forced;$('#o-seven').checked=O.seven;$('#o-sum').checked=O.sum}
+$('#me').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.me=+b.dataset.k;S.act[S.me]=1;save();ui();compute()});
+$('#act').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;
+ if(S.act[k]&&S.act.filter(Boolean).length<=2){toast('Debe haber al menos 2 jugadores.');return}S.act[k]=S.act[k]?0:1;save();ui();compute()});
+$('#mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.mode=+b.dataset.m;S.d=[null,null];save();ui();compute()});
+[0,1].forEach(j=>$('#d'+j).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n;S.d[j]=S.d[j]===n?null:n;save();ui();compute();
+ if(plansList.length)$('#resp').scrollIntoView({behavior:'smooth',block:'nearest'})}));
+const opt=(id,k,f)=>$(id).addEventListener('change',e=>{S.opt[k]=f(e.target);save();compute()});
+opt('#o-sale','sale',t=>+t.value);opt('#o-cap','cap',t=>+t.value);opt('#o-meta','meta',t=>+t.value);
+opt('#o-forced','forced',t=>t.checked);opt('#o-seven','seven',t=>t.checked);opt('#o-sum','sum',t=>t.checked);
+$('#undo').addEventListener('click',()=>{const h=hist.pop();if(!h){toast('No hay nada que deshacer.');return}S.pos=JSON.parse(h);save();compute();toast('Deshecho.')});
+let armed=false;$('#reset').addEventListener('click',e=>{if(!armed){armed=true;e.target.textContent='Toca otra vez para borrar';setTimeout(()=>{armed=false;e.target.textContent='Nueva partida'},2500);return}
+ snap();S.pos=JSON.parse(JSON.stringify(DEF.pos));S.d=[null,null];armed=false;e.target.textContent='Nueva partida';save();ui();compute();toast('Todas las fichas en casa.')});
+const ro=new ResizeObserver(size);ro.observe(cv.parentElement);
+ui();compute();
+}
+</script>
+</body>
+</html>
