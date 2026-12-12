@@ -16,9 +16,20 @@ def rep(old, new, count=1):
 # 1) motor del mapa: MapLibre + capa compatible con Leaflet
 rep('<link rel="stylesheet" href="lib/leaflet.css">',
     '<link rel="stylesheet" href="lib/maplibre-gl.css">\n<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>')
-rep('<script src="lib/leaflet.js"></script>', '''<script>/* sin WebGL2 (celulares viejos) -> versión plana */
-(function(){var ok=false;try{var c=document.createElement("canvas");ok=!!(window.WebGL2RenderingContext&&c.getContext("webgl2"))}catch(e){}
-if(!ok||/[?&]plano/.test(location.search))location.replace("2d.html"+location.search+location.hash)})();</script>
+rep('<script src="lib/leaflet.js"></script>', '''<script>/* versión plana (2D) si: no hay WebGL2, el celular tiene poca memoria,
+   o el mapa 3D se cerró de golpe mientras se usaba (así no se vuelve a trabar ni a cerrar) */
+(function(){var q=location.search,go=/[?&]plano/.test(q),now=Date.now(),ok=false;
+if(!go&&!/[?&]3d(&|$)/.test(q)){
+try{var c=document.createElement("canvas");ok=!!(window.WebGL2RenderingContext&&c.getContext("webgl2"))}catch(e){}
+if(!ok||(navigator.deviceMemory&&navigator.deviceMemory<=2))go=true;
+try{var ls=localStorage,h=+ls.getItem("bb-plano-hasta")||0,v=+ls.getItem("bb-gl-vivo")||0;
+if(v&&now-v<60000){h=now+3*864e5;ls.setItem("bb-plano-hasta",String(h))}
+ls.removeItem("bb-gl-vivo");if(h>now)go=true}catch(e){}}
+if(go){location.replace("2d.html"+q+location.hash);return}
+/* latido: mientras el mapa 3D está a la vista; se borra al salir normalmente */
+var beat=function(){try{document.visibilityState==="visible"?localStorage.setItem("bb-gl-vivo",String(Date.now())):localStorage.removeItem("bb-gl-vivo")}catch(e){}};
+beat();setInterval(beat,5000);document.addEventListener("visibilitychange",beat);
+addEventListener("pagehide",function(){try{localStorage.removeItem("bb-gl-vivo")}catch(e){}})})();</script>
 <script src="lib/maplibre-gl.js"></script>
 <script>
 /* Estilo 3D: satélite (lo agrega la página), relieve, edificios y negocios */

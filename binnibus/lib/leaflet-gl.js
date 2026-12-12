@@ -129,10 +129,28 @@
       this.gl = new GL.Map({ container: id, style: S.style || { version: 8, sources: {}, layers: [] },
         center: [-96.7266, 17.0654], zoom: 13, pitch: S.pitch || 0, bearing: 0, maxPitch: 60,
         attributionControl: false, fadeDuration: 150, pitchWithRotate: true, dragRotate: true,
-        touchPitch: true, cooperativeGestures: false });
+        touchPitch: true, cooperativeGestures: false,
+        // pantallas de 3x dibujan más del doble de píxeles que a 2x: se nota igual y no traba ni se cierra
+        pixelRatio: Math.min(window.devicePixelRatio || 1, 2) });
+      // Si el estilo del mapa no llega (red lenta o el servidor falla), usar un mapa sencillo
+      // en vez de dejar la pantalla en blanco.
+      let fell = false;
+      const fallback = () => { if (fell || this._loaded || (this.gl.style && this.gl.style._loaded)) return; fell = true;
+        try { this.gl.setStyle({ version: 8, glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+          sources: { base: { type: "raster", tileSize: 256, maxzoom: 19, attribution: "© Esri · © OpenStreetMap",
+            tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}"] } },
+          layers: [{ id: "bg", type: "background", paint: { "background-color": "#efe9df" } }, { id: "base", type: "raster", source: "base" }] }, { diff: false }); } catch (e) {} };
+      const fbT = setTimeout(fallback, 8000);
+      this.gl.on("error", e => { if (!this._loaded && e && !e.sourceId && !e.tile) fallback(); });
+      // Si el celular le quita la memoria gráfica al mapa y no la regresa, recargar en vez de quedarse congelado
+      const cv = this.gl.getCanvas(); let lost = false, lostT = null;
+      const chk = () => { if (!lost) return; if (document.visibilityState === "visible") location.reload(); else document.addEventListener("visibilitychange", chk, { once: true }); };
+      cv.addEventListener("webglcontextlost", () => { lost = true; clearTimeout(lostT); lostT = setTimeout(chk, 4000); });
+      cv.addEventListener("webglcontextrestored", () => { lost = false; clearTimeout(lostT); });
       this.gl.addControl(new GL.AttributionControl({ compact: true, customAttribution: S.attribution || "" }), "bottom-left");
       this.store = new Store(this);
       this.gl.on("load", () => {
+        clearTimeout(fbT);
         try { S.onLoad && S.onLoad(this.gl); } catch (e) { console.error(e); }
         this.store.init(); this._loaded = true;
         const q = this._q; this._q = []; q.forEach(f => { try { f(); } catch (e) { console.error(e); } });
