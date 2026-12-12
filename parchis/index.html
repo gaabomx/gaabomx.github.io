@@ -363,8 +363,12 @@ function frame(t){requestAnimationFrame(frame);if(!cs)return;
   const[px,py]=token(it.x,it.y,it.r,COL[it.c],lit(it)?pulse*.12:0,ring);
   if(it.c===S.me){ctx.fillStyle='#3d1d00';ctx.font='800 '+(it.r*1.05)+'px "Baloo 2",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(it.i+1,px,py+it.r*.08)}
   items.push({c:it.c,i:it.i,x:px,y:py,r:it.r})}
- marks.forEach((m,j)=>{const e=cellXY(m.c,m.to,m.i),lab=m.sum?String(S.opt.sale):m.bonus?'+'+m.bonus:String(m.n),R=cs*(lab.length>1?.5:.42);
-  const x=Math.min(W-R-2,Math.max(R+2,(e[0]+.42)*cs)),y=Math.min(W-R-4,Math.max(R+4,(e[1]-.48)*cs))-(Math.sin(t/300+j)+1)*1.5;
+ marks.forEach(m=>{const o=m.from<0?baseXY(m.c,m.i):cellXY(m.c,m.from),lab=m.sum?String(S.opt.sale):m.bonus?'+'+m.bonus:String(m.n),R=cs*(m.from<0?.6:.42);
+  ctx.fillStyle='#0b5f2b';ctx.beginPath();ctx.arc(o[0]*cs,o[1]*cs+2,R,0,7);ctx.fill();ctx.fillStyle='#19b85a';ctx.beginPath();ctx.arc(o[0]*cs,o[1]*cs,R,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle='#fff';ctx.font='800 '+(R*(lab.length>1?1:1.35))+'px "Baloo 2",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(lab,o[0]*cs,o[1]*cs+R*.06)});
+ const seenD={};
+ marks.forEach((m,j)=>{const e=cellXY(m.c,m.to,m.i),dk=e.join(),off=(seenD[dk]=(seenD[dk]||0)+1)-1,lab=m.sum?String(S.opt.sale):m.bonus?'+'+m.bonus:String(m.n),R=cs*(lab.length>1?.5:.42);
+  const x=Math.min(W-R-2,Math.max(R+2,(e[0]+.42-off*.85)*cs)),y=Math.min(W-R-4,Math.max(R+4,(e[1]-.48)*cs))-(Math.sin(t/300+j)+1)*1.5;
   ctx.fillStyle='#0b5f2b';ctx.beginPath();ctx.arc(x,y+2,R,0,7);ctx.fill();ctx.fillStyle='#19b85a';ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
   ctx.fillStyle='#fff';ctx.font='800 '+(cs*(lab.length>1?.42:.55))+'px "Baloo 2",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(lab,x,y+cs*.03)});
  if(anim&&anim.pts.length>1){const a=anim,el=Math.max(0,t-a.t0),seg=a.pts.length-1,k=Math.min(seg-1,Math.floor(el/a.dur)),f=Math.min(1,(el-k*a.dur)/a.dur),e=f<.5?2*f*f:1-((-2*f+2)**2)/2;
