@@ -127,7 +127,7 @@ details.panel summary{cursor:pointer;font-weight:700;min-height:32px}
 <div class="opt"><span>Estilo de juego</span><select id="o-style"><option value="agresivo">Agresivo</option><option value="equilibrado">Equilibrado</option></select></div>
 <div class="opt"><label for="o-barrier">Si sacas par y tienes bloqueo, es obligatorio abrirlo</label><input type="checkbox" id="o-barrier"></div>
 <div class="opt"><label for="o-seven">Con 1 dado, el 6 cuenta 7 si no tienes fichas en casa</label><input type="checkbox" id="o-seven"></div>
-<p class="help">Cómo decide: prueba todas tus jugadas posibles y, para cada una, simula los 36 tiros posibles de tu rival y su mejor respuesta. Se queda con la jugada que te deja mejor en promedio.</p>
+<p class="help">Cómo decide: prueba todas tus jugadas posibles y, para cada una, simula los 36 tiros posibles de tu rival y su mejor respuesta. Con las 4 mejores piensa un turno más: tu siguiente tiro después del rival. Se queda con la jugada que te deja mejor en promedio.</p>
 </details>
 </main>
 
@@ -240,20 +240,31 @@ function expect(st,me){const o=nextOpp(st,me);if(o<0)return evalS(st,me);let tot
   tot+=p*w}
  return tot}
 
+function deep(st,me,t0){const o=nextOpp(st,me);if(o<0)return evalS(st,me);let tot=0;
+ const dl=S.mode===1?[1,2,3,4,5,6].map(n=>[[n],1/6]):COMBOS;
+ for(const[d,p]of dl){const rs=genPlans(st,o,d);let nxt=st;
+  if(rs.length){let w=Infinity;for(const r of rs){const v=evalS(r.st,me);if(v<w){w=v;nxt=r.st}}}
+  let my=0;for(const[d2,p2]of dl){let b=-Infinity;for(const m of genPlans(nxt,me,d2)){const v=evalS(m.st,me);if(v>b)b=v}if(b===-Infinity)b=evalS(nxt,me);my+=p2*b}
+  tot+=p*my;if(performance.now()-t0>4000)return null}
+ return tot}
 /* ---------- calcular y mover solo ---------- */
 function compute(){
  const need=S.mode===1?S.d[0]==null:(S.d[0]==null||S.d[1]==null);
  if(!S.act[S.me]||need||busy)return;
  HIT=hitTable();PS=saleProb();
  const d=S.mode===1?[S.d[0]]:[S.d[0],S.d[1]],dbl=S.mode===2&&d[0]===d[1];
- banner('Calculando…','La IA está probando tus jugadas contra cada tiro del rival','');busy=true;
- setTimeout(()=>{const st={pos:S.pos,act:S.act},me=S.me,ag=S.opt.style==='agresivo',by={};
+ banner('Calculando…','Probando tus jugadas contra cada tiro del rival y tu siguiente turno','');busy=true;
+ setTimeout(()=>{const T0=performance.now(),st={pos:S.pos,act:S.act},me=S.me,ag=S.opt.style==='agresivo',by={};
   for(const p of genPlans(st,me,d)){const sig=p.st.pos.map(a=>a.slice().sort((x,y)=>x-y).join(',')).join('|');if(!by[sig])by[sig]=p}
   const arr=Object.values(by);
   for(const p of arr){const caps=p.seq.filter(m=>m.cap&&m.c===me).length;p.v=expect(p.st,me)+(ag?caps*25:0);p.now=evalS(p.st,me)}
-  arr.sort((x,y)=>y.v-x.v);busy=false;S.d=[null,null];ui();
+  arr.sort((x,y)=>y.v-x.v);
+  let depth=1;const t0=performance.now(),cand=arr.slice(0,4);
+  if(cand.length>1){const res=[];for(const p of cand){const v=deep(p.st,me,t0);if(v==null)break;const caps=p.seq.filter(m=>m.cap&&m.c===me).length;res.push(v+(ag?caps*25:0))}
+   if(res.length===cand.length){cand.forEach((p,j)=>p.v=res[j]);cand.sort((x,y)=>y.v-x.v);arr.splice(0,cand.length,...cand);depth=2}}
+  window.__calc=performance.now()-T0;busy=false;S.d=[null,null];ui();
   if(!arr.length){last=null;render();banner('Sin movimiento','No puedes mover ninguna ficha','Con ese tiro no se puede mover nada. Pasa el turno.'+(dbl?' Sacaste par: vuelve a tirar.':''));return}
-  last={prev:S.pos.map(a=>a.slice()),plans:arr.slice(0,3),k:0,dbl,n:arr.length,d};
+  last={prev:S.pos.map(a=>a.slice()),plans:arr.slice(0,3),k:0,dbl,n:arr.length,d,depth};
   autoPlay(0)},40)}
 
 const baseXY=(c,i)=>{const[r0,c0]=BASEO[c];return[c0+4+((i&1)?1.55:-1.55),r0+4+((i&2)?1.55:-1.55)]};
@@ -263,7 +274,7 @@ function nextAnim(){if(!queue.length){anim=null;const d=onDone;onDone=null;d&&d(
 function burst(x,y,col,n=22){for(let k=0;k<n;k++){const a=Math.random()*6.28,v=.04+Math.random()*.09;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-.05,life:1,col})}}
 function moveAnims(m,before){const pts=[];
  if(m.from<0)pts.push(baseXY(m.c,m.i),cellXY(m.c,0));else for(let s=m.from;s<=m.to;s++)pts.push(cellXY(m.c,s));
- const l=[{c:m.c,i:m.i,pts,dur:m.from<0?420:190,lift:m.from<0?1.2:.5,before,after(){S.pos[m.c][m.i]=m.to;const e=pts[pts.length-1];
+ const l=[{c:m.c,i:m.i,pts,dur:m.from<0?420:Math.max(55,Math.min(190,1300/(pts.length-1))),lift:m.from<0?1.2:.5,before,after(){S.pos[m.c][m.i]=m.to;const e=pts[pts.length-1];
   if(m.cap)burst(e[0],e[1],COL[m.cap.c].c,30);if(m.to===71)burst(e[0],e[1],'#ffd24a',40);if(m.from<0)burst(e[0],e[1],COL[m.c].l,14)}}];
  if(m.cap){const cp=m.cap;l.push({c:cp.c,i:cp.i,pts:[],dur:520,lift:2.2,before(){this.pts=[cellXY(cp.c,S.pos[cp.c][cp.i],cp.i),baseXY(cp.c,cp.i)]},after(){S.pos[cp.c][cp.i]=-1}})}
  return l}
@@ -273,7 +284,7 @@ function autoPlay(k){const p=last.plans[k];last.k=k;snap();S.pos=last.prev.map(a
  render();$('#frame').scrollIntoView({behavior:'smooth',block:'end'});
  runQueue(list,()=>{busy=false;S.pos=p.st.pos.map(a=>a.slice());hl=p.seq.filter(m=>m.c===S.me).map(m=>m.i);save();showDone();render()})}
 function showDone(){const p=last.plans[last.k];
- banner('Revisé '+last.n+' jugadas contra los '+(S.mode===1?6:36)+' tiros de tu rival','Haz esto en tu juego:',
+ banner('Revisé '+last.n+' jugadas'+(last.depth>1?' y pensé 2 turnos adelante':' contra los '+(S.mode===1?6:36)+' tiros de tu rival'),'Haz esto en tu juego:',
   '<ol>'+p.seq.map(m=>'<li>'+desc(m)+'</li>').join('')+'</ol>'+(last.dbl?'<b>Sacaste par: vuelve a tirar.</b> ':'')+'Luego mueve aquí lo que haga tu rival.')}
 function banner(k,t,s){const el=$('#guide');el.classList.add('on');$('#gk').textContent=k;$('#gt').innerHTML=t;$('#gs').innerHTML=s;$('#gd').innerHTML=''}
 $('#gx').addEventListener('click',()=>$('#guide').classList.remove('on'));
