@@ -52,6 +52,15 @@ canvas{display:block;margin:0 auto;border-radius:10px;touch-action:manipulation;
 #gd{display:flex;gap:5px;margin-top:6px}#gd i{height:6px;flex:1;border-radius:3px;background:#3d1d0030}#gd i.ok{background:#3d1d00}
 </style>
 <div id="guide" aria-live="polite"><div class="top"><span id="gk"></span><button id="gx">Ocultar</button></div><p id="gt"></p><p id="gs"></p><div id="gd"></div></div>
+<style>
+#wp{display:flex;align-items:center;gap:10px;margin:0 0 10px;background:#00000038;border:2px solid #ffffff1c;border-radius:16px;padding:8px 12px}
+#wp .t{font-size:13px;line-height:1.2;color:var(--mute);width:70px;flex:none}
+#wp .bar{flex:1;height:16px;border-radius:8px;background:#e3493b;overflow:hidden;box-shadow:inset 0 2px 4px #0006}
+#wp .bar i{display:block;height:100%;width:50%;background:#f4c430;transition:width .5s ease;box-shadow:inset 0 -3px 0 #0003}
+#wpn{font-size:26px;font-weight:800;min-width:66px;text-align:right;line-height:1}
+#wps{font-size:12px;color:var(--mute);display:block;text-align:right}
+</style>
+<div id="wp"><span class="t">Probabilidad de ganar</span><div class="bar"><i id="wpb"></i></div><div><span id="wpn">–</span><span id="wps"></span></div></div>
 <div id="frame"><canvas id="cv"></canvas><div id="toast"></div></div>
 
 <style>
@@ -124,10 +133,10 @@ details.panel summary{cursor:pointer;font-weight:700;min-height:32px}
 <div class="opt"><span>Casillas extra por llegar a la meta</span><select id="o-meta"><option>10</option><option value="0">Ninguna</option></select></div>
 <div class="opt"><label for="o-forced">Sacar ficha es obligatorio si se puede</label><input type="checkbox" id="o-forced"></div>
 <div class="opt"><label for="o-sum">Con 2 dados, también se sale si la suma da el número de salida</label><input type="checkbox" id="o-sum"></div>
-<div class="opt"><span>Estilo de juego</span><select id="o-style"><option value="agresivo">Agresivo</option><option value="equilibrado">Equilibrado</option></select></div>
+<div class="opt"><span>Estilo de juego</span><select id="o-style"><option value="agresivo">Inteligente agresivo</option><option value="equilibrado">Equilibrado</option></select></div>
 <div class="opt"><label for="o-barrier">Si sacas par y tienes bloqueo, es obligatorio abrirlo</label><input type="checkbox" id="o-barrier"></div>
 <div class="opt"><label for="o-seven">Con 1 dado, el 6 cuenta 7 si no tienes fichas en casa</label><input type="checkbox" id="o-seven"></div>
-<p class="help">Cómo decide: prueba todas tus jugadas posibles y, para cada una, simula los 36 tiros posibles de tu rival y su mejor respuesta. Con las 4 mejores piensa un turno más: tu siguiente tiro después del rival. Se queda con la jugada que te deja mejor en promedio.</p>
+<p class="help">Cómo decide: prueba todas tus jugadas posibles y, para cada una, simula los 36 tiros posibles de tu rival y su mejor respuesta. Con las 4 mejores piensa un turno más, y con las 3 finalistas juega cientos de partidas simuladas hasta el final. Elige la que más veces gana.</p>
 </details>
 </main>
 
@@ -227,7 +236,7 @@ function attack(st,me,o,t){const Lo=(SAL[o]+t)%68;if(SAFE.has(Lo)&&Lo!==SAL[me])
 const val=s=>s<0?0:s<=63?12+s:s<=70?85+(s-64)*2:110;
 function evalS(st,me){let sc=0;const cnt={},ag=S.opt.style==='agresivo';
  for(let c=0;c<4;c++){if(!st.act[c])continue;for(const s of st.pos[c]){const v=val(s);
-  if(c===me){sc+=v+(s>=0?6:0);if(s>=0&&s<=63){sc-=risk(st,me,s)*(ag?v*.6+8:v+15);const k=key(c,s);cnt[k]=(cnt[k]||0)+1}}
+  if(c===me){sc+=v+(s>=0?6:0);if(s>=0&&s<=63){sc-=risk(st,me,s)*(ag?v+12:v+15);const k=key(c,s);cnt[k]=(cnt[k]||0)+1}}
   else{sc-=(ag?.9:.55)*v;if(ag&&s>=0&&s<=63)sc+=attack(st,me,c,s)*(v+20)*.35}}}
  for(const k in cnt)if(cnt[k]>=2)sc+=4;
  return sc}
@@ -247,13 +256,30 @@ function deep(st,me,t0){const o=nextOpp(st,me);if(o<0)return evalS(st,me);let to
   let my=0;for(const[d2,p2]of dl){let b=-Infinity;for(const m of genPlans(nxt,me,d2)){const v=evalS(m.st,me);if(v>b)b=v}if(b===-Infinity)b=evalS(nxt,me);my+=p2*b}
   tot+=p*my;if(performance.now()-t0>4000)return null}
  return tot}
+/* ---------- probabilidad de ganar (simulación) ---------- */
+let simTok=0;
+const roll=()=>S.mode===1?[1+(Math.random()*6|0)]:[1+(Math.random()*6|0),1+(Math.random()*6|0)];
+function simGame(st0,turn){let st={pos:st0.pos.map(a=>a.slice()),act:st0.act},dbl=0;
+ for(let k=0;k<500;k++){const d=roll(),ps=genPlans(st,turn,d);
+  if(ps.length){let b=ps[0],bv=-Infinity;for(const p of ps){const v=evalS(p.st,turn);if(v>bv){bv=v;b=p}}st=b.st;if(st.pos[turn].every(x=>x===71))return turn}
+  if(d.length===2&&d[0]===d[1]&&++dbl<3)continue;dbl=0;turn=nextOpp(st,turn)}
+ return -1}
+function startSim(turn){const tok=++simTok,me=S.me,st0={pos:S.pos.map(a=>a.slice()),act:S.act.slice()},N=240;let w=0,n=0;
+ const o=nextOpp(st0,me);$('#wpb').style.background=COL[me].c;$('#wp .bar').style.background=o>=0?COL[o].c:'#555';
+ if(st0.pos[me].every(x=>x===71)){showWP(1,1,1);return}
+ HIT=hitTable();PS=saleProb();$('#wps').textContent='calculando…';
+ const chunk=()=>{if(tok!==simTok||busy){if(tok===simTok)setTimeout(chunk,200);return}const t0=performance.now();
+  while(n<N&&performance.now()-t0<14){if(simGame(st0,turn)===me)w++;n++}
+  showWP(w/n,n,N);if(n<N)setTimeout(chunk,0)};
+ setTimeout(chunk,60)}
+function showWP(p,n,N){$('#wpb').style.width=(p*100).toFixed(1)+'%';$('#wpn').textContent=Math.round(p*100)+'%';$('#wps').textContent=n<N?'simulando '+n+'/'+N:N+' partidas simuladas'}
 /* ---------- calcular y mover solo ---------- */
 function compute(){
  const need=S.mode===1?S.d[0]==null:(S.d[0]==null||S.d[1]==null);
  if(!S.act[S.me]||need||busy)return;
  HIT=hitTable();PS=saleProb();
  const d=S.mode===1?[S.d[0]]:[S.d[0],S.d[1]],dbl=S.mode===2&&d[0]===d[1];
- banner('Calculando…','Probando tus jugadas contra cada tiro del rival y tu siguiente turno','');busy=true;
+ banner('Calculando…','Probando tus jugadas y simulando partidas completas','');busy=true;
  setTimeout(()=>{const T0=performance.now(),st={pos:S.pos,act:S.act},me=S.me,ag=S.opt.style==='agresivo',by={};
   for(const p of genPlans(st,me,d)){const sig=p.st.pos.map(a=>a.slice().sort((x,y)=>x-y).join(',')).join('|');if(!by[sig])by[sig]=p}
   const arr=Object.values(by);
@@ -262,9 +288,13 @@ function compute(){
   let depth=1;const t0=performance.now(),cand=arr.slice(0,4);
   if(cand.length>1){const res=[];for(const p of cand){const v=deep(p.st,me,t0);if(v==null)break;const caps=p.seq.filter(m=>m.cap&&m.c===me).length;res.push(v+(ag?caps*25:0))}
    if(res.length===cand.length){cand.forEach((p,j)=>p.v=res[j]);cand.sort((x,y)=>y.v-x.v);arr.splice(0,cand.length,...cand);depth=2}}
+  const cands=arr.slice(0,3),tA=dbl?me:nextOpp(st,me);let sims=0;
+  if(cands.length>1&&tA>=0){const w=cands.map(()=>0),t1=performance.now();
+   while(performance.now()-t1<2600&&sims<160){cands.forEach((p,j)=>{if(simGame(p.st,tA)===me)w[j]++});sims++}
+   if(sims>=30){cands.forEach((p,j)=>{p.wr=w[j]/sims;p.sc=p.wr+(j===0?.02:0)});cands.sort((a,b)=>b.sc-a.sc);arr.splice(0,cands.length,...cands)}}
   window.__calc=performance.now()-T0;busy=false;S.d=[null,null];ui();
   if(!arr.length){last=null;render();banner('Sin movimiento','No puedes mover ninguna ficha','Con ese tiro no se puede mover nada. Pasa el turno.'+(dbl?' Sacaste par: vuelve a tirar.':''));return}
-  last={prev:S.pos.map(a=>a.slice()),plans:arr.slice(0,3),k:0,dbl,n:arr.length,d,depth};
+  last={prev:S.pos.map(a=>a.slice()),plans:arr.slice(0,3),k:0,dbl,n:arr.length,d,depth,sims};
   autoPlay(0)},40)}
 
 const baseXY=(c,i)=>{const[r0,c0]=BASEO[c];return[c0+4+((i&1)?1.55:-1.55),r0+4+((i&2)?1.55:-1.55)]};
@@ -282,9 +312,9 @@ function autoPlay(k){const p=last.plans[k];last.k=k;snap();S.pos=last.prev.map(a
  const N=p.seq.length,list=[];
  p.seq.forEach((m,j)=>list.push(...moveAnims(m,()=>banner('Moviendo · paso '+(j+1)+' de '+N,desc(m),''))));
  render();$('#frame').scrollIntoView({behavior:'smooth',block:'end'});
- runQueue(list,()=>{busy=false;S.pos=p.st.pos.map(a=>a.slice());hl=p.seq.filter(m=>m.c===S.me).map(m=>m.i);save();showDone();render()})}
+ runQueue(list,()=>{busy=false;S.pos=p.st.pos.map(a=>a.slice());hl=p.seq.filter(m=>m.c===S.me).map(m=>m.i);save();showDone();render();startSim(last.dbl?S.me:nextOpp(S,S.me))})}
 function showDone(){const p=last.plans[last.k];
- banner('Revisé '+last.n+' jugadas'+(last.depth>1?' y pensé 2 turnos adelante':' contra los '+(S.mode===1?6:36)+' tiros de tu rival'),'Haz esto en tu juego:',
+ banner('Revisé '+last.n+' jugadas'+(last.sims?' y simulé '+last.sims+' partidas con cada una de las mejores':last.depth>1?' y pensé 2 turnos adelante':''),'Haz esto en tu juego:',
   '<ol>'+p.seq.map(m=>'<li>'+desc(m)+'</li>').join('')+'</ol>'+(last.dbl?'<b>Sacaste par: vuelve a tirar.</b> ':'')+'Luego mueve aquí lo que haga tu rival.')}
 function banner(k,t,s){const el=$('#guide');el.classList.add('on');$('#gk').textContent=k;$('#gt').innerHTML=t;$('#gs').innerHTML=s;$('#gd').innerHTML=''}
 $('#gx').addEventListener('click',()=>$('#guide').classList.remove('on'));
@@ -300,7 +330,8 @@ function render(){const r=$('#res');
  r.innerHTML=last.plans.map((p,k)=>{let mx=0,dang=0;
   for(const s of p.st.pos[me]){const x=risk(p.st,me,s);if(x>mx)mx=x;if(x>.15)dang++}
   const caps=p.seq.filter(m=>m.cap).length;
-  const tags=[k===0?'<span class="tag y">★ La mejor</span>':'<span class="tag">Opción '+(k+1)+' · '+Math.round(top-p.v)+' pts menos</span>'];
+  const tags=[k===0?'<span class="tag y">★ La mejor</span>':'<span class="tag">Opción '+(k+1)+'</span>'];
+  if(p.wr!=null)tags.push('<span class="tag y">'+Math.round(Math.min(1,p.wr)*100)+'% de ganar</span>');
   if(caps)tags.push('<span class="tag g">Comes '+caps+'</span>');
   tags.push(mx>.15?'<span class="tag r">'+dang+' en peligro · '+Math.round(mx*100)+'%</span>':'<span class="tag g">Quedas seguro</span>');
   return '<div class="plan'+(k?'':' best')+(k===last.k?' sh':'')+'"><div>'+tags.join('')+'</div><ol>'+p.seq.map(m=>'<li>'+desc(m)+'</li>').join('')+'</ol>'+(k===last.k?'<span class="tag y">Esta es la que moví</span>':'<button class="gold ap" data-k="'+k+'">Mejor mueve esta</button>')+'</div>'}).join('')}
@@ -393,7 +424,7 @@ function place(p,st){const{c,i}=p,from=S.pos[c][i];
  else snap();
  last=null;hl=[];$('#guide').classList.remove('on');render();
  busy=true;S.pos[c][i]=from;
- runQueue([{c,i,pts:[cellXY(c,from,i),cellXY(c,st,i)],dur:300,lift:.9,after(){S.pos[c][i]=st}}],()=>{busy=false;save();toast(c===S.me?'Ficha acomodada.':'Listo. Cuando tires, elige tus dados.')})}
+ runQueue([{c,i,pts:[cellXY(c,from,i),cellXY(c,st,i)],dur:300,lift:.9,after(){S.pos[c][i]=st}}],()=>{busy=false;save();startSim(S.me);toast(c===S.me?'Ficha acomodada.':'Listo. Cuando tires, elige tus dados.')})}
 cv.addEventListener('click',e=>{if(busy)return;const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
  const hit=items.map(it=>({it,d:Math.hypot(it.x-x,it.y-y)})).filter(o=>o.d<=Math.max(o.it.r,cs*.55)).sort((p,q)=>p.d-q.d)[0];
  const r=Math.floor(y/cs),c=Math.floor(x/cs);
@@ -415,9 +446,9 @@ function ui(){
  $('#d1').style.display=$('#l2').style.display=S.mode===2?'':'none';$('#l1').textContent=S.mode===2?'Dado 1':'Dado';
  const O=S.opt;$('#o-sale').value=O.sale;$('#o-cap').value=O.cap;$('#o-meta').value=O.meta;$('#o-forced').checked=O.forced;$('#o-seven').checked=O.seven;$('#o-sum').checked=O.sum;$('#o-style').value=O.style;$('#o-barrier').checked=O.barrier;
  if(cs)buildBg()}
-$('#me').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;S.me=+b.dataset.k;S.act[S.me]=1;last=null;hl=[];save();ui();render()});
+$('#me').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;S.me=+b.dataset.k;S.act[S.me]=1;last=null;hl=[];save();ui();render();startSim(S.me)});
 $('#act').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;const k=+b.dataset.k;
- if(S.act[k]&&S.act.filter(Boolean).length<=2){toast('Tiene que haber al menos 2 jugadores.');return}S.act[k]=S.act[k]?0:1;save();ui()});
+ if(S.act[k]&&S.act.filter(Boolean).length<=2){toast('Tiene que haber al menos 2 jugadores.');return}S.act[k]=S.act[k]?0:1;save();ui();startSim(S.me)});
 $('#mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;S.mode=+b.dataset.m;S.d=[null,null];save();ui()});
 [0,1].forEach(j=>$('#d'+j).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;const n=+b.dataset.n;S.d[j]=S.d[j]===n?null:n;ui();
  const nb=$('#d'+j).querySelector('[data-n="'+n+'"]');if(nb&&S.d[j]===n)nb.classList.add('roll');
@@ -425,12 +456,12 @@ $('#mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 const opt=(id,k,f)=>$(id).addEventListener('change',e=>{S.opt[k]=f(e.target);save()});
 opt('#o-sale','sale',t=>+t.value);opt('#o-cap','cap',t=>+t.value);opt('#o-meta','meta',t=>+t.value);opt('#o-style','style',t=>t.value);
 opt('#o-forced','forced',t=>t.checked);opt('#o-seven','seven',t=>t.checked);opt('#o-sum','sum',t=>t.checked);opt('#o-barrier','barrier',t=>t.checked);
-$('#undo').addEventListener('click',()=>{if(busy)return;const h=hist.pop();if(!h){toast('No hay nada que deshacer.');return}S.pos=JSON.parse(h);last=null;hl=[];$('#guide').classList.remove('on');save();render();toast('Deshecho.')});
+$('#undo').addEventListener('click',()=>{if(busy)return;const h=hist.pop();if(!h){toast('No hay nada que deshacer.');return}S.pos=JSON.parse(h);last=null;hl=[];$('#guide').classList.remove('on');save();render();startSim(S.me);toast('Deshecho.')});
 let armed=false;$('#reset').addEventListener('click',e=>{if(busy)return;if(!armed){armed=true;e.target.textContent='Toca otra vez para borrar';setTimeout(()=>{armed=false;e.target.textContent='Nueva partida'},2500);return}
- snap();S.pos=JSON.parse(JSON.stringify(DEF.pos));S.d=[null,null];last=null;hl=[];armed=false;e.target.textContent='Nueva partida';$('#guide').classList.remove('on');save();ui();render();toast('Todas las fichas a casa.')});
+ snap();S.pos=JSON.parse(JSON.stringify(DEF.pos));S.d=[null,null];last=null;hl=[];armed=false;e.target.textContent='Nueva partida';$('#guide').classList.remove('on');save();ui();render();startSim(S.me);toast('Todas las fichas a casa.')});
 const ro=new ResizeObserver(size);ro.observe($('#frame'));
 document.fonts&&document.fonts.ready.then(()=>cs&&buildBg());
-ui();render();
+ui();render();startSim(S.me);
 }
 </script>
 </body>
