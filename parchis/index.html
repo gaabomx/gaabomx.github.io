@@ -136,7 +136,7 @@ details.panel summary{cursor:pointer;font-weight:700;min-height:32px}
 <div class="opt"><span>Estilo de juego</span><select id="o-style"><option value="agresivo">Inteligente agresivo</option><option value="equilibrado">Equilibrado</option></select></div>
 <div class="opt"><label for="o-barrier">Si sacas par y tienes bloqueo, es obligatorio abrirlo</label><input type="checkbox" id="o-barrier"></div>
 <div class="opt"><label for="o-seven">Con 1 dado, el 6 cuenta 7 si no tienes fichas en casa</label><input type="checkbox" id="o-seven"></div>
-<p class="help">Cómo decide: prueba todas tus jugadas posibles y, para cada una, simula los 36 tiros posibles de tu rival y su mejor respuesta. Con las 4 mejores piensa un turno más, y con las 3 finalistas juega cientos de partidas simuladas hasta el final. Elige la que más veces gana.</p>
+<p class="help">Cómo decide: prueba todas tus jugadas posibles y, para cada una, simula los 36 tiros posibles de tu rival y su mejor respuesta. Con las 4 mejores piensa un turno más, y con las 4 finalistas juega cientos de partidas simuladas hasta el final. Elige la que más veces gana.</p>
 </details>
 </main>
 
@@ -236,7 +236,7 @@ function attack(st,me,o,t){const Lo=(SAL[o]+t)%68;if(SAFE.has(Lo)&&Lo!==SAL[me])
 const val=s=>s<0?0:s<=63?12+s:s<=70?85+(s-64)*2:110;
 function evalS(st,me){let sc=0;const cnt={},ag=S.opt.style==='agresivo';
  for(let c=0;c<4;c++){if(!st.act[c])continue;for(const s of st.pos[c]){const v=val(s);
-  if(c===me){sc+=v+(s>=0?6:0);if(s>=0&&s<=63){sc-=risk(st,me,s)*(ag?v+12:v+15);const k=key(c,s);cnt[k]=(cnt[k]||0)+1}}
+  if(c===me){sc+=v+(s>=0?6:0);if(s>=0&&s<=63){sc-=risk(st,me,s)*(ag?v+30:v+35);const k=key(c,s);cnt[k]=(cnt[k]||0)+1}}
   else{sc-=(ag?.9:.55)*v;if(ag&&s>=0&&s<=63)sc+=attack(st,me,c,s)*(v+20)*.35}}}
  for(const k in cnt)if(cnt[k]>=2)sc+=4;
  return sc}
@@ -288,9 +288,9 @@ function compute(){
   let depth=1;const t0=performance.now(),cand=arr.slice(0,4);
   if(cand.length>1){const res=[];for(const p of cand){const v=deep(p.st,me,t0);if(v==null)break;const caps=p.seq.filter(m=>m.cap&&m.c===me).length;res.push(v+(ag?caps*25:0))}
    if(res.length===cand.length){cand.forEach((p,j)=>p.v=res[j]);cand.sort((x,y)=>y.v-x.v);arr.splice(0,cand.length,...cand);depth=2}}
-  const cands=arr.slice(0,3),tA=dbl?me:nextOpp(st,me);let sims=0;
+  const cands=arr.slice(0,4),tA=dbl?me:nextOpp(st,me);let sims=0;
   if(cands.length>1&&tA>=0){const w=cands.map(()=>0),t1=performance.now();
-   while(performance.now()-t1<2600&&sims<160){cands.forEach((p,j)=>{if(simGame(p.st,tA)===me)w[j]++});sims++}
+   while(performance.now()-t1<3400&&sims<200){cands.forEach((p,j)=>{if(simGame(p.st,tA)===me)w[j]++});sims++}
    if(sims>=30){cands.forEach((p,j)=>{p.wr=w[j]/sims;p.sc=p.wr+(j===0?.02:0)});cands.sort((a,b)=>b.sc-a.sc);arr.splice(0,cands.length,...cands)}}
   window.__calc=performance.now()-T0;busy=false;S.d=[null,null];ui();
   if(!arr.length){last=null;render();banner('Sin movimiento','No puedes mover ninguna ficha','Con ese tiro no se puede mover nada. Pasa el turno.'+(dbl?' Sacaste par: vuelve a tirar.':''));return}
@@ -418,8 +418,8 @@ function targetAt(r,c,col){
  if(r>=8&&r<=10&&c>=8&&c<=10)return 71;return null}
 function place(p,st){const{c,i}=p,from=S.pos[c][i];
  if(st>=0&&st<=63){const k=key(c,st),o=occ(S,k,c,i);
-  if(o.length>=2){toast('Ya hay 2 fichas en esa casilla.');return}
-  snap();if(o.length===1&&o[0].c!==c&&!SAFE.has(+k.slice(1))){const v=o[0];toast('¡'+COL[c].n+' se come a '+COL[v.c].n+'!');
+  if(o.length>=2&&!(from<0&&st===0&&o.some(x=>x.c!==c))){toast('Ya hay 2 fichas en esa casilla.');return}
+  snap();const opp=o.find(x=>x.c!==c);if(opp&&((o.length===1&&!SAFE.has(+k.slice(1)))||(from<0&&st===0))){const v=opp;toast(v.c===S.me?'Te comieron la ficha '+(v.i+1)+': regresa a tu casa.':'¡'+COL[c].n+' se come a '+COL[v.c].n+'!');
    const e=cellXY(c,st);S.pos[v.c][v.i]=-1;burst(e[0],e[1],COL[v.c].c,26)}}
  else snap();
  last=null;hl=[];$('#guide').classList.remove('on');render();
