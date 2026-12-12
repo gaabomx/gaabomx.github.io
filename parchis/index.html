@@ -35,12 +35,23 @@ h1{font-size:34px;line-height:1.05;margin:0;font-weight:800;background:linear-gr
 #frame{position:relative;padding:10px;border-radius:22px;background:linear-gradient(160deg,#f0b77a,#c27b40 55%,#9b5a2a);box-shadow:inset 0 2px 0 #ffd9a8,inset 0 -3px 0 #6e3a14,0 14px 30px #0008}
 #frame::before{content:"";position:absolute;inset:6px;border-radius:17px;box-shadow:inset 0 0 0 3px #7a4519}
 canvas{display:block;margin:0 auto;border-radius:10px;touch-action:manipulation;position:relative}
-#toast{position:absolute;left:50%;bottom:18px;transform:translate(-50%,10px);opacity:0;background:#1d0826e6;border:2px solid var(--gold);color:#fff;border-radius:999px;padding:4px 16px;font-size:14px;font-weight:700;max-width:90%;text-align:center;transition:.25s;pointer-events:none}
+#toast{position:absolute;left:50%;top:16px;transform:translate(-50%,-10px);opacity:0;background:#1d0826e6;border:2px solid var(--gold);color:#fff;border-radius:999px;padding:4px 16px;font-size:14px;font-weight:700;max-width:90%;text-align:center;transition:.25s;pointer-events:none}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <header><div class="logo" aria-hidden="true"><b><i></i><i></i><i></i><i></i></b></div>
 <div><h1>Asistente de Parchís</h1><p class="sub">Te marco qué ficha picarle en cada tiro.</p></div></header>
 <div class="steps"><span><b>1</b>Toca una ficha y luego su casilla</span><span><b>2</b>Elige tus dados</span><span><b>3</b>Haz la jugada marcada</span></div>
+<style>
+#guide{display:none;margin:0 0 10px;border-radius:18px;padding:10px 14px;background:linear-gradient(#ffe27a,var(--gold) 50%,var(--gold2));color:#3d1d00;box-shadow:0 0 0 3px #fff,0 0 24px #ffd24a99;animation:glow 1.4s ease-in-out infinite;position:sticky;top:6px;z-index:5}
+#guide.on{display:block}
+@keyframes glow{50%{box-shadow:0 0 0 3px #fff,0 0 40px #ffd24a}}
+#guide .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:700;opacity:.8}
+#guide .top button{background:#3d1d0022;min-height:32px;padding:0 10px;font-size:13px}
+#gt{font-size:23px;line-height:1.15;font-weight:800;margin:2px 0 0}
+#gs{font-size:15px;line-height:1.3;margin:2px 0 0}
+#gd{display:flex;gap:5px;margin-top:6px}#gd i{height:6px;flex:1;border-radius:3px;background:#3d1d0030}#gd i.ok{background:#3d1d00}
+</style>
+<div id="guide" aria-live="polite"><div class="top"><span id="gk"></span><button id="gx">Salir de la guía</button></div><p id="gt"></p><p id="gs"></p><div id="gd"></div></div>
 <div id="frame"><canvas id="cv"></canvas><div id="toast"></div></div>
 
 <style>
@@ -213,10 +224,10 @@ function compute(){HIT=hitTable();PS=saleProb();plansList=[];showK=0;
  const by={};
  for(const p of out){p.v=evalS(p.st,me);const sig=p.st.pos.map(a=>a.slice().sort((x,y)=>x-y).join(',')).join('|');if(!by[sig]||by[sig].v<p.v)by[sig]=p}
  plansList=Object.values(by).sort((x,y)=>y.v-x.v).slice(0,3);
- render()}
+ if(plansList.length)startGuide(0);else{G=null;guideUI();render()}}
 
-const where=(c,s)=>s<0?'casa':s<=63?'la '+((SAL[c]+s)%68+1):s<=70?'el pasillo ('+(s-63)+' de 7)':'la meta';
-function desc(m){let t=m.from<0?'Saca una ficha de casa':'Ficha de '+where(m.c,m.from)+' a '+where(m.c,m.to);
+const where=(c,s)=>s<0?'tu casa':s<=63?'la casilla '+((SAL[c]+s)%68+1):s<=70?'el pasillo, cuadro '+(s-63):'la meta';
+function desc(m){let t=m.from<0?'Saca la <b>ficha '+(m.i+1)+'</b> de tu casa a '+where(m.c,0):'Mueve la <b>ficha '+(m.i+1)+'</b> de '+where(m.c,m.from)+' a <b>'+where(m.c,m.to)+'</b>';
  t+=' <span class="tag">'+(m.sum?'suma '+S.opt.sale:m.bonus?'+'+m.bonus+' premio':m.n)+'</span>';
  if(m.cap)t+=' <b>¡comes a '+COL[m.cap.c].n+'!</b>';if(m.to===71)t+=' <b>¡a la meta!</b>';return t}
 
@@ -232,12 +243,40 @@ function render(){const r=$('#res');
    const tags=[k===0?'<span class="tag y">★ Mejor jugada</span>':'<span class="tag">Opción '+(k+1)+' · '+Math.round(top-p.v)+' pts menos</span>'];
    if(caps)tags.push('<span class="tag g">Comes '+caps+'</span>');if(met)tags.push('<span class="tag g">Meta</span>');
    tags.push(mx>.15?'<span class="tag r">'+dang+' en peligro · '+Math.round(mx*100)+'%</span>':'<span class="tag g">Quedas seguro</span>');
-   return '<div class="plan'+(k?'':' best')+(k===showK?' sh':'')+'" data-k="'+k+'"><div>'+tags.join('')+'</div><ol>'+p.seq.map(m=>'<li>'+desc(m)+'</li>').join('')+'</ol><button class="gold ap" data-k="'+k+'">Ya la hice ✓</button></div>'}).join('')}
+   return '<div class="plan'+(k?'':' best')+(k===showK?' sh':'')+'" data-k="'+k+'"><div>'+tags.join('')+'</div><ol>'+p.seq.map(m=>'<li>'+desc(m)+'</li>').join('')+'</ol>'+(G&&G.pk===k?'':'<button class="gold ap" data-k="'+k+'">Hacer esta jugada</button>')+'</div>'}).join('')}
 }
 
 $('#res').addEventListener('click',e=>{if(busy)return;const b=e.target.closest('.ap');
- if(b){applyPlan(plansList[+b.dataset.k]);return}
- const c=e.target.closest('.plan');if(c){showK=+c.dataset.k;document.querySelectorAll('.plan').forEach(x=>x.classList.toggle('sh',+x.dataset.k===showK));$('#frame').scrollIntoView({behavior:'smooth',block:'center'})}});
+ if(b){if(G&&G.k>0){toast('Termina primero la jugada que empezaste.');return}startGuide(+b.dataset.k);$('#guide').scrollIntoView({behavior:'smooth',block:'start'})}});
+
+/* ---------- guía paso a paso ---------- */
+let G=null;
+function startGuide(k){const p=plansList[k];if(!p){G=null;guideUI();return}showK=k;G={plan:p,pk:k,k:0,phase:'piece'};sel=null;render();guideUI()}
+function guideUI(){const el=$('#guide');if(!G){el.classList.remove('on');return}el.classList.add('on');
+ const seq=G.plan.seq,m=seq[G.k],N=seq.length,cell=where(m.c,m.to);
+ $('#gk').textContent='Paso '+(G.k+1)+' de '+N+(m.bonus?' · premio +'+m.bonus:m.sum?' · suma de dados':' · usa el '+m.n);
+ if(G.phase==='piece'){$('#gt').textContent='Toca la ficha '+(m.i+1)+' que brilla';$('#gs').textContent=m.from<0?'Está en tu casa. Va a salir a '+where(m.c,0)+'.':'Está en '+where(m.c,m.from)+'. Va a '+cell+'.'}
+ else{$('#gt').textContent='Ahora toca '+cell;$('#gs').textContent=(m.cap?'Ahí te comes al '+COL[m.cap.c].n.toLowerCase()+' y ganas '+S.opt.cap+' casillas. ':'')+(m.to===71?'¡Llegas a la meta! ':'')+'Hazlo igual en tu juego.'}
+ $('#gd').innerHTML=seq.map((_,j)=>'<i'+(j<G.k?' class="ok"':'')+'></i>').join('')}
+$('#gx').addEventListener('click',()=>{if(busy)return;G=null;S.d=[null,null];plansList=[];save();ui();render();guideUI();toast('Guía cerrada. Puedes acomodar fichas libremente.')});
+function guideTap(hit,r,c){const m=G.plan.seq[G.k];
+ if(G.phase==='piece'){
+  if(hit&&hit.it.c===m.c&&S.pos[m.c][hit.it.i]===m.from){G.phase='dest';guideUI();return}
+  toast('Esa no. Toca la ficha '+(m.i+1)+' que brilla.');return}
+ const[dx,dy]=cellXY(m.c,m.to,m.i);let ok=Math.floor(dx)===c&&Math.floor(dy)===r;
+ if(m.to===71&&r>=8&&r<=10&&c>=8&&c<=10)ok=true;
+ if(hit&&hit.it.c===m.c&&hit.it.i===m.i){G.phase='piece';guideUI();return}
+ if(!ok){toast('Ahí no. Toca la casilla que parpadea: '+where(m.c,m.to)+'.');return}
+ stepMove(m)}
+function stepMove(m){busy=true;const list=[],pts=[];snap();
+ if(m.from<0)pts.push(baseXY(m.c,m.i),cellXY(m.c,0));else for(let s=m.from;s<=m.to;s++)pts.push(cellXY(m.c,s));
+ list.push({c:m.c,i:m.i,pts,dur:m.from<0?380:170,lift:m.from<0?1.2:.5,after(){S.pos[m.c][m.i]=m.to;const e=pts[pts.length-1];
+  if(m.cap)burst(e[0],e[1],COL[m.cap.c].c,30);if(m.to===71)burst(e[0],e[1],'#ffd24a',40);if(m.from<0)burst(e[0],e[1],COL[m.c].l,14)}});
+ if(m.cap){const cp=m.cap;list.push({c:cp.c,i:cp.i,pts:[],dur:520,lift:2.2,before(){this.pts=[cellXY(cp.c,S.pos[cp.c][cp.i],cp.i),baseXY(cp.c,cp.i)]},after(){S.pos[cp.c][cp.i]=-1}})}
+ runQueue(list,()=>{busy=false;G.k++;G.phase='piece';
+  if(G.k>=G.plan.seq.length){S.pos=G.plan.st.pos.map(a=>a.slice());G=null;S.d=[null,null];plansList=[];save();ui();render();guideUI();
+   toast('¡Jugada lista! Ahora mueve aquí lo que haga tu rival.');return}
+  save();guideUI();toast('Bien. Sigue el paso '+(G.k+1)+'.')})}
 
 /* ---------- animación de jugadas ---------- */
 const baseXY=(c,i)=>{const[r0,c0]=BASEO[c];return[c0+4+((i&1)?1.55:-1.55),r0+4+((i&2)?1.55:-1.55)]};
@@ -288,12 +327,15 @@ function token(x,y,r,C,lift=0,ring=0){const px=x*cs,py=y*cs-lift*cs;
 
 function frame(t){requestAnimationFrame(frame);if(!cs)return;
  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(bg,0,0);ctx.setTransform(dpr,0,0,dpr,0,0);
- const pulse=(Math.sin(t/260)+1)/2,plan=!busy&&plansList[showK],mv=plan?plan.seq.filter(m=>m.c===S.me):[];
+ const pulse=(Math.sin(t/260)+1)/2,cur=G&&!busy?G.plan.seq[G.k]:null,mv=cur?[cur]:[];
  // camino y destino
- mv.forEach((m,k)=>{const pts=[];if(m.from<0)pts.push(baseXY(m.c,m.i),cellXY(m.c,0));else for(let s=m.from;s<=m.to;s++)pts.push(cellXY(m.c,s));
+ if(cur){ctx.fillStyle='rgba(30,8,40,.28)';ctx.fillRect(0,0,W,W)}
+ mv.forEach(m=>{const k=G.k;const pts=[];if(m.from<0)pts.push(baseXY(m.c,m.i),cellXY(m.c,0));else for(let s=m.from;s<=m.to;s++)pts.push(cellXY(m.c,s));
   for(let j=1;j<pts.length-1;j++){const ph=((t/90-j)%pts.length+pts.length)%pts.length<2?1:.45;ctx.fillStyle='rgba(255,210,74,'+ph+')';ctx.beginPath();ctx.arc(pts[j][0]*cs,pts[j][1]*cs,cs*.14,0,7);ctx.fill()}
-  const e=pts[pts.length-1];ctx.fillStyle='rgba(255,210,74,'+(.35+.35*pulse)+')';rr(ctx,(e[0]-.5)*cs+1,(e[1]-.5)*cs+1,cs-2,cs-2,cs*.2);ctx.fill();
-  ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+  const e=pts[pts.length-1],big=G.phase==='dest',grow=big?pulse*.25:0;
+  ctx.fillStyle='rgba(255,210,74,'+(big?.55+.45*pulse:.3+.2*pulse)+')';rr(ctx,(e[0]-.5-grow)*cs,(e[1]-.5-grow)*cs,cs*(1+2*grow),cs*(1+2*grow),cs*.22);ctx.fill();
+  ctx.strokeStyle='#fff';ctx.lineWidth=big?3:2;ctx.stroke();
+  if(big){ctx.fillStyle='#fff';const ay=(e[1]-1.15-pulse*.25)*cs,ax=e[0]*cs;ctx.beginPath();ctx.moveTo(ax-cs*.32,ay-cs*.3);ctx.lineTo(ax+cs*.32,ay-cs*.3);ctx.lineTo(ax,ay+cs*.2);ctx.closePath();ctx.fill();ctx.strokeStyle='#3d1d00';ctx.lineWidth=1.5;ctx.stroke()}
   const bx2=(e[0]+.38)*cs,by2=(e[1]-.42)*cs-pulse*3;ctx.fillStyle='#4a2300';ctx.beginPath();ctx.arc(bx2,by2+1.5,cs*.3,0,7);ctx.fill();ctx.fillStyle='#ffd24a';ctx.beginPath();ctx.arc(bx2,by2,cs*.3,0,7);ctx.fill();
   ctx.fillStyle='#4a2300';ctx.font='800 '+(cs*.4)+'px "Baloo 2",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(k+1,bx2,by2+1)});
  // fichas
@@ -304,12 +346,17 @@ function frame(t){requestAnimationFrame(frame);if(!cs)return;
  for(const k in groups){const g=groups[k],n=g.l.length;g.l.forEach((p,j)=>{let dx=0,dy=0,r=cs*.4;
   if(n===2){dx=(j?1:-1)*.2;r=cs*.31}else if(n>2){dx=((j&1)?1:-1)*.2;dy=((j&2)?1:-1)*.2;r=cs*.25}
   list.push({c:p.c,i:p.i,x:g.x+dx,y:g.y+dy,r})})}
- const first=mv.length?mv[0]:null;
- for(const it of list){let ring=0;
-  if(first&&it.c===first.c&&it.i===first.i)ring=1+pulse*3;
+ const first=cur,glowing=it=>first&&it.c===first.c&&it.i===first.i;
+ list.sort((a,b)=>glowing(a)-glowing(b));
+ for(const it of list){let ring=0,bob=0;
+  if(glowing(it)){ring=(G.phase==='dest'?3:1)+pulse*4;bob=.1+pulse*.18;
+   const g=ctx.createRadialGradient(it.x*cs,it.y*cs,it.r*.5,it.x*cs,it.y*cs,it.r*2.6);g.addColorStop(0,'rgba(255,220,90,.9)');g.addColorStop(1,'rgba(255,220,90,0)');
+   ctx.fillStyle=g;ctx.beginPath();ctx.arc(it.x*cs,it.y*cs,it.r*2.6,0,7);ctx.fill()}
   if(sel&&sel.c===it.c&&sel.i===it.i)ring=2;
-  const bob=ring&&first&&it.c===first.c&&it.i===first.i?pulse*.12:0;
-  const[px,py]=token(it.x,it.y,it.r,COL[it.c],bob,ring);items.push({c:it.c,i:it.i,x:px,y:py,r:it.r})}
+  ctx.globalAlpha=first&&it.c===S.me&&!glowing(it)?.55:1;
+  const[px,py]=token(it.x,it.y,it.r,COL[it.c],bob,ring);ctx.globalAlpha=1;
+  if(it.c===S.me){ctx.fillStyle='#3d1d00';ctx.font='800 '+(it.r*1.05)+'px "Baloo 2",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(it.i+1,px,py+it.r*.08)}
+  items.push({c:it.c,i:it.i,x:px,y:py,r:it.r})}
  // ficha en movimiento
  if(anim){const a=anim,el=t-a.t0,seg=a.pts.length-1,k=Math.min(seg-1,Math.floor(el/a.dur)),f=Math.min(1,(el-k*a.dur)/a.dur),e=f<.5?2*f*f:1-((-2*f+2)**2)/2;
   const p0=a.pts[k],p1=a.pts[k+1],x=p0[0]+(p1[0]-p0[0])*e,y=p0[1]+(p1[1]-p0[1])*e;
@@ -335,7 +382,9 @@ function place(p,st){const{c,i}=p,from=S.pos[c][i];
  runQueue([{c,i,pts:[cellXY(c,from,i),cellXY(c,st,i)],dur:300,lift:.9,after(){S.pos[c][i]=st}}],()=>{busy=false;save();compute()})}
 cv.addEventListener('click',e=>{if(busy)return;const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
  const hit=items.map(it=>({it,d:Math.hypot(it.x-x,it.y-y)})).filter(o=>o.d<=Math.max(o.it.r,cs*.55)).sort((p,q)=>p.d-q.d)[0];
- const r=Math.floor(y/cs),c=Math.floor(x/cs),pick=h=>{sel={c:h.it.c,i:h.it.i};toast('Ficha '+COL[sel.c].n.toLowerCase()+': toca dónde está')};
+ const r=Math.floor(y/cs),c=Math.floor(x/cs);
+ if(G){guideTap(hit,r,c);return}
+ const pick=h=>{sel={c:h.it.c,i:h.it.i};toast('Ficha '+COL[sel.c].n.toLowerCase()+': toca dónde está')};
  if(sel){if(hit&&hit.it.c===sel.c&&hit.it.i===sel.i){sel=null;toast('');return}
   const t=targetAt(r,c,sel.c);if(t===undefined)return;
   if(t!==null){const p=sel;sel=null;if(S.pos[p.c][p.i]!==t)place(p,t);return}
