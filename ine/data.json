@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-13T21:29:19+00:00",
+ "generado": "2026-12-14T13:59:06+00:00",
  "fuente": "https://portal.ine.mx",
  "anios": [
   2024,
@@ -39051,12 +39051,37 @@
      "fecha": "2026-12-10"
     },
     {
+     "punto": "3",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191225/CGex202612-10-rp-3.pdf",
+     "asunto": "Resolución del Consejo General del Instituto Nacional Electoral, respecto del procedimiento de remoción de Consejeras y Consejeros Electorales identificado con la clave de expediente UT/SCG/PRCE/RASE/CG/22/2025 y su acumulado UT/SCG/PRCE/CG/23/2025, formado con motivo de la queja presentada por René Augusto Sosa Enríquez, en contra de Marisol Alicia Delgadillo Morales, Mabel Aseret Hernández Meneses, Quintín Antar Dovarganes Escandón, María De Lourdes Fernández Martínez, Maty Lezama Martínez, Fernando García Ramos y María Fernanda Sánchez Rubio, Consejeros y Consejeras Electorales del Organismo Público Local Electoral de Veracruz, por la presunta realización de conductas que podrían configurar alguna de las causales de remoción previstas en el artículo 102, párrafo 2, de la Ley General de Instituciones y Procedimientos Electorales.",
+     "anexos": [],
+     "tipo": "Resolución",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191225",
+     "clave": "",
+     "fecha": "2026-12-10"
+    },
+    {
      "punto": "4",
      "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191210/CGex202612-10-ip-4.pdf",
      "asunto": "Informe trimestral de avances del Voto de las Mexicanas y los Mexicanos Residentes en el Extranjero, periodo del 1° de septiembre al 30 de noviembre de 2026.",
      "anexos": [],
      "tipo": "Informe",
      "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191210",
+     "clave": "",
+     "fecha": "2026-12-10"
+    },
+    {
+     "punto": "5",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191226/CGex202612-10-ap-5.pdf",
+     "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral por el que se aprueba el presupuesto para el ejercicio fiscal del año 2027, el cual refleja el ajuste realizado por la Cámara de Diputados.",
+     "anexos": [
+      {
+       "nombre": "Anexo",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191226/CGex202612-10-ap-5-a.pdf"
+      }
+     ],
+     "tipo": "Acuerdo",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191226",
      "clave": "",
      "fecha": "2026-12-10"
     }
@@ -39067,7 +39092,12 @@
    "titulo": "Sesión Ordinaria del Consejo General, 17 de diciembre de 2026",
    "tipo": "Ordinaria",
    "fecha": "2026-12-17",
-   "docs": [],
+   "docs": [
+    {
+     "nombre": "Apartados 4.1 al 4.9",
+     "url": "https://ine.mx/punto-4-1-al-4-9-de-la-sesion-ordinaria-del-consejo-general-17-de-diciembre-de-2026/"
+    }
+   ],
    "puntos": []
   }
  ]
