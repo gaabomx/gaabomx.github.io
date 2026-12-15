@@ -6,9 +6,9 @@
 <title>Pame, elige tus uñas 3D</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f6f1ec">
-<meta name="description" content="Seis diseños de uñas 3D en rosa y morado. Gira cada uno y elige tu favorito.">
+<meta name="description" content="Diseños de uñas 3D en rosa y morado. Seis nuevos cada 4 días, una colección fija y un diseñador propio.">
 <meta property="og:title" content="Pame, elige tus uñas 3D">
-<meta property="og:description" content="Seis diseños en rosa y morado. Gira cada uno y elige tu favorito.">
+<meta property="og:description" content="Diseños en rosa y morado: seis nuevos cada 4 días. Gira cada uno y elige tu favorito.">
 <meta property="og:image" content="https://gaabomx.github.io/unas-3d-pame/img/portada.jpg">
 <meta property="og:url" content="https://gaabomx.github.io/unas-3d-pame/">
 <meta name="twitter:card" content="summary_large_image">
@@ -16,6 +16,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="modulepreload" href="three.min.js">
+<link rel="modulepreload" href="motor.js">
+<link rel="modulepreload" href="disenos.js">
 <style>
   :root{
     --paper:#f6f1ec; --ink:#1f1a1c; --mute:#6d6266; --line:#d9ccc5; --stage:#ece2dc; --rose:#c2477a;
@@ -28,47 +30,116 @@
   body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   body.locked{overflow:hidden}
   .wrap{width:min(1200px, 100% - 2*var(--side));margin-inline:auto}
+  [hidden]{display:none !important}
 
-  .hero{padding:clamp(44px,8vw,104px) 0 clamp(30px,4.5vw,52px);display:grid;gap:16px}
+  /* ---------- Portada ---------- */
+  .hero{min-height:min(100svh, 980px);padding:clamp(28px,5vw,64px) 0 clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);
+    gap:clamp(24px,4vw,56px);align-items:center}
+  .hero-text{display:grid;gap:18px;align-content:center;justify-items:start}
   .eyebrow{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
-  h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px,9.4vw,112px);line-height:.92;letter-spacing:-.015em}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px,8.4vw,112px);line-height:.92;letter-spacing:-.015em}
   h1 em{font-style:italic}
-  .lead{max-width:50ch;font-size:clamp(16px,1.5vw,18px);line-height:1.55;color:#4b4145}
+  .lead{max-width:46ch;font-size:clamp(16px,1.45vw,18px);line-height:1.55;color:#4b4145}
+  .live{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--rose);position:relative;flex:none}
+  .dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--rose);opacity:0;animation:ping 2.4s ease-out infinite}
+  @keyframes ping{0%{transform:scale(.4);opacity:.7}80%,100%{transform:scale(1.25);opacity:0}}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .hero .view{aspect-ratio:4/3}
+  @media (max-width:900px){
+    .hero{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:clamp(36px,8vw,64px)}
+    .hero .view{aspect-ratio:3/2}
+  }
 
+  /* ---------- Secciones ---------- */
+  .sec{padding:clamp(64px,9vw,120px) 0 0;scroll-margin-top:8px}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap;margin-bottom:clamp(28px,3.6vw,44px)}
+  .sec-head > div{display:grid;gap:12px;max-width:62ch;justify-items:start}
+  .h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5.4vw,72px);line-height:.95;letter-spacing:-.01em}
+  .sub{font-size:clamp(15.5px,1.35vw,17px);line-height:1.55;color:#4b4145;max-width:56ch}
+  .count{display:grid;gap:6px;text-align:right;font-variant-numeric:tabular-nums}
+  .count span{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+  .count b{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.2vw,44px);line-height:1;white-space:nowrap}
+  @media (max-width:679px){.count{text-align:left}}
+
+  /* ---------- Tarjetas ---------- */
   .grid{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(34px,4vw,52px) var(--gap)}
   @media (max-width:1023px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:679px){.grid{grid-template-columns:minmax(0,1fr)}}
 
-  .card{scroll-margin-top:24px}
+  .card{scroll-margin-top:24px;min-width:0}
   .view{position:relative;aspect-ratio:3/2;border-radius:var(--r);overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;
     background:radial-gradient(120% 95% at 50% 36%, #faf5f2 0%, var(--stage) 72%);transition:box-shadow .25s ease}
   .view:active{cursor:grabbing}
   .view canvas,.view img{position:absolute;inset:0;width:100%;height:100%;display:block}
   .view img{object-fit:cover;transition:opacity .5s ease}
-  .view.live img{opacity:0}
+  .view.listo img{opacity:0}
   .card.chosen .view{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--rose)}
   .tag{position:absolute;left:14px;top:14px;z-index:2;background:var(--rose);color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
     padding:7px 11px;border-radius:999px;opacity:0;transform:translateY(-4px);transition:opacity .25s ease,transform .25s ease;pointer-events:none}
   .card.chosen .tag{opacity:1;transform:none}
+  .wait{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:var(--mute);transition:opacity .3s ease;pointer-events:none}
+  .view.listo .wait,.view img + canvas + .wait,.view img ~ .wait{opacity:0}
+  .sin3d .wait{opacity:1}
 
-  .info{padding-top:16px;display:grid;gap:7px}
-  .title{display:flex;align-items:baseline;gap:12px}
-  .num{font-size:13px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums;letter-spacing:.06em}
-  h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.5vw,34px);line-height:1}
-  .spec{font-size:14.5px;line-height:1.45;color:var(--mute);max-width:44ch}
-  .actions{display:flex;gap:10px;margin-top:10px}
+  .info{padding-top:16px;display:grid;gap:7px;justify-items:start}
+  .title{display:flex;align-items:baseline;gap:12px;min-width:0}
+  .num{font-size:13px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums;letter-spacing:.06em;flex:none}
+  .name{font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.5vw,34px);line-height:1;overflow-wrap:anywhere}
+  .spec{font-size:14.5px;line-height:1.45;color:var(--mute);max-width:46ch}
+  .actions{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
 
-  .btn{font:600 15px/1 var(--sans);border-radius:999px;padding:13px 20px;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;
-    transition:transform .15s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease}
+  .btn{font:600 15px/1 var(--sans);border-radius:999px;padding:13px 20px;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    transition:transform .15s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease, opacity .2s ease}
   .btn:hover{transform:translateY(-1px)}
   .btn:active{transform:scale(.97)}
-  .btn:focus-visible,.view:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+  .btn:disabled{opacity:.55;cursor:progress;transform:none}
+  .btn:focus-visible,.view:focus-visible,.chip:focus-visible,textarea:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
   .pick{background:var(--ink);color:var(--paper)}
   .ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
   .ghost:hover{box-shadow:inset 0 0 0 1px #a99a93}
   .card.chosen .pick{background:var(--rose)}
 
-  .note{margin:clamp(56px,8vw,96px) auto 0;padding:28px 0 calc(120px + env(safe-area-inset-bottom));border-top:1px solid var(--line);
+  /* ---------- Su elección (cuando se abre el enlace de WhatsApp) ---------- */
+  .suya{padding-top:clamp(28px,4vw,48px)}
+  .suya .card{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center}
+  .suya .name{font-size:clamp(36px,4vw,56px)}
+  @media (max-width:820px){.suya .card{grid-template-columns:minmax(0,1fr)}}
+
+  /* ---------- IA ---------- */
+  .ia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4.5vw,64px);align-items:start}
+  @media (max-width:900px){.ia{grid-template-columns:minmax(0,1fr)}}
+  .form{display:grid;gap:12px}
+  .lbl{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:10px}
+  textarea{font:16px/1.5 var(--sans);color:var(--ink);background:#fffaf7;border:1px solid var(--line);border-radius:16px;padding:14px 16px;resize:vertical;min-height:104px;width:100%}
+  textarea::placeholder{color:#9a8d90}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font:500 14px/1 var(--sans);color:var(--ink);background:transparent;border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:999px;padding:10px 14px;cursor:pointer;
+    transition:box-shadow .2s ease, background-color .2s ease, color .2s ease, transform .15s ease}
+  .chip:hover{box-shadow:inset 0 0 0 1px #a99a93}
+  .chip:active{transform:scale(.97)}
+  .chip[aria-checked="true"]{background:var(--ink);color:var(--paper);box-shadow:none}
+  .crear{margin-top:14px;justify-self:start;padding:16px 26px;font-size:16px}
+  .estado{font-size:14.5px;line-height:1.45;color:var(--mute);min-height:1.45em}
+  .res .view{aspect-ratio:4/3}
+  .origen{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+  .res .view canvas{transition:opacity .3s ease}
+  .res .view.cargando canvas{opacity:.3}
+  .res .wait b{font-weight:600;color:var(--ink);opacity:0;transition:opacity .3s ease}
+  .res .view.cargando .wait,.res .view.cargando .wait b{opacity:1}
+  .mios{margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--line);padding-top:clamp(24px,3vw,36px)}
+  .mios h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.6vw,36px);margin-bottom:20px}
+  .mini{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px var(--gap)}
+  @media (max-width:1023px){.mini{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:679px){.mini{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .mini .name{font-size:22px}
+  .mini .info{padding-top:10px;gap:4px}
+  .mini .actions{margin-top:6px}
+  .mini .btn{padding:10px 14px;font-size:14px}
+  .mini .tag{left:8px;top:8px;font-size:10px;padding:5px 8px}
+
+  /* ---------- Pie y barra ---------- */
+  .note{margin:clamp(64px,9vw,120px) auto 0;padding:28px 0 calc(130px + env(safe-area-inset-bottom));border-top:1px solid var(--line);
     display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14.5px;line-height:1.5;color:var(--mute)}
   .note p{max-width:58ch}
 
@@ -77,43 +148,130 @@
     background:var(--ink);color:var(--paper);border-radius:999px;padding:9px 9px 9px 24px;
     display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 18px 50px rgba(31,26,28,.28)}
   .bar.on{transform:translate(-50%,0);visibility:visible;transition:transform .5s cubic-bezier(.2,1,.3,1)}
-  .bar p{font-size:15px;line-height:1.2;min-width:0}
-  .bar b{font-family:var(--serif);font-weight:400;font-size:21px;white-space:nowrap}
+  .bar p{font-size:15px;line-height:1.2;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bar b{font-family:var(--serif);font-weight:400;font-size:21px}
   .bar .btn{background:var(--paper);color:var(--ink);white-space:nowrap;flex:none}
-  .bar .btn[hidden]{display:none}
   @media (max-width:540px){
     .bar{border-radius:22px;flex-direction:column;align-items:stretch;padding:14px;gap:12px;text-align:center}
   }
 
+  /* ---------- Vista de cerca ---------- */
   .modal{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;
     background:radial-gradient(110% 75% at 50% 45%, #faf5f2 0%, var(--stage) 75%)}
-  .modal[hidden]{display:none}
   .mtop,.mbot{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px var(--side)}
-  .mtop{padding-top:calc(16px + env(safe-area-inset-top))}
+  .mtop{padding-top:calc(16px + env(safe-area-inset-top));align-items:flex-start}
   .mbot{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
-  .mtop .title{flex-wrap:wrap}
+  .mtop .title{display:grid;gap:6px}
   .mhint{font-size:14px;color:var(--mute)}
   #mCanvas{flex:1;min-height:0;width:100%;display:block;touch-action:none;cursor:grab}
 
-  .fail{position:absolute;inset:auto 12px 12px 12px;z-index:2;font-size:13px;color:var(--mute);text-align:center}
-
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .bar,.view img,.tag,.btn{transition:none}
+    .bar,.view img,.tag,.btn,.chip,.wait,.res .view canvas{transition:none}
+    .dot::after{animation:none}
   }
 </style>
 </head>
 <body>
 
 <header class="wrap hero">
-  <p class="eyebrow">Para Pame</p>
-  <h1>Elige tus uñas <em>3D</em></h1>
-  <p class="lead">Te hice seis diseños en rosa y morado, con acabado brillante, gemas y detalles en relieve. Desliza cada uno para girarlo, tócalo para verlo de cerca y quédate con tu favorito.</p>
+  <div class="hero-text">
+    <p class="eyebrow">Para Pame</p>
+    <h1>Elige tus uñas <em>3D</em></h1>
+    <p class="lead">Diseños en rosa y morado con acabado brillante, gemas y detalles en relieve. Gíralos, velos de cerca y quédate con tu favorito. Cada 4 días llegan 6 nuevos, y si se te ocurre otro, lo puedes diseñar tú.</p>
+    <p class="live"><span class="dot" aria-hidden="true"></span><span id="heroLive">En vivo · Ronda 1</span></p>
+    <div class="hero-cta">
+      <a class="btn pick" href="#ronda">Ver los nuevos</a>
+      <a class="btn ghost" href="#ia">Diseñar el mío</a>
+    </div>
+  </div>
+  <div class="card" id="heroCard">
+    <div class="view" tabindex="0" role="button" aria-label="Ver de cerca">
+      <canvas aria-hidden="true"></canvas>
+      <span class="tag">Tu elección</span>
+      <span class="wait">Preparando 3D…</span>
+    </div>
+  </div>
 </header>
 
-<main class="wrap">
-  <ol class="grid" id="grid"></ol>
-  <footer class="note">
+<main>
+  <section class="wrap suya" id="suya" hidden>
+    <div class="card chosen" id="suyaCard">
+      <div class="view" tabindex="0" role="button" aria-label="Ver de cerca">
+        <canvas aria-hidden="true"></canvas>
+        <span class="tag">Su elección</span>
+        <span class="wait">Preparando 3D…</span>
+      </div>
+      <div class="info">
+        <p class="eyebrow">Pame eligió</p>
+        <h2 class="name" id="suyaName"></h2>
+        <p class="spec" id="suyaSpec"></p>
+        <div class="actions"><button class="btn ghost" data-zoom>Ver de cerca</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="ronda">
+    <div class="sec-head">
+      <div>
+        <p class="live"><span class="dot" aria-hidden="true"></span><span id="rondaNum">En vivo · Ronda 1</span></p>
+        <h2 class="h2">Nuevos de esta ronda</h2>
+        <p class="sub" id="rondaFechas">Seis diseños nuevos cada 4 días. Cuando termine la cuenta aparecen otros seis, sin recargar la página.</p>
+      </div>
+      <p class="count"><span>Cambian en</span><b id="cuenta">—</b></p>
+    </div>
+    <ol class="grid" id="gridRonda"></ol>
+  </section>
+
+  <section class="wrap sec" id="ia">
+    <div class="ia">
+      <div class="form">
+        <p class="eyebrow">Tu propio diseño</p>
+        <h2 class="h2">Diseña el tuyo</h2>
+        <p class="sub">Escribe tu idea como se la dirías a tu manicurista: colores, acabado y adornos. Se convierte en un diseño 3D con la forma de uña que elijas.</p>
+        <label class="lbl" for="idea">Tu idea</label>
+        <textarea id="idea" maxlength="300" rows="3" placeholder="Ej. francesa lila con perlas y un moño en el anular"></textarea>
+        <div class="chips" id="ideas" aria-label="Ideas para empezar"></div>
+        <p class="lbl" id="formaLbl">Forma</p>
+        <div class="chips" id="formas" role="radiogroup" aria-labelledby="formaLbl"></div>
+        <button class="btn pick crear" id="crear">Crear diseño</button>
+        <p class="estado" id="estado" aria-live="polite"></p>
+      </div>
+      <div class="card res" id="res">
+        <div class="view" tabindex="0" role="button" aria-label="Ver de cerca">
+          <canvas aria-hidden="true"></canvas>
+          <span class="tag">Tu elección</span>
+          <span class="wait"><b>Diseñando…</b></span>
+        </div>
+        <div class="info">
+          <span class="origen" id="resOrigen">Ejemplo</span>
+          <h3 class="name" id="resName"></h3>
+          <p class="spec" id="resSpec"></p>
+          <div class="actions">
+            <button class="btn ghost" id="otra">Otra versión</button>
+            <button class="btn pick" data-pick>Elegir este</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mios" id="mios" hidden>
+      <h3>Tus diseños</h3>
+      <ol class="mini" id="gridMios"></ol>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="coleccion">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Siempre aquí</p>
+        <h2 class="h2">Colección</h2>
+        <p class="sub">Doce diseños fijos, entre ellos los seis primeros que te hice. Estos no cambian.</p>
+      </div>
+    </div>
+    <ol class="grid" id="gridColeccion"></ol>
+  </section>
+
+  <footer class="wrap note">
     <p>Para tu cita: enséñale a tu manicurista el diseño que elijas. Debajo de cada uno vienen la forma, los colores y los detalles.</p>
   </footer>
 </main>
@@ -125,7 +283,7 @@
 
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mName">
   <div class="mtop">
-    <div class="title"><span class="num" id="mNum"></span><h2 id="mName"></h2></div>
+    <div class="title"><h2 class="name" id="mName"></h2><p class="spec" id="mSpec"></p></div>
     <button class="btn ghost" id="mClose">Cerrar</button>
   </div>
   <canvas id="mCanvas" aria-label="Vista 3D de cerca"></canvas>
@@ -135,667 +293,6 @@
   </div>
 </div>
 
-<script type="module">
-import * as THREE from './three.min.js';
-
-/* ------------------------------------------------------------------ */
-/*  Los 6 diseños                                                      */
-/* ------------------------------------------------------------------ */
-const DESIGNS = [
-  { id:1, name:'Aura cromada', shape:'almond',
-    spec:'Almendra · aura rosa y lila con cromado perla · corazones 3D y cristales' },
-  { id:2, name:'Francesa morada con perlas', shape:'square',
-    spec:'Cuadrada corta · base nude rosa, punta morada y filo dorado · perlas en la línea' },
-  { id:3, name:'Jardín 3D', shape:'oval',
-    spec:'Ovalada · rosa lechoso que pasa a lila · flores 3D con centro de cristal' },
-  { id:4, name:'Gotas de cristal', shape:'stiletto',
-    spec:'Stiletto · degradado jelly de rosa a morado · gotas de agua 3D transparentes' },
-  { id:5, name:'Moños coquette', shape:'coffin',
-    spec:'Coffin · rosa bebé y blanco lechoso · moños 3D, perlas y cristales' },
-  { id:6, name:'Ojo de gato galaxia', shape:'almondL',
-    spec:'Almendra larga · ciruela con brillo magnético morado y rosa · estrellas cromadas y cristales' },
-];
-const SITE = 'https://gaabomx.github.io/unas-3d-pame/';
-
-/* ------------------------------------------------------------------ */
-/*  Tarjetas                                                           */
-/* ------------------------------------------------------------------ */
-const grid = document.getElementById('grid');
-const pad = n => String(n).padStart(2, '0');
-grid.innerHTML = DESIGNS.map(d => `
-  <li class="card" id="d${d.id}" data-id="${d.id}">
-    <div class="view" tabindex="0" role="button" aria-label="Ver de cerca: ${d.name}">
-      <img src="img/${d.id}.jpg" alt="" onerror="this.remove()">
-      <canvas aria-hidden="true"></canvas>
-      <span class="tag">Tu elección</span>
-    </div>
-    <div class="info">
-      <div class="title"><span class="num">${pad(d.id)}</span><h2>${d.name}</h2></div>
-      <p class="spec">${d.spec}</p>
-      <div class="actions">
-        <button class="btn ghost" data-zoom>Ver de cerca</button>
-        <button class="btn pick" data-pick>Elegir este</button>
-      </div>
-    </div>
-  </li>`).join('');
-
-/* ------------------------------------------------------------------ */
-/*  Elección                                                           */
-/* ------------------------------------------------------------------ */
-const KEY = 'unas3d-pame-eleccion';
-const bar = document.getElementById('bar'), barName = document.getElementById('barName'),
-      barLabel = document.getElementById('barLabel'), send = document.getElementById('send');
-const linkPick = +new URLSearchParams(location.search).get('eleccion') || 0;
-let chosen = 0, viaLink = false;
-
-function setChoice(id, { save = true, link = false } = {}) {
-  chosen = id; viaLink = link;
-  document.querySelectorAll('.card').forEach(c => {
-    const on = +c.dataset.id === id;
-    c.classList.toggle('chosen', on);
-    c.querySelector('[data-pick]').textContent = on ? 'Elegido' : 'Elegir este';
-  });
-  const d = DESIGNS.find(x => x.id === id);
-  if (save) { try { id ? localStorage.setItem(KEY, id) : localStorage.removeItem(KEY); } catch (e) {} }
-  if (!d) { bar.classList.remove('on'); syncModalPick(); return; }
-  barLabel.textContent = link ? 'Pame eligió' : 'Elegiste';
-  barName.textContent = d.name;
-  send.hidden = link;
-  const msg = `Ya elegí mis uñas: el diseño ${d.id}, «${d.name}» 💅 ${SITE}?eleccion=${d.id}`;
-  send.href = 'https://wa.me/?text=' + encodeURIComponent(msg);
-  bar.classList.add('on');
-  syncModalPick();
-}
-function togglePick(id) { setChoice(chosen === id && !viaLink ? 0 : id); }
-
-grid.addEventListener('click', e => {
-  const card = e.target.closest('.card'); if (!card) return;
-  const id = +card.dataset.id;
-  if (e.target.closest('[data-pick]')) togglePick(id);
-  else if (e.target.closest('[data-zoom]')) openModal(id);
-});
-grid.addEventListener('keydown', e => {
-  const v = e.target.closest('.view');
-  if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openModal(+v.closest('.card').dataset.id); }
-});
-
-
-/* ------------------------------------------------------------------ */
-/*  Modal                                                              */
-/* ------------------------------------------------------------------ */
-const modal = document.getElementById('modal'), mCanvas = document.getElementById('mCanvas'),
-      mPick = document.getElementById('mPick');
-let modalId = 0;
-function syncModalPick() {
-  if (!modalId) return;
-  mPick.textContent = chosen === modalId ? 'Elegido' : 'Elegir este';
-  mPick.style.background = chosen === modalId ? 'var(--rose)' : '';
-}
-function openModal(id) {
-  if (!gl) return;
-  const d = DESIGNS.find(x => x.id === id);
-  modalId = id;
-  document.getElementById('mNum').textContent = pad(id);
-  document.getElementById('mName').textContent = d.name;
-  modal.hidden = false;
-  document.body.classList.add('locked');
-  syncModalPick();
-  history.pushState({ modal: id }, '');
-  startModal(id);
-  document.getElementById('mClose').focus({ preventScroll: true });
-}
-function closeModal(fromPop) {
-  if (!modalId) return;
-  const id = modalId;
-  modalId = 0; modal.hidden = true;
-  document.body.classList.remove('locked');
-  stopModal();
-  if (!fromPop && history.state && history.state.modal) history.back();
-  const v = document.querySelector(`#d${id} .view`); v && v.focus({ preventScroll: true });
-}
-document.getElementById('mClose').addEventListener('click', () => closeModal());
-mPick.addEventListener('click', () => togglePick(modalId));
-addEventListener('popstate', () => closeModal(true));
-addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-
-if (linkPick && DESIGNS.some(d => d.id === linkPick)) {
-  setChoice(linkPick, { save: false, link: true });
-  requestAnimationFrame(() => document.getElementById('d' + linkPick).scrollIntoView({ block: 'center' }));
-} else {
-  let saved = 0; try { saved = +localStorage.getItem(KEY) || 0; } catch (e) {}
-  if (saved) setChoice(saved, { save: false });
-}
-
-/* ------------------------------------------------------------------ */
-/*  3D                                                                 */
-/* ------------------------------------------------------------------ */
-let gl = null;
-try {
-  gl = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-} catch (e) { gl = null; }
-if (!gl) {
-  document.querySelectorAll('[data-zoom]').forEach(b => b.remove());
-  document.querySelectorAll('.view').forEach(v => {
-    if (!v.querySelector('img')) v.insertAdjacentHTML('beforeend', '<p class="fail">Tu navegador no pudo mostrar este diseño en 3D.</p>');
-  });
-  throw new Error('WebGL no disponible');
-}
-gl.setPixelRatio(1);
-gl.toneMapping = THREE.NeutralToneMapping;
-gl.toneMappingExposure = 1.05;
-gl.outputColorSpace = THREE.SRGBColorSpace;
-const ENV = new THREE.PMREMGenerator(gl).fromScene(new THREE.RoomEnvironment(), 0.04).texture;
-const DPR = Math.min(window.devicePixelRatio || 1, 2);
-const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const Z = new THREE.Vector3(0, 0, 1);
-const ANISO = Math.min(8, gl.capabilities.getMaxAnisotropy());
-
-function rng(seed) {
-  return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
-    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-}
-
-/* ---------- Formas de uña (perfil de medio ancho a lo largo) ---------- */
-const SHAPES = {
-  almond:   { len:1.72, flat:false, prof:s => s < .32 ? 1 : Math.pow(Math.cos((s - .32) / .68 * Math.PI / 2), .72) },
-  almondL:  { len:2.05, flat:false, prof:s => s < .3  ? 1 : Math.pow(Math.cos((s - .3) / .7 * Math.PI / 2), .78) },
-  oval:     { len:1.42, flat:false, prof:s => s < .48 ? 1 : Math.sqrt(Math.max(0, 1 - ((s - .48) / .52) ** 2)) },
-  square:   { len:1.24, flat:true,  prof:s => 1 + .04 * s },
-  coffin:   { len:1.92, flat:true,  prof:s => s < .22 ? 1 + .03 * s / .22 : 1.03 - .6 * Math.pow((s - .22) / .78, 1.1) },
-  stiletto: { len:2.0,  flat:false, prof:s => s < .26 ? 1 : Math.pow(Math.max(0, 1 - ((s - .26) / .74) ** 1.25), .8) },
-};
-
-/* Pulgar, índice, medio, anular, meñique (mano derecha vista desde arriba) */
-const FINGERS = [
-  { W:1.14, Lf:.9,  x:-2.4,  y:-.82,  rz: .6  },
-  { W:.93,  Lf:1,   x:-1.13, y: .1,   rz: .12 },
-  { W:.98,  Lf:1.05,x: .02,  y: .42,  rz: 0   },
-  { W:.92,  Lf:1,   x: 1.13, y: .18,  rz:-.1  },
-  { W:.76,  Lf:.88, x: 2.15, y:-.36,  rz:-.24 },
-];
-
-function buildNail(shape, W, Lf) {
-  const S = SHAPES[shape], L = S.len * W * Lf, c = .32 * W;
-  const NU = 64, NV = 32;
-  const point = (u, v, bottom) => {
-    let y = u * L;
-    if (S.flat) y -= W * .08 * Math.pow(Math.abs(v), 5) * Math.pow(u, 14);
-    const s = Math.min(1, Math.max(0, y / L));
-    const base = y < c ? Math.sqrt(Math.max(0, 1 - ((c - y) / c) ** 2)) : 1;
-    const hw = W / 2 * base * S.prof(s);
-    const x = v * hw;
-    let z = -.7 * x * x / W - .045 * y * y / W;
-    if (bottom) z -= (.075 - .042 * u) * W;
-    return [x, y, z];
-  };
-  const us = []; for (let i = 0; i <= NU; i++) us.push((1 - Math.cos(Math.PI * i / NU)) / 2);
-  const pos = [], uv = [], idx = [];
-  const sheet = bottom => {
-    const start = pos.length / 3;
-    for (let i = 0; i <= NU; i++) for (let j = 0; j <= NV; j++) {
-      const v = -1 + 2 * j / NV; pos.push(...point(us[i], v, bottom)); uv.push((v + 1) / 2, us[i]);
-    }
-    return start;
-  };
-  const t0 = sheet(false), b0 = sheet(true);
-  const id = (s, i, j) => s + i * (NV + 1) + j;
-  for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) {
-    let a = id(t0, i, j), b = id(t0, i, j + 1), c2 = id(t0, i + 1, j + 1), d = id(t0, i + 1, j);
-    idx.push(a, b, c2, a, c2, d);
-    a = id(b0, i, j); b = id(b0, i, j + 1); c2 = id(b0, i + 1, j + 1); d = id(b0, i + 1, j);
-    idx.push(a, c2, b, a, d, c2);
-  }
-  const loop = [];
-  for (let i = 0; i <= NU; i++) loop.push([i, NV]);
-  for (let j = NV - 1; j >= 0; j--) loop.push([NU, j]);
-  for (let i = NU - 1; i >= 0; i--) loop.push([i, 0]);
-  for (let j = 1; j < NV; j++) loop.push([0, j]);
-  const w0 = pos.length / 3;
-  for (const [i, j] of loop) {
-    const v = -1 + 2 * j / NV;
-    pos.push(...point(us[i], v, false)); uv.push((v + 1) / 2, us[i]);
-    pos.push(...point(us[i], v, true));  uv.push((v + 1) / 2, us[i]);
-  }
-  for (let k = 0; k < loop.length; k++) {
-    const k2 = (k + 1) % loop.length, p0 = w0 + 2 * k, q0 = p0 + 1, p1 = w0 + 2 * k2, q1 = p1 + 1;
-    idx.push(q0, q1, p1, q0, p1, p0);
-  }
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-  geo.setIndex(idx);
-  geo.computeVertexNormals();
-
-  const V3 = a => new THREE.Vector3(a[0], a[1], a[2]);
-  const surf = (u, vv) => {
-    const e = .008; u = Math.min(1 - e, Math.max(e, u));
-    const v = vv * 2 - 1;
-    const p = V3(point(u, v, false));
-    const dx = V3(point(u, v + e, false)).sub(V3(point(u, v - e, false)));
-    const dy = V3(point(u + e, v, false)).sub(V3(point(u - e, v, false)));
-    return { p, n: dx.cross(dy).normalize() };
-  };
-  const halfWidth = u => Math.abs(point(u, 1, false)[0]);
-  return { geo, surf, halfWidth, L, W };
-}
-
-/* ---------- Pintura de cada uña (lienzo: arriba = punta, abajo = cutícula) ---------- */
-const TW = 256, TH = 512;
-function canvas2d(fill) {
-  const c = document.createElement('canvas'); c.width = TW; c.height = TH;
-  const x = c.getContext('2d'); if (fill) { x.fillStyle = fill; x.fillRect(0, 0, TW, TH); }
-  return [c, x];
-}
-const Y = u => TH * (1 - u);
-function vgrad(x, stops) {
-  const g = x.createLinearGradient(0, TH, 0, 0);
-  for (const [o, c] of stops) g.addColorStop(o, c);
-  return g;
-}
-function smile(x, ut, k, close) {
-  x.beginPath();
-  if (close) { x.moveTo(0, 0); x.lineTo(TW, 0); }
-  for (let i = 0; i <= 48; i++) {
-    const vv = close ? 1 - i / 48 : i / 48;
-    const yy = Y(ut - k * (2 * vv - 1) ** 2);
-    i || close ? x.lineTo(vv * TW, yy) : x.moveTo(vv * TW, yy);
-  }
-  if (close) x.closePath();
-}
-const smileU = (ut, k, vv) => ut - k * (2 * vv - 1) ** 2;
-function dots(x, r, n, color, rmin, rmax, area = [0, 1, 0, 1]) {
-  x.fillStyle = color;
-  for (let i = 0; i < n; i++) {
-    const vx = area[0] + r() * (area[1] - area[0]), uy = area[2] + r() * (area[3] - area[2]);
-    x.beginPath(); x.arc(vx * TW, Y(uy), rmin + r() * (rmax - rmin), 0, Math.PI * 2); x.fill();
-  }
-}
-function tex(c, color) {
-  const t = new THREE.CanvasTexture(c);
-  if (color) t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = ANISO;
-  return t;
-}
-
-/* ---------- Materiales de los adornos ---------- */
-const MATS = {};
-const cached = (k, f) => MATS[k] || (MATS[k] = f());
-const crystal = tint => cached('cr' + tint, () => new THREE.MeshPhysicalMaterial({
-  color: tint, metalness: 1, roughness: .03, flatShading: true,
-  iridescence: .85, iridescenceIOR: 1.8, iridescenceThicknessMinimum: 250, iridescenceThicknessMaximum: 700, envMapIntensity: 1.5 }));
-const pearlMat = () => cached('pearl', () => new THREE.MeshPhysicalMaterial({
-  color: '#fff6f2', roughness: .22, metalness: .08, clearcoat: 1, clearcoatRoughness: .1,
-  iridescence: .6, iridescenceIOR: 1.5, iridescenceThicknessMinimum: 250, iridescenceThicknessMaximum: 520, sheen: .6, sheenColor: '#ffd9ec' }));
-const chrome = tint => cached('ch' + tint, () => new THREE.MeshStandardMaterial({ color: tint, metalness: 1, roughness: .07, envMapIntensity: 1.3 }));
-const jelly = tint => cached('je' + tint, () => new THREE.MeshPhysicalMaterial({
-  color: tint, roughness: .16, clearcoat: 1, clearcoatRoughness: .03, sheen: .35, sheenColor: '#ffffff' }));
-const petalMat = tint => cached('pe' + tint, () => new THREE.MeshPhysicalMaterial({
-  color: tint, roughness: .42, clearcoat: .7, clearcoatRoughness: .1, sheen: 1, sheenColor: '#ffffff', vertexColors: true }));
-const dropMat = () => cached('drop', () => new THREE.MeshPhysicalMaterial({
-  color: '#ffffff', transmission: 1, roughness: 0, ior: 1.38, thickness: .7, clearcoat: 1, specularIntensity: 1, envMapIntensity: 2.4 }));
-
-/* ---------- Geometrías de los adornos ---------- */
-const GEO = {};
-function gemGeo() {
-  return GEO.gem || (GEO.gem = (() => {
-    const pts = [[.001, -.42], [1, -.02], [1, .05], [.6, .27], [.001, .27]].map(([a, b]) => new THREE.Vector2(a, b));
-    const g = new THREE.LatheGeometry(pts, 10); g.rotateX(Math.PI / 2); return g;
-  })());
-}
-function normalize(g, width = 1, zk = 1) {
-  g.computeBoundingBox(); const b = g.boundingBox;
-  g.translate(-(b.min.x + b.max.x) / 2, -(b.min.y + b.max.y) / 2, -(b.min.z + b.max.z) / 2);
-  const k = width / (b.max.x - b.min.x); g.scale(k, k, k * zk); g.computeVertexNormals(); return g;
-}
-function heartGeo() {
-  return GEO.heart || (GEO.heart = (() => {
-    const s = new THREE.Shape();
-    s.moveTo(0, -.95);
-    s.bezierCurveTo(-.25, -.68, -1, -.3, -1, .22);
-    s.bezierCurveTo(-1, .72, -.42, .92, 0, .5);
-    s.bezierCurveTo(.42, .92, 1, .72, 1, .22);
-    s.bezierCurveTo(1, -.3, .25, -.68, 0, -.95);
-    return normalize(new THREE.ExtrudeGeometry(s, { depth: .1, bevelEnabled: true, bevelThickness: .4, bevelSize: .24, bevelSegments: 10, curveSegments: 32 }), 1, .8);
-  })());
-}
-function starGeo() {
-  return GEO.star || (GEO.star = (() => {
-    const s = new THREE.Shape();
-    for (let i = 0; i < 10; i++) {
-      const a = Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? .46 : 1;
-      i ? s.lineTo(Math.cos(a) * r, Math.sin(a) * r) : s.moveTo(Math.cos(a) * r, Math.sin(a) * r);
-    }
-    return normalize(new THREE.ExtrudeGeometry(s, { depth: .1, bevelEnabled: true, bevelThickness: .26, bevelSize: .12, bevelSegments: 6 }), 1, .9);
-  })());
-}
-function bowGeo() {
-  return GEO.bow || (GEO.bow = (() => {
-    const loopR = new THREE.Shape();
-    loopR.moveTo(.06, .03);
-    loopR.bezierCurveTo(.42, .66, 1.06, .66, 1.03, .12);
-    loopR.bezierCurveTo(1.0, -.38, .5, -.44, .06, -.07);
-    const tailR = new THREE.Shape();
-    tailR.moveTo(.05, -.1);
-    tailR.quadraticCurveTo(.3, -.42, .54, -.96);
-    tailR.lineTo(.38, -.87);
-    tailR.lineTo(.27, -1.02);
-    tailR.quadraticCurveTo(.12, -.52, -.04, -.14);
-    const mirror = s => new THREE.Shape(s.getPoints(28).map(p => new THREE.Vector2(-p.x, p.y)).reverse());
-    const knot = new THREE.Shape(); knot.absellipse(0, -.02, .19, .23, 0, Math.PI * 2, false, 0);
-    const ex = (shapes, d, bt, bs) => {
-      const g = new THREE.ExtrudeGeometry(shapes, { depth: d, bevelEnabled: true, bevelThickness: bt, bevelSize: bs, bevelSegments: 7, curveSegments: 28 });
-      g.translate(0, 0, -d / 2); return g;
-    };
-    return { loops: ex([loopR, mirror(loopR)], .04, .17, .1), tails: ex([tailR, mirror(tailR)], .02, .08, .05), knot: ex([knot], .06, .15, .08) };
-  })());
-}
-function petalGeo() {
-  return GEO.petal || (GEO.petal = (() => {
-    const g = new THREE.SphereGeometry(1, 28, 18);
-    g.scale(.5, .3, .15); g.translate(.5, 0, 0);
-    const p = g.attributes.position, col = [];
-    for (let i = 0; i < p.count; i++) {
-      const t = THREE.MathUtils.smoothstep(p.getX(i), 0, .75);
-      col.push(1, .52 + .48 * t, .7 + .3 * t);
-    }
-    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-    g.computeVertexNormals(); return g;
-  })());
-}
-const sphereGeo = () => GEO.sphere || (GEO.sphere = new THREE.SphereGeometry(1, 28, 20));
-const domeGeo = () => GEO.dome || (GEO.dome = (() => { const g = new THREE.SphereGeometry(1, 36, 18, 0, Math.PI * 2, 0, Math.PI / 2); g.rotateX(Math.PI / 2); return g; })());
-
-/* ---------- Piezas ---------- */
-const gem = (size, tint = '#ffffff') => { const m = new THREE.Mesh(gemGeo(), crystal(tint)); m.scale.setScalar(size); m.userData.lift = 0; return m; };
-const pearl = size => { const m = new THREE.Mesh(sphereGeo(), pearlMat()); m.scale.setScalar(size); m.userData.lift = size * .45; return m; };
-const stud = (size, tint = '#eeeef6') => { const m = new THREE.Mesh(sphereGeo(), chrome(tint)); m.scale.set(size, size, size * .7); m.userData.lift = size * .2; return m; };
-const heart = (size, mat) => { const m = new THREE.Mesh(heartGeo(), mat); m.scale.setScalar(size); m.userData.lift = size * .12; return m; };
-const star = (size, mat) => { const m = new THREE.Mesh(starGeo(), mat); m.scale.setScalar(size); m.userData.lift = size * .1; return m; };
-function bow(size, mat) {
-  const g = bowGeo(), grp = new THREE.Group();
-  for (const [geo, z] of [[g.tails, -.05], [g.loops, 0], [g.knot, .1]]) { const m = new THREE.Mesh(geo, mat); m.position.z = z; grp.add(m); }
-  const k = size / 2.3; grp.scale.set(k, k, k * .85); grp.userData.lift = .1 * k; return grp;
-}
-function flower(size, tint, center) {
-  const grp = new THREE.Group(), m = petalMat(tint);
-  for (let i = 0; i < 5; i++) {
-    const piv = new THREE.Group(); piv.rotation.z = i * Math.PI * 2 / 5 + Math.PI / 2;
-    const p = new THREE.Mesh(petalGeo(), m); p.rotation.y = -.26; p.position.z = .04; piv.add(p); grp.add(piv);
-  }
-  if (center) { center.position.z = .12; center.scale.multiplyScalar(1 / size); grp.add(center); }
-  grp.scale.setScalar(size); grp.userData.lift = size * .06; return grp;
-}
-const drop = (r, stretch = 1) => { const m = new THREE.Mesh(domeGeo(), dropMat()); m.scale.set(r, r * stretch, r * .72); m.userData.lift = -r * .04; return m; };
-
-function place(nail, obj, u, vv, spin = 0) {
-  const { p, n } = nail.surf(u, vv);
-  obj.position.copy(p).addScaledVector(n, obj.userData.lift || 0);
-  obj.quaternion.setFromUnitVectors(Z, n).multiply(new THREE.Quaternion().setFromAxisAngle(Z, spin));
-  nail.group.add(obj);
-  return obj;
-}
-function cluster(nail, list) { for (const [u, vv, s, tint] of list) place(nail, gem(s * nail.W, tint), u, vv, s * 9); }
-
-/* ---------- Diseños: pintura + material + adornos ---------- */
-const PINK = '#ffc8de', LILAC = '#dcc6ff', PURPLE = '#b48cff', CLEAR = '#ffffff';
-const LOOKS = {
-  1: { // Aura cromada
-    paint(x, i) {
-      x.fillStyle = '#f6cadb'; x.fillRect(0, 0, TW, TH);
-      const strong = i === 0 || i === 3;
-      x.save(); x.translate(TW * .5, TH * .5); x.scale(1, 1.85);
-      const g = x.createRadialGradient(0, 0, 0, 0, 0, TW * .56);
-      g.addColorStop(0, strong ? '#ff4fa6' : '#ff86c3');
-      g.addColorStop(.34, strong ? '#d27ff2' : '#e3a6f3');
-      g.addColorStop(.72, 'rgba(222,182,245,.35)');
-      g.addColorStop(1, 'rgba(246,202,219,0)');
-      x.fillStyle = g; x.beginPath(); x.arc(0, 0, TW * .56, 0, Math.PI * 2); x.fill(); x.restore();
-    },
-    mat: { roughness: .16, metalness: .32, clearcoat: 1, clearcoatRoughness: .03, iridescence: 1, iridescenceIOR: 1.45, iridescenceThicknessMinimum: 120, iridescenceThicknessMaximum: 420 },
-    deco(n, i) {
-      if (i === 3) { place(n, heart(.42 * n.W, chrome('#f6b3d2')), .54, .5); cluster(n, [[.24, .24, .07, CLEAR], [.2, .5, .09, PINK], [.24, .76, .07, CLEAR]]); }
-      if (i === 1) { place(n, heart(.26 * n.W, jelly('#ff7eb8')), .7, .52, -.2); cluster(n, [[.28, .5, .065, LILAC]]); }
-      if (i === 2) cluster(n, [[.2, .5, .1, PINK], [.28, .27, .06, CLEAR], [.28, .73, .06, CLEAR], [.36, .5, .045, LILAC]]);
-      if (i === 0) cluster(n, [[.24, .5, .095, CLEAR], [.4, .5, .075, PINK], [.54, .5, .055, CLEAR]]);
-      if (i === 4) cluster(n, [[.3, .5, .075, PINK]]);
-    },
-  },
-  2: { // Francesa morada con perlas
-    paint(x, i) {
-      x.fillStyle = vgrad(x, [[0, '#efc6cc'], [1, '#f6dadd']]); x.fillRect(0, 0, TW, TH);
-      const fg = x.createLinearGradient(0, 0, 0, Y(.5)); fg.addColorStop(0, '#4e1f80'); fg.addColorStop(1, '#8d4fd2');
-      x.fillStyle = fg; smile(x, .7, .17, true); x.fill();
-      x.strokeStyle = '#dcb36a'; x.lineWidth = 6; smile(x, .7, .17, false); x.stroke();
-    },
-    rm(x) { x.fillStyle = 'rgb(0,86,0)'; x.fillRect(0, 0, TW, TH); x.strokeStyle = 'rgb(0,40,255)'; x.lineWidth = 8; smile(x, .7, .17, false); x.stroke(); },
-    mat: { roughness: 1, metalness: 1, clearcoat: 1, clearcoatRoughness: .04 },
-    deco(n, i) {
-      const line = (count, size) => { for (let k = 0; k < count; k++) { const vv = .14 + .72 * k / (count - 1); place(n, pearl(size * n.W), smileU(.7, .17, vv) - .015, vv); } };
-      if (i === 0 || i === 2) line(7, .05);
-      if (i === 1) { place(n, pearl(.07 * n.W), .69, .5); cluster(n, [[.22, .5, .06, LILAC]]); }
-      if (i === 3) cluster(n, [[.2, .5, .07, LILAC], [.27, .3, .045, CLEAR], [.27, .7, .045, CLEAR]]);
-      if (i === 4) place(n, pearl(.065 * n.W), .68, .5);
-    },
-  },
-  3: { // Jardín 3D
-    paint(x, i, r) {
-      x.fillStyle = vgrad(x, [[0, '#f8c9dc'], [.5, '#efc3e6'], [1, '#d6b6f4']]); x.fillRect(0, 0, TW, TH);
-      x.fillStyle = 'rgba(255,255,255,.12)'; x.fillRect(0, 0, TW, TH);
-      dots(x, r, 26, '#d8b46a', .8, 1.9, [.1, .9, .1, .95]);
-    },
-    rm(x, i, r) { x.fillStyle = 'rgb(0,95,0)'; x.fillRect(0, 0, TW, TH); dots(x, r, 26, 'rgb(0,30,255)', 1.2, 2.4, [.1, .9, .1, .95]); },
-    mat: { roughness: 1, metalness: 1, clearcoat: 1, clearcoatRoughness: .05, sheen: .4, sheenColor: '#ffffff' },
-    deco(n, i) {
-      if (i === 2) { place(n, flower(.36 * n.W, '#ffffff', gem(.1, PINK)), .5, .5, .3); place(n, pearl(.035 * n.W), .22, .36); place(n, pearl(.03 * n.W), .2, .62); }
-      if (i === 3) { place(n, flower(.24 * n.W, '#cfaeff', stud(.06, '#f0cd8a')), .62, .4, .8); place(n, flower(.2 * n.W, '#ffffff', stud(.05, '#f0cd8a')), .34, .6, .2); }
-      if (i === 0) place(n, flower(.34 * n.W, '#ff9fc8', pearl(.08)), .5, .5, .5);
-      if (i === 1) { place(n, flower(.24 * n.W, '#ffffff', gem(.07, LILAC)), .64, .5, 1); place(n, pearl(.03 * n.W), .3, .5); }
-      if (i === 4) for (const u of [.3, .44, .58]) place(n, pearl(.03 * n.W), u, .5);
-    },
-  },
-  4: { // Gotas de cristal
-    paint(x) {
-      x.fillStyle = vgrad(x, [[0, '#ffb9dc'], [.36, '#f26cbd'], [.7, '#a63fd2'], [1, '#5c24b6']]); x.fillRect(0, 0, TW, TH);
-      const h = x.createLinearGradient(0, 0, TW, 0);
-      h.addColorStop(0, 'rgba(255,255,255,0)'); h.addColorStop(.32, 'rgba(255,255,255,.14)'); h.addColorStop(.42, 'rgba(255,255,255,0)');
-      x.fillStyle = h; x.fillRect(0, 0, TW, TH);
-    },
-    mat: { roughness: .07, metalness: .04, clearcoat: 1, clearcoatRoughness: .02, iridescence: .3, iridescenceIOR: 1.3 },
-    deco(n, i, r) {
-      const placed = [], want = [5, 4, 5, 4, 3][i];
-      for (let tries = 0; placed.length < want && tries < 400; tries++) {
-        const u = .14 + r() * .7, hw = n.halfWidth(u);
-        const rad = Math.min((.07 + r() * .11) * n.W, hw * .6);
-        if (rad < .035 * n.W) continue;
-        const vv = .5 + (r() * 2 - 1) * Math.max(0, (hw - rad * 1.1) / hw) * .5;
-        const { p } = n.surf(u, vv);
-        if (placed.some(q => q.p.distanceTo(p) < q.rad + rad + .03)) continue;
-        placed.push({ p, rad });
-        place(n, drop(rad, 1 + r() * .25), u, vv, r() * 3);
-      }
-      if (i === 2 || i === 0) { place(n, stud(.03 * n.W), .2, .42); place(n, stud(.024 * n.W), .26, .58); }
-    },
-  },
-  5: { // Moños coquette
-    paint(x, i, r) {
-      const white = i === 0 || i === 3;
-      x.fillStyle = white ? vgrad(x, [[0, '#f6e2ea'], [1, '#fcf1f4']]) : vgrad(x, [[0, i === 2 ? '#ef93b8' : '#f4abc7'], [1, i === 2 ? '#f5b2cc' : '#f8c4d7']]);
-      x.fillRect(0, 0, TW, TH);
-      if (i === 1 || i === 4) {
-        x.fillStyle = '#fffafb'; smile(x, .8, .12, true); x.fill();
-        dots(x, r, 16, 'rgba(255,255,255,.95)', 2, 3.6, [.18, .82, .14, .62]);
-      }
-    },
-    mat: { roughness: .22, clearcoat: 1, clearcoatRoughness: .04, sheen: .5, sheenColor: '#fff0f6' },
-    deco(n, i) {
-      if (i === 0) { place(n, bow(.86 * n.W, jelly('#ff5fa6')), .5, .5); place(n, pearl(.04 * n.W), .24, .4); place(n, pearl(.04 * n.W), .24, .6); }
-      if (i === 1) for (const vv of [.36, .5, .64]) place(n, pearl(.035 * n.W), .2, vv);
-      if (i === 2) { place(n, bow(.9 * n.W, pearlMat()), .5, .5); cluster(n, [[.2, .5, .065, PINK]]); }
-      if (i === 3) { place(n, bow(.6 * n.W, jelly('#ff5fa6')), .32, .5); place(n, pearl(.035 * n.W), .58, .5); place(n, pearl(.03 * n.W), .7, .5); }
-      if (i === 4) { cluster(n, [[.26, .5, .06, PINK]]); place(n, heart(.24 * n.W, jelly('#ff5fa6')), .5, .5); }
-    },
-  },
-  6: { // Ojo de gato galaxia
-    paint(x, i, r) {
-      x.fillStyle = vgrad(x, [[0, '#3b1358'], [1, '#1d0a2d']]); x.fillRect(0, 0, TW, TH);
-      this.band(x, i, [['0', 'rgba(150,80,255,0)'], ['.36', 'rgba(150,80,255,.55)'], ['.5', '#e8adff'], ['.58', '#ff8ad8'], ['.7', 'rgba(255,120,210,.32)'], ['1', 'rgba(255,120,210,0)']]);
-      this.glitter(x, i, r, ['#ffffff', '#ffc6ec', '#d9b8ff']);
-    },
-    rm(x, i, r) {
-      x.fillStyle = 'rgb(0,105,70)'; x.fillRect(0, 0, TW, TH);
-      this.band(x, i, [['0', 'rgba(0,40,230,0)'], ['.4', 'rgba(0,40,230,.7)'], ['.54', 'rgba(0,30,250,1)'], ['.7', 'rgba(0,40,230,.5)'], ['1', 'rgba(0,40,230,0)']]);
-      this.glitter(x, i, r, ['rgb(0,15,255)']);
-    },
-    band(x, i, stops) {
-      x.save(); x.translate(TW * .5, TH * (.5 + (i - 2) * .025)); x.rotate(-.5 + (i - 2) * .06);
-      const g = x.createLinearGradient(0, -TH * .2, 0, TH * .2);
-      for (const [o, c] of stops) g.addColorStop(+o, c);
-      x.fillStyle = g; x.fillRect(-TW * 2, -TH * .2, TW * 4, TH * .4); x.restore();
-    },
-    glitter(x, i, r, colors) {
-      const rr = rng(600 + i);
-      for (let k = 0; k < 320; k++) {
-        const along = rr() * 2 - 1, across = (rr() + rr() + rr() - 1.5) * .45;
-        const a = -.5 + (i - 2) * .06, cx = TW * .5, cy = TH * (.5 + (i - 2) * .025);
-        const px = cx + Math.cos(a) * along * TW * 1.2 - Math.sin(a) * across * TH * .4;
-        const py = cy + Math.sin(a) * along * TW * 1.2 + Math.cos(a) * across * TH * .4;
-        x.fillStyle = colors[k % colors.length];
-        x.beginPath(); x.arc(px, py, .6 + rr() * 1.3, 0, Math.PI * 2); x.fill();
-      }
-    },
-    mat: { roughness: 1, metalness: 1, clearcoat: 1, clearcoatRoughness: .03, iridescence: .35, iridescenceIOR: 1.5 },
-    deco(n, i) {
-      if (i === 3) { place(n, star(.3 * n.W, chrome('#eeeef6')), .62, .46, .2); cluster(n, [[.2, .5, .085, PURPLE], [.27, .28, .06, CLEAR], [.28, .72, .05, LILAC], [.34, .46, .035, CLEAR]]); }
-      if (i === 2) cluster(n, [[.2, .5, .1, CLEAR], [.29, .27, .065, PURPLE], [.29, .73, .065, PINK], [.37, .5, .045, LILAC], [.17, .25, .04, CLEAR], [.17, .75, .04, CLEAR]]);
-      if (i === 0) { place(n, star(.32 * n.W, chrome('#eeeef6')), .56, .5, -.15); cluster(n, [[.24, .4, .06, PURPLE], [.24, .6, .06, CLEAR]]); }
-      if (i === 1) { place(n, star(.15 * n.W, chrome('#eeeef6')), .72, .42, .4); place(n, star(.12 * n.W, chrome('#f6b3d2')), .54, .6, .1); }
-      if (i === 4) cluster(n, [[.26, .5, .065, PURPLE]]);
-    },
-  },
-};
-
-/* ---------- Escena de cada diseño ---------- */
-function buildSet(d) {
-  const look = LOOKS[d.id], r = rng(d.id * 97), scene = new THREE.Scene();
-  scene.environment = ENV;
-  const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(-3, 5, 7); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xffe6f2, .6); rim.position.set(4, -2, 3); scene.add(rim);
-  const set = new THREE.Group();
-  FINGERS.forEach((f, i) => {
-    const nail = buildNail(d.shape, f.W, f.Lf);
-    const [c] = canvas2d(); const x = c.getContext('2d'); look.paint.call(look, x, i, rng(d.id * 31 + i));
-    const params = { map: tex(c, true), ...look.mat };
-    if (look.rm) { const [c2] = canvas2d(); look.rm.call(look, c2.getContext('2d'), i, rng(d.id * 31 + i)); const t = tex(c2, false); params.roughnessMap = t; params.metalnessMap = t; }
-    const mesh = new THREE.Mesh(nail.geo, new THREE.MeshPhysicalMaterial(params));
-    nail.group = new THREE.Group(); nail.group.add(mesh);
-    look.deco(nail, i, r);
-    nail.group.position.set(f.x, f.y - nail.L * .5, 0);
-    nail.group.rotation.set(-.12, 0, f.rz);
-    set.add(nail.group);
-  });
-  const box = new THREE.Box3().setFromObject(set), center = box.getCenter(new THREE.Vector3());
-  set.position.sub(center);
-  const pivot = new THREE.Group(); pivot.add(set); scene.add(pivot);
-  const size = box.getSize(new THREE.Vector3());
-  return { scene, pivot, size, offset: 0, hold: false, phase: d.id * 1.7, live: false };
-}
-
-function fit(cam, size, aspect, margin = 1.06) {
-  cam.aspect = aspect;
-  const t = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
-  const dist = Math.max(size.y / 2 / t, size.x / 2 / (t * aspect)) * margin + size.z * .5;
-  cam.position.set(0, dist * .1, dist); cam.lookAt(0, 0, 0); cam.updateProjectionMatrix();
-  return dist;
-}
-
-const items = new Map();
-document.querySelectorAll('.card').forEach(card => {
-  const id = +card.dataset.id, d = DESIGNS.find(x => x.id === id);
-  const view = card.querySelector('.view'), cv = view.querySelector('canvas');
-  const it = buildSet(d);
-  Object.assign(it, { id, view, cv, ctx: cv.getContext('2d'), cam: new THREE.PerspectiveCamera(24, 1.5, .1, 200), visible: false });
-  items.set(id, it);
-
-  new ResizeObserver(() => {
-    const w = Math.max(2, Math.round(view.clientWidth * DPR)), h = Math.max(2, Math.round(view.clientHeight * DPR));
-    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-    fit(it.cam, it.size, w / h);
-  }).observe(view);
-
-  // Deslizar de lado para girar; tocar para ver de cerca
-  let start = null;
-  view.addEventListener('pointerdown', e => { start = { x: e.clientX, y: e.clientY, off: it.offset, t: performance.now(), moved: false }; });
-  view.addEventListener('pointermove', e => {
-    if (!start) return;
-    const dx = e.clientX - start.x;
-    if (Math.abs(dx) > 6) { start.moved = true; it.hold = true; }
-    if (start.moved) it.offset = start.off + dx * .011;
-  });
-  const end = e => {
-    if (!start) return;
-    const tap = !start.moved && Math.hypot(e.clientX - start.x, e.clientY - start.y) < 8 && performance.now() - start.t < 450;
-    start = null; it.hold = false;
-    if (tap && e.type === 'pointerup') openModal(id);
-  };
-  view.addEventListener('pointerup', end);
-  view.addEventListener('pointercancel', end);
-});
-
-const io = new IntersectionObserver(es => es.forEach(e => { items.get(+e.target.closest('.card').dataset.id).visible = e.isIntersecting; }), { rootMargin: '120px 0px' });
-items.forEach(it => io.observe(it.view));
-
-/* ---------- Vista de cerca ---------- */
-const mCam = new THREE.PerspectiveCamera(24, 1, .05, 200);
-const controls = new THREE.OrbitControls(mCam, mCanvas);
-Object.assign(controls, { enablePan: false, enableDamping: true, dampingFactor: .08, rotateSpeed: .8,
-  minAzimuthAngle: -1.25, maxAzimuthAngle: 1.25, minPolarAngle: .55, maxPolarAngle: 2.3 });
-const mCtx = mCanvas.getContext('2d');
-let mItem = null;
-const mResize = () => {
-  if (!mItem) return;
-  const w = Math.max(2, Math.round(mCanvas.clientWidth * DPR)), h = Math.max(2, Math.round(mCanvas.clientHeight * DPR));
-  if (mCanvas.width !== w || mCanvas.height !== h) { mCanvas.width = w; mCanvas.height = h; }
-  mCam.aspect = w / h; mCam.updateProjectionMatrix();
-};
-new ResizeObserver(mResize).observe(mCanvas);
-function startModal(id) {
-  mItem = items.get(id); mItem.offset = 0;
-  mResize();
-  const dist = fit(mCam, mItem.size, mCanvas.width / mCanvas.height, 1.06);
-  controls.target.set(0, 0, 0); controls.minDistance = dist * .3; controls.maxDistance = dist * 1.25;
-  controls.update();
-}
-function stopModal() { mItem = null; }
-
-/* ---------- Dibujo ---------- */
-function paint(it, cam, cv, ctx) {
-  if (gl.domElement.width !== cv.width || gl.domElement.height !== cv.height) gl.setSize(cv.width, cv.height, false);
-  gl.render(it.scene, cam);
-  ctx.clearRect(0, 0, cv.width, cv.height);
-  ctx.drawImage(gl.domElement, 0, 0);
-  if (!it.live && it.view) { it.live = true; it.view.classList.add('live'); }
-}
-function frame(t) {
-  requestAnimationFrame(frame);
-  if (document.hidden) return;
-  if (mItem) {
-    const p = mItem.pivot;
-    p.rotation.y += (0 - p.rotation.y) * .1; p.rotation.x += (.04 - p.rotation.x) * .1;
-    controls.update();
-    paint(mItem, mCam, mCanvas, mCtx);
-    return;
-  }
-  items.forEach(it => {
-    if (!it.visible) return;
-    if (!it.hold) it.offset *= .985;
-    const sway = REDUCED ? 0 : Math.sin(t * .00055 + it.phase) * .38;
-    it.pivot.rotation.y = sway + it.offset;
-    it.pivot.rotation.x = .08 + (REDUCED ? 0 : Math.sin(t * .0004 + it.phase) * .04);
-    paint(it, it.cam, it.cv, it.ctx);
-  });
-}
-requestAnimationFrame(frame);
-window.__unas = { items, gl };
-</script>
+<script type="module" src="app.js"></script>
 </body>
 </html>
