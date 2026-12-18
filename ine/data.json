@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-18T17:42:38+00:00",
+ "generado": "2026-12-18T21:57:22+00:00",
  "fuente": "https://portal.ine.mx",
  "anios": [
   2024,
@@ -39125,13 +39125,99 @@
     {
      "nombre": "Video de la sesión",
      "url": "https://www.youtube.com/watch?v=yEFhYhX9W90"
-    },
-    {
-     "nombre": "Apartados 4.1 al 4.22",
-     "url": "https://www.ine.mx/punto-4-1-al-4-22-de-la-sesion-ordinaria-del-consejo-general-17-de-diciembre-de-2026/"
     }
    ],
    "puntos": [
+    {
+     "punto": "2",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191371/CGor202612-17-ap-2.pdf",
+     "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral por el que se aprueba el proceso técnico operativo y consideraciones generales para la operación del programa de resultados electorales preliminares para el proceso electoral federal 2026-2027.",
+     "anexos": [
+      {
+       "nombre": "Anexo",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191371/CGor202612-17-ap-2-a.pdf"
+      }
+     ],
+     "tipo": "Acuerdo",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191371",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
+     "punto": "3",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191373/CGor202612-17-ap-3.pdf",
+     "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral por el que se determina la ubicación y se instruye la instalación y habilitación de los centros de acopio y transmisión de datos y de los centros de captura y verificación del programa de resultados electorales preliminares para el proceso electoral federal 2026-2027, y se instruye a los Consejos Locales y Distritales a dar seguimiento y supervisión a las labores que se realicen en los centros de acopio y transmisión de datos.",
+     "anexos": [],
+     "tipo": "Acuerdo",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191373",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
+     "punto": "4",
+     "doc": null,
+     "asunto": "Resoluciones del Consejo General del Instituto Nacional Electoral respecto de recursos de revisión interpuestos en contra de diversos acuerdos de Consejos Locales por los que se designan o ratifican, según corresponda, a las Consejeras y Consejeros Electorales de los Consejos Distritales.",
+     "anexos": [
+      {
+       "nombre": "Apartados 4.1 al 4.22",
+       "url": "https://www.ine.mx/punto-4-1-al-4-22-de-la-sesion-ordinaria-del-consejo-general-17-de-diciembre-de-2026/"
+      }
+     ],
+     "tipo": "Resolución",
+     "ficha": "",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
+     "punto": "6",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191414/CGor202612-17-ip-6.pdf",
+     "asunto": "Informe mensual de actividades del Comité Técnico de Evaluación del Padrón Electoral 2026-2027. Noviembre de 2026.",
+     "anexos": [],
+     "tipo": "Informe",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191414",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
+     "punto": "7",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191415/CGor202612-17-ip-7.pdf",
+     "asunto": "Informe mensual de actividades del Comité Técnico Asesor de los Conteos Rápidos 2026-2027. Noviembre de 2026.",
+     "anexos": [],
+     "tipo": "Informe",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191415",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
+     "punto": "8",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191374/CGor202612-17-ap-8.pdf",
+     "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral, por el que se aprueba que las credenciales para votar expedidas en territorio nacional y en el extranjero, cuya vigencia concluya el 31 de diciembre de 2026, continúen vigentes hasta el día de la Jornada Electoral de las elecciones ordinarias y, en su caso, extraordinarias que se celebren con motivo del proceso electoral federal y locales 2026-2027.",
+     "anexos": [],
+     "tipo": "Acuerdo",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191374",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
+     "punto": "9",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191375/CGor202612-17-ap-9.pdf",
+     "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral por el que se determina el lugar de marcaje en las credenciales para votar expedidas en territorio nacional y en el extranjero, durante las jornadas electorales de los procesos electorales federal y locales 2026-2027, así como de las elecciones extraordinarias que, en su caso, deriven de éstos, en cumplimiento del artículo 97 del Reglamento de Elecciones del Instituto Nacional Electoral.",
+     "anexos": [],
+     "tipo": "Acuerdo",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191375",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
+     "punto": "11",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191376/CGor202612-17-ap-11.pdf",
+     "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral por el que se da cumplimiento a la sentencia de la Sala Regional Guadalajara del Tribunal Electoral del Poder Judicial de la Federación, recaída al recurso de apelación identificado con el número de expediente SG-RAP-22/2026.",
+     "anexos": [],
+     "tipo": "Acuerdo",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191376",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
     {
      "punto": "12",
      "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191321/CGor202612-17-ip-12.pdf",
@@ -39175,14 +39261,25 @@
       {
        "nombre": "Anexo",
        "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191325/CGor202612-17-ip-15-a.xlsx"
-      },
+      }
+     ],
+     "tipo": "Informe",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191325",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
+     "punto": "16",
+     "doc": null,
+     "asunto": "Resoluciones del Consejo General del Instituto Nacional Electoral, respecto a procedimientos administrativos sancionadores y de queja en materia de fiscalización instaurados en contra de Partidos Políticos Nacionales.",
+     "anexos": [
       {
        "nombre": "Apartados 16.1 al 16.10",
        "url": "https://www.ine.mx/punto-16-1-al-16-10-de-la-sesion-ordinaria-del-consejo-general-17-de-diciembre-de-2026/"
       }
      ],
-     "tipo": "Informe",
-     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191325",
+     "tipo": "Resolución",
+     "ficha": "",
      "clave": "",
      "fecha": "2026-12-17"
     },
@@ -39222,12 +39319,109 @@
      "fecha": "2026-12-17"
     },
     {
+     "punto": "18",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191377/CGor202612-17-ap-18.pdf",
+     "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral por el cual se da respuesta a la consulta planteada por el Partido Revolucionario Institucional en Guanajuato.",
+     "anexos": [],
+     "tipo": "Acuerdo",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191377",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
+     "punto": "19",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191378/CGor202612-17-ap-19.pdf",
+     "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral por el que se aprueban los plazos para la revisión de los informes anuales de ingresos y gastos de los Partidos Políticos Nacionales y Locales, así como de las Agrupaciones Políticas Nacionales, correspondientes al ejercicio dos mil veintiséis.",
+     "anexos": [],
+     "tipo": "Acuerdo",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191378",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
+     "punto": "20",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191412/CGor202612-17-rp-20.pdf",
+     "asunto": "Resolución del Consejo General del Instituto Nacional Electoral por el que, en acatamiento a la sentencia dictada por la Sala Superior del Tribunal Electoral del Poder Judicial de la Federación en el expediente SUP-RAP-251/2026, emite una nueva determinación sobre la procedencia constitucional y legal de las modificaciones a los Estatutos del Partido Político Nacional denominado Somos, en cumplimiento del Punto Segundo de la Resolución INE/CG347/2026.",
+     "anexos": [
+      {
+       "nombre": "Anexo 1",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191412/CGor202612-17-rp-20-a1.pdf"
+      },
+      {
+       "nombre": "Anexo 2",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191412/CGor202612-17-rp-20-a2.pdf"
+      }
+     ],
+     "tipo": "Resolución",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191412",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
+     "punto": "21",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191379/CGor202612-17-ap-21.pdf",
+     "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral por el que, en acatamiento a la sentencia dictada por la Sala Superior del Tribunal Electoral del Poder Judicial de la Federación, recaída en el recurso de apelación identificado con el número de expediente SUP-RAP-214/2026, se modifican los Lineamientos para la protección de los derechos de niñas, niños y adolescentes en materia político-electoral y sus correspondientes anexos aprobados mediante Acuerdo INE/CG527/2026.",
+     "anexos": [
+      {
+       "nombre": "Anexo 1",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191379/CGor202612-17-ap-21-a1.pdf"
+      },
+      {
+       "nombre": "Anexo 2",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191379/CGor202612-17-ap-21-a2.pdf"
+      },
+      {
+       "nombre": "Anexo 3",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191379/CGor202612-17-ap-21-a3.pdf"
+      },
+      {
+       "nombre": "Anexo 4",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191379/CGor202612-17-ap-21-a4.pdf"
+      }
+     ],
+     "tipo": "Acuerdo",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191379",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
      "punto": "23",
      "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191327/CGor202612-17-ip-23.pdf",
      "asunto": "Segundo Informe que presenta la Secretaría Ejecutiva al Consejo General del Instituto Nacional Electoral en materia de encuestas por muestreo, sondeos de opinión, encuestas de salida y conteos rápidos no institucionales, correspondiente al Proceso Electoral Federal 2026-2027.",
      "anexos": [],
      "tipo": "Informe",
      "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191327",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
+     "punto": "24",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191416/CGor202612-17-ip-24.pdf",
+     "asunto": "Informe que presenta la Secretaría del Consejo General en cumplimiento al artículo 36 del Reglamento de Quejas y Denuncias del Instituto Nacional Electoral.",
+     "anexos": [
+      {
+       "nombre": "Anexo 1",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191416/CGor202612-17-ip-24-a1.xlsx"
+      },
+      {
+       "nombre": "Anexo 2",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191416/CGor202612-17-ip-24-a2.xlsx"
+      },
+      {
+       "nombre": "Anexo 3",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191416/CGor202612-17-ip-24-a3.xlsx"
+      },
+      {
+       "nombre": "Anexo 4",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191416/CGor202612-17-ip-24-a4.pdf"
+      },
+      {
+       "nombre": "Anexo 5",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191416/CGor202612-17-ip-24-a5.pdf"
+      }
+     ],
+     "tipo": "Informe",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191416",
      "clave": "",
      "fecha": "2026-12-17"
     },
@@ -39273,6 +39467,33 @@
      ],
      "tipo": "Informe",
      "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191361",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
+     "punto": "28",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191380/CGor202612-17-ap-28.pdf",
+     "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral por el que se aprueba la delimitación territorial de las demarcaciones electorales del Municipio de Bahía de Banderas, Nayarit, a propuesta de la Junta General Ejecutiva.",
+     "anexos": [
+      {
+       "nombre": "Anexo 1",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191380/CGor202612-17-ap-28-a1.pdf"
+      },
+      {
+       "nombre": "Anexo 2",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191380/CGor202612-17-ap-28-a2.pdf"
+      },
+      {
+       "nombre": "Anexo 3",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191380/CGor202612-17-ap-28-a3.pdf"
+      },
+      {
+       "nombre": "Anexo 4",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191380/CGor202612-17-ap-28-a4.pdf"
+      }
+     ],
+     "tipo": "Acuerdo",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191380",
      "clave": "",
      "fecha": "2026-12-17"
     }
