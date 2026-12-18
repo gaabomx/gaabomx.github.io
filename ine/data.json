@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-17T19:44:25+00:00",
+ "generado": "2026-12-18T00:32:26+00:00",
  "fuente": "https://portal.ine.mx",
  "anios": [
   2024,
@@ -39088,6 +39088,23 @@
    ]
   },
   {
+   "url": "https://portal.ine.mx/sesion-extraordinaria-del-consejo-general-17-de-diciembre-de-2026-al-termino/",
+   "titulo": "Sesión Extraordinaria del Consejo General, 17 de diciembre de 2026 (Al término)",
+   "tipo": "Extraordinaria",
+   "fecha": "2026-12-17",
+   "docs": [
+    {
+     "nombre": "Orden del día",
+     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191330/CGex202612-17-Orden.pdf"
+    },
+    {
+     "nombre": "Video de la sesión",
+     "url": "https://www.youtube.com/watch?v=yEFhYhX9W90"
+    }
+   ],
+   "puntos": []
+  },
+  {
    "url": "https://portal.ine.mx/sesion-ordinaria-del-consejo-general-17-de-diciembre-de-2026/",
    "titulo": "Sesión Ordinaria del Consejo General, 17 de diciembre de 2026",
    "tipo": "Ordinaria",
@@ -39208,6 +39225,21 @@
      ],
      "tipo": "Informe",
      "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191328",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
+     "punto": "26.1",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191329/CGor202612-17-ip-26-1.pdf",
+     "asunto": "Informe General de la Secretaría Ejecutiva respecto al inventario de actuaciones, auditorías y estado procesal de las diligencias realizadas en cumplimiento al punto séptimo del Acuerdo INE/CG728/2026, correspondiente a diciembre de 2026.",
+     "anexos": [
+      {
+       "nombre": "Anexo",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191329/CGor202612-17-ip-26-1-a.pdf"
+      }
+     ],
+     "tipo": "Informe",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191329",
      "clave": "",
      "fecha": "2026-12-17"
     }
