@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pame, elige tus uñas 3D</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f1ec">
+<meta name="description" content="Diseños de uñas 3D en rosa y morado. Seis nuevos cada 4 días, una colección fija y un diseñador propio.">
+<meta property="og:title" content="Pame, elige tus uñas 3D">
+<meta property="og:description" content="Diseños en rosa y morado: seis nuevos cada 4 días. Gira cada uno y elige tu favorito.">
+<meta property="og:image" content="https://gaabomx.github.io/unas-3d-pame/img/portada.jpg">
+<meta property="og:url" content="https://gaabomx.github.io/unas-3d-pame/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="modulepreload" href="three.min.js">
+<link rel="modulepreload" href="motor.js">
+<link rel="modulepreload" href="disenos.js">
+<style>
+  :root{
+    --paper:#f6f1ec; --ink:#1f1a1c; --mute:#6d6266; --line:#d9ccc5; --stage:#ece2dc; --rose:#c2477a;
+    --r:20px; --gap:clamp(16px,2.4vw,28px); --side:clamp(18px,4vw,48px);
+    --serif:"Instrument Serif", Georgia, "Times New Roman", serif;
+    --sans:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body.locked{overflow:hidden}
+  .wrap{width:min(1200px, 100% - 2*var(--side));margin-inline:auto}
+  [hidden]{display:none !important}
+
+  /* ---------- Portada ---------- */
+  .hero{min-height:min(100svh, 980px);padding:clamp(28px,5vw,64px) 0 clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);
+    gap:clamp(24px,4vw,56px);align-items:center}
+  .hero-text{display:grid;gap:18px;align-content:center;justify-items:start}
+  .eyebrow{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px,8.4vw,112px);line-height:.92;letter-spacing:-.015em}
+  h1 em{font-style:italic}
+  .lead{max-width:46ch;font-size:clamp(16px,1.45vw,18px);line-height:1.55;color:#4b4145}
+  .live{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--rose);position:relative;flex:none}
+  .dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--rose);opacity:0;animation:ping 2.4s ease-out infinite}
+  @keyframes ping{0%{transform:scale(.4);opacity:.7}80%,100%{transform:scale(1.25);opacity:0}}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .hero .view{aspect-ratio:4/3}
+  @media (max-width:900px){
+    .hero{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:clamp(36px,8vw,64px)}
+    .hero .view{aspect-ratio:3/2}
+  }
+
+  /* ---------- Secciones ---------- */
+  .sec{padding:clamp(64px,9vw,120px) 0 0;scroll-margin-top:8px}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap;margin-bottom:clamp(28px,3.6vw,44px)}
+  .sec-head > div{display:grid;gap:12px;max-width:62ch;justify-items:start}
+  .h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5.4vw,72px);line-height:.95;letter-spacing:-.01em}
+  .sub{font-size:clamp(15.5px,1.35vw,17px);line-height:1.55;color:#4b4145;max-width:56ch}
+  .count{display:grid;gap:6px;text-align:right;font-variant-numeric:tabular-nums}
+  .count span{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+  .count b{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.2vw,44px);line-height:1;white-space:nowrap}
+  @media (max-width:679px){.count{text-align:left}}
+
+  /* ---------- Tarjetas ---------- */
+  .grid{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(34px,4vw,52px) var(--gap)}
+  @media (max-width:1023px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:679px){.grid{grid-template-columns:minmax(0,1fr)}}
+
+  .card{scroll-margin-top:24px;min-width:0}
+  .view{position:relative;aspect-ratio:3/2;border-radius:var(--r);overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+    background:radial-gradient(120% 95% at 50% 36%, #faf5f2 0%, var(--stage) 72%);transition:box-shadow .25s ease}
+  .view:active{cursor:grabbing}
+  .view canvas,.view img{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .view img{object-fit:cover;transition:opacity .5s ease}
+  .view.listo img{opacity:0}
+  .card.chosen .view{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--rose)}
+  .tag{position:absolute;left:14px;top:14px;z-index:2;background:var(--rose);color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    padding:7px 11px;border-radius:999px;opacity:0;transform:translateY(-4px);transition:opacity .25s ease,transform .25s ease;pointer-events:none}
+  .card.chosen .tag{opacity:1;transform:none}
+  .wait{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:var(--mute);transition:opacity .3s ease;pointer-events:none}
+  .view.listo .wait,.view img + canvas + .wait,.view img ~ .wait{opacity:0}
+  .sin3d .wait{opacity:1}
+
+  .info{padding-top:16px;display:grid;gap:7px;justify-items:start}
+  .title{display:flex;align-items:baseline;gap:12px;min-width:0}
+  .num{font-size:13px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums;letter-spacing:.06em;flex:none}
+  .name{font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.5vw,34px);line-height:1;overflow-wrap:anywhere}
+  .spec{font-size:14.5px;line-height:1.45;color:var(--mute);max-width:46ch}
+  .actions{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+
+  .btn{font:600 15px/1 var(--sans);border-radius:999px;padding:13px 20px;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    transition:transform .15s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease, opacity .2s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:scale(.97)}
+  .btn:disabled{opacity:.55;cursor:progress;transform:none}
+  .btn:focus-visible,.view:focus-visible,.chip:focus-visible,textarea:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+  .pick{background:var(--ink);color:var(--paper)}
+  .ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+  .ghost:hover{box-shadow:inset 0 0 0 1px #a99a93}
+  .card.chosen .pick{background:var(--rose)}
+
+  /* ---------- Su elección (cuando se abre el enlace de WhatsApp) ---------- */
+  .suya{padding-top:clamp(28px,4vw,48px)}
+  .suya .card{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center}
+  .suya .name{font-size:clamp(36px,4vw,56px)}
+  @media (max-width:820px){.suya .card{grid-template-columns:minmax(0,1fr)}}
+
+  /* ---------- IA ---------- */
+  .ia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4.5vw,64px);align-items:start}
+  @media (max-width:900px){.ia{grid-template-columns:minmax(0,1fr)}}
+  .form{display:grid;gap:12px}
+  .lbl{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:10px}
+  textarea{font:16px/1.5 var(--sans);color:var(--ink);background:#fffaf7;border:1px solid var(--line);border-radius:16px;padding:14px 16px;resize:vertical;min-height:104px;width:100%}
+  textarea::placeholder{color:#9a8d90}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font:500 14px/1 var(--sans);color:var(--ink);background:transparent;border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:999px;padding:10px 14px;cursor:pointer;
+    transition:box-shadow .2s ease, background-color .2s ease, color .2s ease, transform .15s ease}
+  .chip:hover{box-shadow:inset 0 0 0 1px #a99a93}
+  .chip:active{transform:scale(.97)}
+  .chip[aria-checked="true"]{background:var(--ink);color:var(--paper);box-shadow:none}
+  .crear{margin-top:14px;justify-self:start;padding:16px 26px;font-size:16px}
+  .estado{font-size:14.5px;line-height:1.45;color:var(--mute);min-height:1.45em}
+  .res .view{aspect-ratio:4/3}
+  .origen{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+  .res .view canvas{transition:opacity .3s ease}
+  .res .view.cargando canvas{opacity:.3}
+  .res .wait b{font-weight:600;color:var(--ink);opacity:0;transition:opacity .3s ease}
+  .res .view.cargando .wait,.res .view.cargando .wait b{opacity:1}
+  .mios{margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--line);padding-top:clamp(24px,3vw,36px)}
+  .mios h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.6vw,36px);margin-bottom:20px}
+  .mini{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px var(--gap)}
+  @media (max-width:1023px){.mini{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:679px){.mini{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .mini .name{font-size:22px}
+  .mini .info{padding-top:10px;gap:4px}
+  .mini .actions{margin-top:6px}
+  .mini .btn{padding:10px 14px;font-size:14px}
+  .mini .tag{left:8px;top:8px;font-size:10px;padding:5px 8px}
+
+  /* ---------- Pie y barra ---------- */
+  .note{margin:clamp(64px,9vw,120px) auto 0;padding:28px 0 calc(130px + env(safe-area-inset-bottom));border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14.5px;line-height:1.5;color:var(--mute)}
+  .note p{max-width:58ch}
+
+  .bar{position:fixed;z-index:10;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));width:min(640px, 100% - 24px);
+    transform:translate(-50%,160%);visibility:hidden;transition:transform .5s cubic-bezier(.2,1,.3,1),visibility 0s .5s;
+    background:var(--ink);color:var(--paper);border-radius:999px;padding:9px 9px 9px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 18px 50px rgba(31,26,28,.28)}
+  .bar.on{transform:translate(-50%,0);visibility:visible;transition:transform .5s cubic-bezier(.2,1,.3,1)}
+  .bar p{font-size:15px;line-height:1.2;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bar b{font-family:var(--serif);font-weight:400;font-size:21px}
+  .bar .btn{background:var(--paper);color:var(--ink);white-space:nowrap;flex:none}
+  @media (max-width:540px){
+    .bar{border-radius:22px;flex-direction:column;align-items:stretch;padding:14px;gap:12px;text-align:center}
+  }
+
+  /* ---------- Vista de cerca ---------- */
+  .modal{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;
+    background:radial-gradient(110% 75% at 50% 45%, #faf5f2 0%, var(--stage) 75%)}
+  .mtop,.mbot{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px var(--side)}
+  .mtop{padding-top:calc(16px + env(safe-area-inset-top));align-items:flex-start}
+  .mbot{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+  .mtop .title{display:grid;gap:6px}
+  .mhint{font-size:14px;color:var(--mute)}
+  #mCanvas{flex:1;min-height:0;width:100%;display:block;touch-action:none;cursor:grab}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .bar,.view img,.tag,.btn,.chip,.wait,.res .view canvas{transition:none}
+    .dot::after{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap hero">
+  <div class="hero-text">
+    <p class="eyebrow">Para Pame</p>
+    <h1>Elige tus uñas <em>3D</em></h1>
+    <p class="lead">Diseños en rosa y morado con acabado brillante, gemas y detalles en relieve. Gíralos, velos de cerca y quédate con tu favorito. Cada 4 días llegan 6 nuevos, y si se te ocurre otro, lo puedes diseñar tú.</p>
+    <p class="live"><span class="dot" aria-hidden="true"></span><span id="heroLive">En vivo · Ronda 1</span></p>
+    <div class="hero-cta">
+      <a class="btn pick" href="#ronda">Ver los nuevos</a>
+      <a class="btn ghost" href="#ia">Diseñar el mío</a>
+    </div>
+  </div>
+  <div class="card" id="heroCard">
+    <div class="view" tabindex="0" role="button" aria-label="Ver de cerca">
+      <canvas aria-hidden="true"></canvas>
+      <span class="tag">Tu elección</span>
+      <span class="wait">Preparando 3D…</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap suya" id="suya" hidden>
+    <div class="card chosen" id="suyaCard">
+      <div class="view" tabindex="0" role="button" aria-label="Ver de cerca">
+        <canvas aria-hidden="true"></canvas>
+        <span class="tag">Su elección</span>
+        <span class="wait">Preparando 3D…</span>
+      </div>
+      <div class="info">
+        <p class="eyebrow">Pame eligió</p>
+        <h2 class="name" id="suyaName"></h2>
+        <p class="spec" id="suyaSpec"></p>
+        <div class="actions"><button class="btn ghost" data-zoom>Ver de cerca</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="ronda">
+    <div class="sec-head">
+      <div>
+        <p class="live"><span class="dot" aria-hidden="true"></span><span id="rondaNum">En vivo · Ronda 1</span></p>
+        <h2 class="h2">Nuevos de esta ronda</h2>
+        <p class="sub" id="rondaFechas">Seis diseños nuevos cada 4 días. Cuando termine la cuenta aparecen otros seis, sin recargar la página.</p>
+      </div>
+      <p class="count"><span>Cambian en</span><b id="cuenta">—</b></p>
+    </div>
+    <ol class="grid" id="gridRonda"></ol>
+  </section>
+
+  <section class="wrap sec" id="ia">
+    <div class="ia">
+      <div class="form">
+        <p class="eyebrow">Tu propio diseño</p>
+        <h2 class="h2">Diseña el tuyo</h2>
+        <p class="sub">Escribe tu idea como se la dirías a tu manicurista: colores, acabado y adornos. Se convierte en un diseño 3D con la forma de uña que elijas.</p>
+        <label class="lbl" for="idea">Tu idea</label>
+        <textarea id="idea" maxlength="300" rows="3" placeholder="Ej. francesa lila con perlas y un moño en el anular"></textarea>
+        <div class="chips" id="ideas" aria-label="Ideas para empezar"></div>
+        <p class="lbl" id="formaLbl">Forma</p>
+        <div class="chips" id="formas" role="radiogroup" aria-labelledby="formaLbl"></div>
+        <button class="btn pick crear" id="crear">Crear diseño</button>
+        <p class="estado" id="estado" aria-live="polite"></p>
+      </div>
+      <div class="card res" id="res">
+        <div class="view" tabindex="0" role="button" aria-label="Ver de cerca">
+          <canvas aria-hidden="true"></canvas>
+          <span class="tag">Tu elección</span>
+          <span class="wait"><b>Diseñando…</b></span>
+        </div>
+        <div class="info">
+          <span class="origen" id="resOrigen">Ejemplo</span>
+          <h3 class="name" id="resName"></h3>
+          <p class="spec" id="resSpec"></p>
+          <div class="actions">
+            <button class="btn ghost" id="otra">Otra versión</button>
+            <button class="btn pick" data-pick>Elegir este</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mios" id="mios" hidden>
+      <h3>Tus diseños</h3>
+      <ol class="mini" id="gridMios"></ol>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="coleccion">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Siempre aquí</p>
+        <h2 class="h2">Colección</h2>
+        <p class="sub">Doce diseños fijos, entre ellos los seis primeros que te hice. Estos no cambian.</p>
+      </div>
+    </div>
+    <ol class="grid" id="gridColeccion"></ol>
+  </section>
+
+  <footer class="wrap note">
+    <p>Para tu cita: enséñale a tu manicurista el diseño que elijas. Debajo de cada uno vienen la forma, los colores y los detalles.</p>
+  </footer>
+</main>
+
+<div class="bar" id="bar" role="status" aria-live="polite">
+  <p><span id="barLabel">Elegiste</span> <b id="barName"></b></p>
+  <a class="btn" id="send" target="_blank" rel="noopener">Mandármelo por WhatsApp</a>
+</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mName">
+  <div class="mtop">
+    <div class="title"><h2 class="name" id="mName"></h2><p class="spec" id="mSpec"></p></div>
+    <button class="btn ghost" id="mClose">Cerrar</button>
+  </div>
+  <canvas id="mCanvas" aria-label="Vista 3D de cerca"></canvas>
+  <div class="mbot">
+    <p class="mhint">Gira con un dedo y pellizca para acercar</p>
+    <button class="btn pick" id="mPick">Elegir este</button>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

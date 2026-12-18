@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-12T14:45:36+00:00",
+ "generado": "2026-12-18T17:42:38+00:00",
  "fuente": "https://portal.ine.mx",
  "anios": [
   2024,
@@ -39051,6 +39051,16 @@
      "fecha": "2026-12-10"
     },
     {
+     "punto": "3",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191225/CGex202612-10-rp-3.pdf",
+     "asunto": "Resolución del Consejo General del Instituto Nacional Electoral, respecto del procedimiento de remoción de Consejeras y Consejeros Electorales identificado con la clave de expediente UT/SCG/PRCE/RASE/CG/22/2025 y su acumulado UT/SCG/PRCE/CG/23/2025, formado con motivo de la queja presentada por René Augusto Sosa Enríquez, en contra de Marisol Alicia Delgadillo Morales, Mabel Aseret Hernández Meneses, Quintín Antar Dovarganes Escandón, María De Lourdes Fernández Martínez, Maty Lezama Martínez, Fernando García Ramos y María Fernanda Sánchez Rubio, Consejeros y Consejeras Electorales del Organismo Público Local Electoral de Veracruz, por la presunta realización de conductas que podrían configurar alguna de las causales de remoción previstas en el artículo 102, párrafo 2, de la Ley General de Instituciones y Procedimientos Electorales.",
+     "anexos": [],
+     "tipo": "Resolución",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191225",
+     "clave": "",
+     "fecha": "2026-12-10"
+    },
+    {
      "punto": "4",
      "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191210/CGex202612-10-ip-4.pdf",
      "asunto": "Informe trimestral de avances del Voto de las Mexicanas y los Mexicanos Residentes en el Extranjero, periodo del 1° de septiembre al 30 de noviembre de 2026.",
@@ -39059,16 +39069,214 @@
      "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191210",
      "clave": "",
      "fecha": "2026-12-10"
+    },
+    {
+     "punto": "5",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191226/CGex202612-10-ap-5.pdf",
+     "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral por el que se aprueba el presupuesto para el ejercicio fiscal del año 2027, el cual refleja el ajuste realizado por la Cámara de Diputados.",
+     "anexos": [
+      {
+       "nombre": "Anexo",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191226/CGex202612-10-ap-5-a.pdf"
+      }
+     ],
+     "tipo": "Acuerdo",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191226",
+     "clave": "",
+     "fecha": "2026-12-10"
     }
    ]
+  },
+  {
+   "url": "https://portal.ine.mx/sesion-extraordinaria-del-consejo-general-17-de-diciembre-de-2026-al-termino/",
+   "titulo": "Sesión Extraordinaria del Consejo General, 17 de diciembre de 2026 (Al término)",
+   "tipo": "Extraordinaria",
+   "fecha": "2026-12-17",
+   "docs": [
+    {
+     "nombre": "Orden del día",
+     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191330/CGex202612-17-Orden.pdf"
+    },
+    {
+     "nombre": "Versión Estenográfica",
+     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191359/CGex202612-17-VE.pdf"
+    },
+    {
+     "nombre": "Video de la sesión",
+     "url": "https://www.youtube.com/watch?v=yEFhYhX9W90"
+    }
+   ],
+   "puntos": []
   },
   {
    "url": "https://portal.ine.mx/sesion-ordinaria-del-consejo-general-17-de-diciembre-de-2026/",
    "titulo": "Sesión Ordinaria del Consejo General, 17 de diciembre de 2026",
    "tipo": "Ordinaria",
    "fecha": "2026-12-17",
-   "docs": [],
-   "puntos": []
+   "docs": [
+    {
+     "nombre": "Orden del día",
+     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191320/CGor202612-17-Orden.pdf"
+    },
+    {
+     "nombre": "Versión Estenográfica",
+     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191358/CGor202612-17-VE.pdf"
+    },
+    {
+     "nombre": "Video de la sesión",
+     "url": "https://www.youtube.com/watch?v=yEFhYhX9W90"
+    },
+    {
+     "nombre": "Apartados 4.1 al 4.22",
+     "url": "https://www.ine.mx/punto-4-1-al-4-22-de-la-sesion-ordinaria-del-consejo-general-17-de-diciembre-de-2026/"
+    }
+   ],
+   "puntos": [
+    {
+     "punto": "12",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191321/CGor202612-17-ip-12.pdf",
+     "asunto": "Tercer Informe que presenta la Coordinación de Asuntos Internacionales sobre las actividades relativas a la invitación, atención e información de las personas visitantes extranjeras en el proceso electoral federal y los procesos electorales locales concurrentes 2026-2027.",
+     "anexos": [],
+     "tipo": "Informe",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191321",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
+     "punto": "13",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191323/CGor202612-17-ip-13.pdf",
+     "asunto": "Informe sobre el cumplimiento de acuerdos y resoluciones del Consejo General del Instituto Nacional Electoral.",
+     "anexos": [
+      {
+       "nombre": "Anexo",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191323/CGor202612-17-ip-13-a.pdf"
+      }
+     ],
+     "tipo": "Informe",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191323",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
+     "punto": "14",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191360/CGor202612-17-ip-14.pdf",
+     "asunto": "Informe de seguimiento sobre la situación presupuestal de los Organismos Públicos Locales 2026.",
+     "anexos": [],
+     "tipo": "Informe",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191360",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
+     "punto": "15",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191325/CGor202612-17-ip-15.pdf",
+     "asunto": "Tercer informe de seguimiento al plan integral y calendarios de coordinación de los procesos electorales locales concurrentes con el federal 2026-2027.",
+     "anexos": [
+      {
+       "nombre": "Anexo",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191325/CGor202612-17-ip-15-a.xlsx"
+      },
+      {
+       "nombre": "Apartados 16.1 al 16.10",
+       "url": "https://www.ine.mx/punto-16-1-al-16-10-de-la-sesion-ordinaria-del-consejo-general-17-de-diciembre-de-2026/"
+      }
+     ],
+     "tipo": "Informe",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191325",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
+     "punto": "17",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191326/CGor202612-17-ip-17.pdf",
+     "asunto": "Informe que presenta la Comisión de Fiscalización respecto del estado jurídico que guardan los Procedimientos Administrativos Sancionadores en materia de fiscalización que se encuentran en trámite, las sanciones impuestas durante 2016 a 2026 y las solicitudes de información y su atención por diversas autoridades, con corte al mes de diciembre de 2026.",
+     "anexos": [
+      {
+       "nombre": "Anexo 1",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191326/CGor202612-17-ip-17-a1.pdf"
+      },
+      {
+       "nombre": "Anexo 2",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191326/CGor202612-17-ip-17-a2.pdf"
+      },
+      {
+       "nombre": "Anexo 3",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191326/CGor202612-17-ip-17-a3.pdf"
+      },
+      {
+       "nombre": "Anexo 4",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191326/CGor202612-17-ip-17-a4.pdf"
+      },
+      {
+       "nombre": "Anexo 5",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191326/CGor202612-17-ip-17-a5.pdf"
+      },
+      {
+       "nombre": "Anexo 6",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191326/CGor202612-17-ip-17-a6.xlsx"
+      }
+     ],
+     "tipo": "Informe",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191326",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
+     "punto": "23",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191327/CGor202612-17-ip-23.pdf",
+     "asunto": "Segundo Informe que presenta la Secretaría Ejecutiva al Consejo General del Instituto Nacional Electoral en materia de encuestas por muestreo, sondeos de opinión, encuestas de salida y conteos rápidos no institucionales, correspondiente al Proceso Electoral Federal 2026-2027.",
+     "anexos": [],
+     "tipo": "Informe",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191327",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
+     "punto": "25",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191328/CGor202612-17-ip-25.pdf",
+     "asunto": "Informe que presenta la Secretaría Ejecutiva al Consejo General, en cumplimiento al artículo 47 del Reglamento de Quejas y Denuncias en Materia de Violencia Política contra las Mujeres en Razón de Género (VPMRG).",
+     "anexos": [
+      {
+       "nombre": "Anexo",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191328/CGor202612-17-ip-25-a.xlsx"
+      }
+     ],
+     "tipo": "Informe",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191328",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
+     "punto": "26.1",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191329/CGor202612-17-ip-26-1.pdf",
+     "asunto": "Informe General de la Secretaría Ejecutiva respecto al inventario de actuaciones, auditorías y estado procesal de las diligencias realizadas en cumplimiento al punto séptimo del Acuerdo INE/CG728/2026, correspondiente a diciembre de 2026.",
+     "anexos": [
+      {
+       "nombre": "Anexo",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191329/CGor202612-17-ip-26-1-a.pdf"
+      }
+     ],
+     "tipo": "Informe",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191329",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
+     "punto": "26.2",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191361/CGor202612-17-ip-26-2.pdf",
+     "asunto": "Plan de trabajo preservación, conservación, sistematización, digitalización y difusión de la memoria documental del IFE/INE, en cumplimiento al punto vigésimo del Acuerdo INE/CG728/2026.",
+     "anexos": [
+      {
+       "nombre": "Anexo",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191361/CGor202612-17-ip-26-2-a.xlsx"
+      }
+     ],
+     "tipo": "Informe",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191361",
+     "clave": "",
+     "fecha": "2026-12-17"
+    }
+   ]
   }
  ]
 }
