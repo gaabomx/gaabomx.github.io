@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-18T00:32:26+00:00",
+ "generado": "2026-12-18T09:31:54+00:00",
  "fuente": "https://portal.ine.mx",
  "anios": [
   2024,
@@ -39098,6 +39098,10 @@
      "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191330/CGex202612-17-Orden.pdf"
     },
     {
+     "nombre": "Versión Estenográfica",
+     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191359/CGex202612-17-VE.pdf"
+    },
+    {
      "nombre": "Video de la sesión",
      "url": "https://www.youtube.com/watch?v=yEFhYhX9W90"
     }
@@ -39113,6 +39117,10 @@
     {
      "nombre": "Orden del día",
      "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191320/CGor202612-17-Orden.pdf"
+    },
+    {
+     "nombre": "Versión Estenográfica",
+     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191358/CGor202612-17-VE.pdf"
     },
     {
      "nombre": "Video de la sesión",
@@ -39146,6 +39154,16 @@
      ],
      "tipo": "Informe",
      "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191323",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
+     "punto": "14",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191360/CGor202612-17-ip-14.pdf",
+     "asunto": "Informe de seguimiento sobre la situación presupuestal de los Organismos Públicos Locales 2026.",
+     "anexos": [],
+     "tipo": "Informe",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191360",
      "clave": "",
      "fecha": "2026-12-17"
     },
@@ -39240,6 +39258,21 @@
      ],
      "tipo": "Informe",
      "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191329",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
+     "punto": "26.2",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191361/CGor202612-17-ip-26-2.pdf",
+     "asunto": "Plan de trabajo preservación, conservación, sistematización, digitalización y difusión de la memoria documental del IFE/INE, en cumplimiento al punto vigésimo del Acuerdo INE/CG728/2026.",
+     "anexos": [
+      {
+       "nombre": "Anexo",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191361/CGor202612-17-ip-26-2-a.xlsx"
+      }
+     ],
+     "tipo": "Informe",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191361",
      "clave": "",
      "fecha": "2026-12-17"
     }
