@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-19T05:07:19+00:00",
+ "generado": "2026-12-19T17:00:29+00:00",
  "fuente": "https://portal.ine.mx",
  "anios": [
   2024,
@@ -38520,6 +38520,10 @@
      "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191048/CGor202611-30-Orden.pdf"
     },
     {
+     "nombre": "Acta",
+     "url": "https://repositoriodocumental.ine.mx/bitstream/handle/123456789/191452/CGor202611-30-Acta.pdf"
+    },
+    {
      "nombre": "Versión Estenográfica",
      "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191078/CGor202611-30-VE.pdf"
     },
@@ -39151,7 +39155,39 @@
      "url": "https://www.youtube.com/watch?v=yEFhYhX9W90"
     }
    ],
-   "puntos": []
+   "puntos": [
+    {
+     "punto": "Único",
+     "doc": "https://repositoriodocumental.ine.mx/bitstream/handle/123456789/191451/CGex202612-17-ap-1.pdf",
+     "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral, por el que, en acatamiento a la sentencia dictada por la Sala Superior del Tribunal Electoral del Poder Judicial de la Federación en el expediente SUP-RAP-234/2026, se ratifica el contenido de los “Lineamientos para la conformación de la Lista Nominal de Electores con Voto Anticipado para el proceso electoral concurrente 2026-2027, y en las elecciones extraordinarias que de éste deriven”, aprobados mediante el Acuerdo INE/CG619/2026.",
+     "anexos": [
+      {
+       "nombre": "Lineamientos",
+       "url": "https://repositoriodocumental.ine.mx/bitstream/handle/123456789/191451/CGex202612-17-ap-1-Lineamientos.pdf"
+      },
+      {
+       "nombre": "Anexo 1",
+       "url": "https://repositoriodocumental.ine.mx/bitstream/handle/123456789/191451/CGex202612-17-ap-1-a1.pdf"
+      },
+      {
+       "nombre": "Anexo 2",
+       "url": "https://repositoriodocumental.ine.mx/bitstream/handle/123456789/191451/CGex202612-17-ap-1-a2.pdf"
+      },
+      {
+       "nombre": "Anexo 3",
+       "url": "https://repositoriodocumental.ine.mx/bitstream/handle/123456789/191451/CGex202612-17-ap-1-a3.pdf"
+      },
+      {
+       "nombre": "Anexo 4",
+       "url": "https://repositoriodocumental.ine.mx/bitstream/handle/123456789/191451/CGex202612-17-ap-1-a4.xlsx"
+      }
+     ],
+     "tipo": "Acuerdo",
+     "ficha": "",
+     "clave": "",
+     "fecha": "2026-12-17"
+    }
+   ]
   },
   {
    "url": "https://portal.ine.mx/sesion-ordinaria-del-consejo-general-17-de-diciembre-de-2026/",
@@ -39179,8 +39215,12 @@
      "asunto": "Actas de las sesiones ordinaria y extraordinaria celebrada el 19 y 30 de noviembre de 2026.",
      "anexos": [
       {
+       "nombre": "Acta 19 de noviembre Extraordinaria",
+       "url": "https://repositoriodocumental.ine.mx/bitstream/handle/123456789/191452/CGex202611-19-Acta.pdf"
+      },
+      {
        "nombre": "Acta 30 de noviembre Ordinaria",
-       "url": "https://ine.mx/sesion-ordinaria-del-consejo-general-30-de-noviembre-de-2026/"
+       "url": "https://repositoriodocumental.ine.mx/bitstream/handle/123456789/191452/CGor202611-30-Acta.pdf"
       }
      ],
      "tipo": "Acta",
