@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-18T21:57:22+00:00",
+ "generado": "2026-12-19T05:07:19+00:00",
  "fuente": "https://portal.ine.mx",
  "anios": [
   2024,
@@ -38663,6 +38663,41 @@
      "fecha": "2026-11-30"
     },
     {
+     "punto": "9",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191433/CGor202611-30-ip-9.pdf",
+     "asunto": "Informe que presenta la Comisión de Fiscalización respecto del estado jurídico que guardan los Procedimientos Administrativos Sancionadores en materia de fiscalización que se encuentran en trámite, las sanciones impuestas durante 2016 a 2026 y las solicitudes de información y su atención por diversas autoridades, con corte al mes de noviembre de 2026.",
+     "anexos": [
+      {
+       "nombre": "Anexo 1",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191433/CGor202611-30-ip-9-a1.pdf"
+      },
+      {
+       "nombre": "Anexo 2",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191433/CGor202611-30-ip-9-a2.pdf"
+      },
+      {
+       "nombre": "Anexo 3",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191433/CGor202611-30-ip-9-a3.pdf"
+      },
+      {
+       "nombre": "Anexo 4",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191433/CGor202611-30-ip-9-a4.pdf"
+      },
+      {
+       "nombre": "Anexo 5",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191433/CGor202611-30-ip-9-a5.pdf"
+      },
+      {
+       "nombre": "Anexo 6",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191433/CGor202611-30-ip-9-a6.xlsx"
+      }
+     ],
+     "tipo": "Informe",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191433",
+     "clave": "",
+     "fecha": "2026-11-30"
+    },
+    {
      "punto": "10",
      "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191086/CGor202611-30-ap-10.pdf",
      "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral por el que se establecen los límites de financiamiento privado para Partidos Políticos Nacionales en el ejercicio 2027 y en el proceso electoral federal ordinario 2026-2027, así como para aspirantes y candidaturas independientes a diputaciones federales en dicho proceso electoral.",
@@ -38733,6 +38768,16 @@
      ],
      "tipo": "Otro",
      "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191077",
+     "clave": "",
+     "fecha": "2026-11-30"
+    },
+    {
+     "punto": "16",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191432/CGor202611-30-ip-16.pdf",
+     "asunto": "Informe preliminar relativo a la verificación del Registro Único de Proveedores y del Padrón de Contratistas en materia de Obras Públicas y Servicios Relacionados con las Mismas del Instituto Nacional Electoral.",
+     "anexos": [],
+     "tipo": "Informe",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191432",
      "clave": "",
      "fecha": "2026-11-30"
     },
@@ -39129,6 +39174,21 @@
    ],
    "puntos": [
     {
+     "punto": "1",
+     "doc": null,
+     "asunto": "Actas de las sesiones ordinaria y extraordinaria celebrada el 19 y 30 de noviembre de 2026.",
+     "anexos": [
+      {
+       "nombre": "Acta 30 de noviembre Ordinaria",
+       "url": "https://ine.mx/sesion-ordinaria-del-consejo-general-30-de-noviembre-de-2026/"
+      }
+     ],
+     "tipo": "Acta",
+     "ficha": "",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
      "punto": "2",
      "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191371/CGor202612-17-ap-2.pdf",
      "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral por el que se aprueba el proceso técnico operativo y consideraciones generales para la operación del programa de resultados electorales preliminares para el proceso electoral federal 2026-2027.",
@@ -39169,6 +39229,16 @@
      "fecha": "2026-12-17"
     },
     {
+     "punto": "5",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191417/CGor202612-17-pt-5.pdf",
+     "asunto": "Programa de Trabajo del Comité Técnico de Evaluación del Padrón Electoral 2026-2027.",
+     "anexos": [],
+     "tipo": "Otro",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191417",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
      "punto": "6",
      "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191414/CGor202612-17-ip-6.pdf",
      "asunto": "Informe mensual de actividades del Comité Técnico de Evaluación del Padrón Electoral 2026-2027. Noviembre de 2026.",
@@ -39205,6 +39275,53 @@
      "anexos": [],
      "tipo": "Acuerdo",
      "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191375",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
+     "punto": "10",
+     "doc": "https://repositoriodocumental.ine.mx/bitstream/handle/123456789/191447/CGor202612-17-ap-10.pdf",
+     "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral, por el que se aprueban los “Lineamientos para la conformación de la Lista Nominal de Electores en Prisión Preventiva para el proceso electoral concurrente 2026-2027 y elecciones extraordinarias que de éste deriven”.",
+     "anexos": [
+      {
+       "nombre": "Lineamientos",
+       "url": "https://repositoriodocumental.ine.mx/bitstream/handle/123456789/191447/CGor202612-17-ap-10-Lineamientos.pdf"
+      },
+      {
+       "nombre": "Anexo 1",
+       "url": "https://repositoriodocumental.ine.mx/bitstream/handle/123456789/191447/CGor202612-17-ap-10-a1.pdf"
+      },
+      {
+       "nombre": "Anexo 2",
+       "url": "https://repositoriodocumental.ine.mx/bitstream/handle/123456789/191447/CGor202612-17-ap-10-a2.pdf"
+      },
+      {
+       "nombre": "Anexo 3",
+       "url": "https://repositoriodocumental.ine.mx/bitstream/handle/123456789/191447/CGor202612-17-ap-10-a3.pdf"
+      },
+      {
+       "nombre": "Anexo 4",
+       "url": "https://repositoriodocumental.ine.mx/bitstream/handle/123456789/191447/CGor202612-17-ap-10-a4.pdf"
+      },
+      {
+       "nombre": "Anexo 5",
+       "url": "https://repositoriodocumental.ine.mx/bitstream/handle/123456789/191447/CGor202612-17-ap-10-a5.pdf"
+      },
+      {
+       "nombre": "Anexo 6",
+       "url": "https://repositoriodocumental.ine.mx/bitstream/handle/123456789/191447/CGor202612-17-ap-10-a6.pdf"
+      },
+      {
+       "nombre": "Anexo 7",
+       "url": "https://repositoriodocumental.ine.mx/bitstream/handle/123456789/191447/CGor202612-17-ap-10-a7.pdf"
+      },
+      {
+       "nombre": "Anexo 8",
+       "url": "https://repositoriodocumental.ine.mx/bitstream/handle/123456789/191447/CGor202612-17-ap-10-a8.xlsx"
+      }
+     ],
+     "tipo": "Acuerdo",
+     "ficha": "",
      "clave": "",
      "fecha": "2026-12-17"
     },
@@ -39381,6 +39498,21 @@
      ],
      "tipo": "Acuerdo",
      "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191379",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
+     "punto": "22",
+     "doc": "https://repositoriodocumental.ine.mx/bitstream/handle/123456789/191448/CGor202612-17-ap-22.pdf",
+     "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral por el que se aprueba la Metodología Única para la elaboración del informe de cumplimiento de la pauta paritaria durante la etapa de campaña de los procesos electorales locales 2026-2027, con el propósito de homologar la clasificación de materiales en radio y televisión por cargo y género, así como la presentación de la información y los resultados por parte de los Organismos Públicos Locales.",
+     "anexos": [
+      {
+       "nombre": "Anexo 1",
+       "url": "https://repositoriodocumental.ine.mx/bitstream/handle/123456789/191448/CGor202612-17-ap-22-a1.pdf"
+      }
+     ],
+     "tipo": "Acuerdo",
+     "ficha": "",
      "clave": "",
      "fecha": "2026-12-17"
     },
