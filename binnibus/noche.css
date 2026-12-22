@@ -16,10 +16,10 @@ i{display:flex;flex:none;font-style:normal}i svg{display:block}em{font-style:nor
 #n-stage{position:relative;width:100%;height:100%;overflow:hidden;overflow:clip;background:#0C0911;font-variant-numeric:tabular-nums}
 #n-back{position:absolute;inset:0;overflow:hidden;overflow:clip;background:var(--bg);transition:transform .62s var(--soft),border-radius .62s var(--soft),opacity .5s;transform-origin:50% 45%}
 #n-stage.push #n-back{transform:scale(.9);border-radius:44px;opacity:.45}
-#n-veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(23,19,31,.88),rgba(23,19,31,0) 150px,rgba(23,19,31,0) 62%,rgba(16,12,22,.85))}
+/* el mapa va completo, sin difuminado arriba ni abajo */#n-veil,#n-sky{display:none!important}
 
 #n-veil,#n-sky{transition:opacity 1s,background .8s}
-.day #n-back{background:#F4F0F8}.day #n-veil{background:linear-gradient(180deg,rgba(244,240,248,.85),rgba(244,240,248,0) 130px)}
+.day #n-back{background:#F4F0F8}
 .day #n-sky{background:linear-gradient(180deg,#A9CDF2 0%,#CFE0F6 24%,rgba(255,226,206,.96) 46%,rgba(247,232,238,.6) 64%,rgba(244,240,248,0) 100%)!important}
 .day .dock{box-shadow:0 14px 40px rgba(40,24,66,.34)}.day #n-top .brand,.day #n-top .rb,.day #n-bloc,.day #n-b3d,.day #n-otop>*,.day .mlab b,.day #n-isle{box-shadow:0 6px 20px rgba(40,24,66,.24)}
 .day .pin u{background:linear-gradient(0deg,rgba(27,16,38,.1),#30283F)}.day .pin::after{background:#30283F}
@@ -291,4 +291,7 @@ i{display:flex;flex:none;font-style:normal}i svg{display:block}em{font-style:nor
 /* el dedo mueve la hoja, no la página: sin esto el navegador corta el deslizamiento */
 .dock,#n-sheet{touch-action:none}
 /* qué Binnis pasan por la parada */
-.pasan{font-weight:600;letter-spacing:.2px}.pasan u{text-decoration:none}.pasan em{font-style:normal;font-weight:400;color:var(--mu)}.pasan u+em{margin-left:5px}.nlab .pasan{display:block;font-size:13px;line-height:1.35;white-space:normal;width:max-content;max-width:176px;text-align:center;margin:1px auto 2px}.lejos .nlab .pasan{display:none}.l2 .pasan{font-size:14.5px;letter-spacing:0}.nlab b{text-align:center}.nlab .pasan{text-wrap:balance}
+.pasan{font-weight:600;letter-spacing:.2px}.pasan u{text-decoration:none}.pasan em{font-style:normal;font-weight:400;color:var(--mu)}.pasan u+em{margin-left:5px}.l2 .pasan{font-size:14.5px;letter-spacing:0}.nlab b{text-align:center}
+/* Vi un Binni: dos toques */
+.vg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.vt{height:62px;border-radius:22px;background:var(--c);color:var(--dk);font-size:21px;font-weight:700;text-align:center;position:relative;overflow:hidden}.vf{display:flex;gap:12px;align-items:flex-start}.vf>b{width:30px;flex:none;font-size:17px;font-weight:600;color:var(--mu);line-height:46px}.vg.n{flex:1;grid-template-columns:repeat(6,1fr);gap:7px}.vg.n .vt{height:46px;border-radius:15px;font-size:18px}
+.vh{display:flex;align-items:center;gap:12px}.vh .tag{font-size:17px;flex:none}.vd{display:flex;flex-direction:column;gap:10px}.vd button{min-height:64px;padding:10px 16px 10px 22px;border-radius:32px;background:var(--c);color:var(--dk);font-size:19px;font-weight:600;line-height:1.15;display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;overflow:hidden}.vd i{flex:none}.sheet .soft{height:54px;border-radius:27px}
