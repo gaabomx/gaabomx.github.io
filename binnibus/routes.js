@@ -1,5 +1,6 @@
 // Lista de rutas: [clave, nombre, significado, recorrido, imagen oficial, cerca del Yu'va, nocturna]
 window.R=[
+ ["C1","Ladeyoo","Camino entre casas","Circuito Centro: Central de Abasto – Parque del Amor – La Merced – El Llano – Mercados",""],
  ["RT-01","Kayaal","","Yuroo Viguera – Yuroo Xoxocotlán","2025/11/RT-01_isotipo_600px.png"],
  ["RT-02","Yii Gap","","Yuroo Viguera – Ciudad Administrativa","2026/08/RT-02.png"],
  ["RA-01","Jnòn","Telar de cintura","San Isidro Monjas – Esquipulas – Centro","2026/02/RA-01-600px.png"],
@@ -24,9 +25,9 @@ window.R=[
  ["RC-02","Fane Kantsini","Tres colibríes","Viguera – Primera Etapa","2026/04/RC-02.png",1],
  ["RC-03","Nisa","Cántaro","San Felipe del Agua – Plaza del Valle","2026/04/RC-03.png"],
  ["RC-04","Atlantekomatl","Concha de mar","Santa Cruz Etla – Fracc. Benito Juárez / Esmeralda – La Experimental – Plaza del Valle","2026/03/RC-04.png"],
- ["RC-05","Xuujx","","San Pablo Etla – Viguera – Los Ángeles – Centro (Jardín Madero)","2025/11/RC-05.png"],
+ ["RC-05","Xuujx","","San Pablo Etla – Viguera – Centro (Plaza de la Danza)","2025/11/RC-05.png"],
  ["RC-06","Mondok","Pescadores","San Jerónimo Yahuiche – San Jacinto Amilpas – Huayápam","2025/11/RC-06_isotipo_600px.png",1],
- ["RC-07","Vitú Vií","Alebrije","Colonia Monte Bello – Centro","2026/05/RC-07.png"],
+ ["RC-07","Vitú Vií","Alebrije","Colonia Monte Bello – Xoxocotlán – Centro (Ignacio Zaragoza)","2026/05/RC-07.png"],
  ["RC-08","Ruja","Diablo","San Luis Beltrán – Colonia Jardín – Col. Heladio Ramírez López","2026/02/RC-08.png",1],
  ["RC-09","Kítsian Jan","Jaguar","Colonia Bugambilias – Fracc. El Rosario","2025/11/RC-09.png"],
  ["RC-10","Kaymo","Lagarto","Manzana L – Ánimas Trujano","2025/12/RC-10.png"],

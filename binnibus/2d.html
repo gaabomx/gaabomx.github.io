@@ -468,7 +468,7 @@ window.hideSplash=function(){var e=document.getElementById("splash");if(!e||e.cl
     <section class="msec" style="--d:1"><h3>⭐ Mis lugares</h3><div id="mmis"></div></section>
     <section class="msec" style="--d:2"><details class="mdet"><summary><h3>Rutas en el mapa</h3><span class="chev">▾</span></summary><p class="muted">Toca una ruta para mostrarla u ocultarla.</p><div class="chips" id="chips"></div>
       <div style="display:flex;gap:8px;margin-top:8px"><button class="mbtn" id="allon">Mostrar todas</button><button class="mbtn" id="alloff">Ocultar todas</button></div></details></section>
-    <section class="msec" style="--d:4"><h3>Tarifas y horario</h3><p class="muted">$10 con tarjeta o en efectivo (desde el 16 de diciembre) · $5 estudiantes y adultos mayores · Servicio nocturno: $15 · Personas con discapacidad: gratis. Horario 6:00–22:00.</p>
+    <section class="msec" style="--d:4"><h3>Tarifas y horario</h3><p class="muted">$10 con tarjeta o en efectivo (desde el 16 de diciembre) · $5 estudiantes y adultos mayores · Servicio nocturno: $15 · Ruta C1 del Centro: $5, gratis con tarjeta hasta el 6 de enero · RA-19 a Huitzo: $20 · Personas con discapacidad: gratis. Horario 6:00–22:00.</p>
       <p class="muted">Recorridos y paradas de OpenStreetMap (© colaboradores de OpenStreetMap). Los tiempos son aproximados; confirma con el chofer si algo no cuadra.</p></section>
   </div>
 </aside>
@@ -484,7 +484,7 @@ window.hideSplash=function(){var e=document.getElementById("splash");if(!e||e.cl
 <script src="routes.js?v=d4e93c8c"></script>
 <script src="stops.js?v=373b7506"></script>
 <script>
-const COL={"RA-16":"#dc2626","RA-12":"#3f9a42","RA-14":"#d9412f","RC-02":"#e0708a","RC-03":"#a9473a","RC-08":"#b8692a"};
+const COL={"C1":"#0f9f6e","RC-05":"#267c73","RC-07":"#1A66A3","RA-16":"#dc2626","RA-12":"#3f9a42","RA-14":"#d9412f","RC-02":"#e0708a","RC-03":"#a9473a","RC-08":"#b8692a"};
 const BBOX="16.95,-96.85,17.16,-96.60"; // s,w,n,e
 const CACHE="bb-lines-v2";
 const $=id=>document.getElementById(id);
@@ -1743,6 +1743,9 @@ setTimeout(()=>{renderPeek();if(isIdle()&&!sheet.classList.contains("min"))setSh
 try{if(!localStorage.getItem("bb-intro")){localStorage.setItem("bb-intro","1");setTimeout(openMenu,900)}}catch(e){}
 (async()=>{
   let RAW={};try{RAW=await (await fetch("geo.json?v=3")).json()}catch(e){}
+  /* rutas nuevas o ampliadas que OpenStreetMap aún no tiene al día: mandan sobre las guardadas */
+  let NUEVAS=[];try{NUEVAS=await (await fetch("nuevas.json?v=1")).json()}catch(e){}
+  const yaNueva=new Set(NUEVAS.map(r=>r.ref));
   let n=0;const tot=OSM_REL.length;
   const st=t=>{const s=$("st");if(s)s.textContent=t};
   // 0) rutas guardadas en tu servidor (una sola descarga). Se guardan en el celular:
@@ -1753,9 +1756,10 @@ try{if(!localStorage.getItem("bb-intro")){localStorage.setItem("bb-intro","1");s
   // 1) lo que falte, directo de OpenStreetMap (de 6 en 6)
   for(let i=0;i<OSM_REL.length;i+=6){
     const res=await Promise.all(OSM_REL.slice(i,i+6).map(id=>loadOSM(id).catch(e=>null)));
-    res.forEach(r=>{if(r){addDir(r.ref,r.to,r.stops,r.line,r.colour);const g=GEO[r.ref];g[g.length-1].breaks=r.breaks;g[g.length-1].rawN=r.rawN}});
+    res.forEach(r=>{if(r&&!yaNueva.has(r.ref)){addDir(r.ref,r.to,r.stops,r.line,r.colour);const g=GEO[r.ref];g[g.length-1].breaks=r.breaks;g[g.length-1].rawN=r.rawN}});
     n+=6;st(`Cargando rutas… ${Math.min(n,tot)}/${tot}`);const pb=$("pb");if(pb)pb.style.width=(Math.min(n,tot)/tot*90)+"%";
   }
+  NUEVAS.forEach(r=>{addDir(r.ref,r.to,r.stops,r.line,r.colour)});
   // 2) las que faltan en OpenStreetMap, con paradas propias
   for(const c of Object.keys(RAW)){if(GEO[c])continue;try{await buildRoute(c,RAW[c])}catch(e){}}
   Object.keys(GEO).sort().forEach(draw);

@@ -118,7 +118,7 @@ window.hideSplash=function(){}</script>
       </nav>
       <details class="acc" id="n-mis"><summary>Mis lugares<i data-i="down"></i></summary><div id="n-mislist"></div></details>
       <details class="acc"><summary>¿Cómo funciona?<i data-i="down"></i></summary><div><p>Escribe a dónde vas: una tienda, calle, colonia o lugar. También puedes tocar el mapa.</p><p>Te muestro qué ruta tomar, con qué letrero, dónde subir y dónde bajarte.</p><p>Toca Iniciar viaje y deja la página abierta: te avisa cuando ya casi llegas a tu parada.</p><p>¿Vas en el camión? Compártelo en vivo, es anónimo, para que otros vean por dónde viene.</p><p>¿No sale tu casa o privada? Toca el mapa ahí y guarda el lugar.</p></div></details>
-      <details class="acc"><summary>Tarifas y horario<i data-i="down"></i></summary><div class="fares"><p><b>$10</b>Con tarjeta o en efectivo</p><p><b>$5</b>Estudiantes y adultos mayores</p><p><b>$15</b>Servicio nocturno</p><p><b>Gratis</b>Personas con discapacidad</p><p><b>6:00 a 22:00</b>Horario</p></div></details>
+      <details class="acc"><summary>Tarifas y horario<i data-i="down"></i></summary><div class="fares"><p><b>$10</b>Con tarjeta o en efectivo</p><p><b>$5</b>Estudiantes y adultos mayores</p><p><b>$15</b>Servicio nocturno</p><p><b>$5</b>Ruta C1 del Centro. Gratis con tarjeta hasta el 6 de enero</p><p><b>$20</b>RA-19 a Huitzo</p><p><b>Gratis</b>Personas con discapacidad</p><p><b>6:00 a 22:00</b>Horario</p></div></details>
       <details class="acc" id="n-app"><summary>Ponla como app en tu iPhone<i data-i="down"></i></summary><div><p>Queda en tu pantalla de inicio con su ícono. Son 5 toques:</p><video id="n-appvid" src="como-app.mp4" poster="como-app.jpg" playsinline muted loop preload="none" controls></video><p>En Android: Chrome, menú de tres puntos, Agregar a pantalla principal.</p></div></details>
       <label class="tg"><span>Avisarme cerca de una parada</span><input type="checkbox" id="n-tnear"></label>
       <label class="tg"><span>Ver el mapa en satélite</span><input type="checkbox" id="n-tsat"></label>
@@ -198,7 +198,7 @@ window.hideSplash=function(){}</script>
     <section class="msec" style="--d:1"><h3>⭐ Mis lugares</h3><div id="mmis"></div></section>
     <section class="msec" style="--d:2"><details class="mdet"><summary><h3>Rutas en el mapa</h3><span class="chev">▾</span></summary><p class="muted">Toca una ruta para mostrarla u ocultarla.</p><div class="chips" id="chips"></div>
       <div style="display:flex;gap:8px;margin-top:8px"><button class="mbtn" id="allon">Mostrar todas</button><button class="mbtn" id="alloff">Ocultar todas</button></div></details></section>
-    <section class="msec" style="--d:4"><h3>Tarifas y horario</h3><p class="muted">$10 con tarjeta o en efectivo (desde el 16 de diciembre) · $5 estudiantes y adultos mayores · Servicio nocturno: $15 · Personas con discapacidad: gratis. Horario 6:00–22:00.</p>
+    <section class="msec" style="--d:4"><h3>Tarifas y horario</h3><p class="muted">$10 con tarjeta o en efectivo (desde el 16 de diciembre) · $5 estudiantes y adultos mayores · Servicio nocturno: $15 · Ruta C1 del Centro: $5, gratis con tarjeta hasta el 6 de enero · RA-19 a Huitzo: $20 · Personas con discapacidad: gratis. Horario 6:00–22:00.</p>
       <p class="muted">Recorridos y paradas de OpenStreetMap (© colaboradores de OpenStreetMap). Los tiempos son aproximados; confirma con el chofer si algo no cuadra.</p></section>
   </div>
 </aside>
@@ -283,10 +283,10 @@ window.BB_GL = {
 <script src="noche-map.js?v=4339e1a0"></script>
 <script>/* si el mapa 3D no arranca (red lenta o bloqueada), pasar a la versión plana */
 setTimeout(function(){try{if(!map._loaded&&navigator.onLine!==false)NXPLANO(10)}catch(e){}},30000);</script>
-<script src="routes.js?v=d4e93c8c"></script>
+<script src="routes.js?v=24edc295"></script>
 <script src="stops.js?v=373b7506"></script>
 <script>
-const COL={"RA-16":"#dc2626","RA-12":"#3f9a42","RA-14":"#d9412f","RC-02":"#e0708a","RC-03":"#a9473a","RC-08":"#b8692a"};
+const COL={"C1":"#0f9f6e","RC-05":"#267c73","RC-07":"#1A66A3","RA-16":"#dc2626","RA-12":"#3f9a42","RA-14":"#d9412f","RC-02":"#e0708a","RC-03":"#a9473a","RC-08":"#b8692a"};
 const BBOX="16.95,-96.85,17.16,-96.60"; // s,w,n,e
 const CACHE="bb-lines-v2";
 const $=id=>document.getElementById(id);
@@ -1551,6 +1551,9 @@ setTimeout(()=>{renderPeek();if(isIdle()&&!sheet.classList.contains("min"))setSh
 try{if(!localStorage.getItem("bb-intro")){localStorage.setItem("bb-intro","1");setTimeout(openMenu,900)}}catch(e){}
 (async()=>{
   let RAW={};try{RAW=await (await fetch("geo.json?v=3")).json()}catch(e){}
+  /* rutas nuevas o ampliadas que OpenStreetMap aún no tiene al día: mandan sobre las guardadas */
+  let NUEVAS=[];try{NUEVAS=await (await fetch("nuevas.json?v=1")).json()}catch(e){}
+  const yaNueva=new Set(NUEVAS.map(r=>r.ref));
   let n=0;const tot=OSM_REL.length;
   const st=t=>{const s=$("st");if(s)s.textContent=t};
   // 0) rutas guardadas en tu servidor (una sola descarga). Se guardan en el celular:
@@ -1561,9 +1564,10 @@ try{if(!localStorage.getItem("bb-intro")){localStorage.setItem("bb-intro","1");s
   // 1) lo que falte, directo de OpenStreetMap (de 6 en 6)
   for(let i=0;i<OSM_REL.length;i+=6){
     const res=await Promise.all(OSM_REL.slice(i,i+6).map(id=>loadOSM(id).catch(e=>null)));
-    res.forEach(r=>{if(r){addDir(r.ref,r.to,r.stops,r.line,r.colour);const g=GEO[r.ref];g[g.length-1].breaks=r.breaks;g[g.length-1].rawN=r.rawN}});
+    res.forEach(r=>{if(r&&!yaNueva.has(r.ref)){addDir(r.ref,r.to,r.stops,r.line,r.colour);const g=GEO[r.ref];g[g.length-1].breaks=r.breaks;g[g.length-1].rawN=r.rawN}});
     n+=6;st(`Cargando rutas… ${Math.min(n,tot)}/${tot}`);const pb=$("pb");if(pb)pb.style.width=(Math.min(n,tot)/tot*90)+"%";
   }
+  NUEVAS.forEach(r=>{addDir(r.ref,r.to,r.stops,r.line,r.colour)});
   // 2) las que faltan en OpenStreetMap, con paradas propias
   for(const c of Object.keys(RAW)){if(GEO[c])continue;try{await buildRoute(c,RAW[c])}catch(e){}}
   Object.keys(GEO).sort().forEach(draw);
@@ -1609,6 +1613,6 @@ x.addEventListener("click",function(){later(10000)},true);})();</script>
 })();</script>
 <script>window.NXCW="lib/ciudad-w.js?v=dc83cca8"</script>
 <script src="ciudad.js?v=b2820048"></script>
-<script src="noche.js?v=ec1fc0e2"></script>
+<script src="noche.js?v=7b79a801"></script>
 </body>
 </html>
