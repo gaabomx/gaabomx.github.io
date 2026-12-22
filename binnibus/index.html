@@ -31,7 +31,7 @@ document.write('<style>html,body{margin:0;background:#1d1a16}</style></head><bod
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
 <noscript></noscript>
 <link rel="preload" href="lexend.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="noche.css?v=5b7cd119">
+<link rel="stylesheet" href="noche.css?v=5104ed74">
 </head>
 <body>
 <script>var YO=(function(){try{return localStorage.getItem("bb-yo")==="1"}catch(e){return false}})(); // el dueño no cuenta en estadísticas
@@ -45,7 +45,7 @@ window.hideSplash=function(){}</script>
     <div id="n-busw" aria-hidden="true"></div>
 
     <header id="n-top">
-      <div class="brand"><img src="logo.png" alt="" id="n-brandlogo"><span>Binni Rutas</span></div>
+      <div class="brand"><img src="logo.png" alt="" id="n-brandlogo"><span class="bt"><span>Binni Rutas</span><small class="clk"></small></span></div>
       <button class="rb tap" id="n-bmenu" aria-label="Menú"><i data-i="menu"></i></button>
     </header>
     <div id="n-fabs">
@@ -72,6 +72,7 @@ window.hideSplash=function(){}</script>
 
     <section class="dock" id="n-card" aria-label="Lugar elegido"></section>
     <div id="n-edge"></div>
+    <div id="n-clk" class="clk"></div>
     <div id="n-isle" role="status" aria-live="polite"></div>
     <section class="dock" id="n-tdock" aria-label="Viaje en curso">
       <div class="count"><b class="roll" id="n-tn"></b><h2 id="n-tt"></h2></div>
@@ -119,7 +120,7 @@ window.hideSplash=function(){}</script>
       <label class="tg"><span>Ver el mapa en satélite</span><input type="checkbox" id="n-tsat"></label>
       <button class="acc tg" id="n-mrec" style="display:none"><span>Grabar un recorrido (solo tú)</span><i data-i="chev"></i></button>
       <a class="op tap" href="https://gaabomx.github.io/mensaje" target="_blank" rel="noopener"><b>Déjame tu opinión</b><span>Es anónima y me ayuda a mejorar la app</span></a>
-      <p class="mut foot">Hecha por <a href="https://www.instagram.com/gaabomx/" target="_blank" rel="noopener">@gaabomx</a>. No es la app oficial de BinniBus. Recorridos y paradas de OpenStreetMap (© sus colaboradores). Los tiempos son aproximados; confirma con el chofer si algo no cuadra. <a href="privacidad.html" target="_blank" rel="noopener">Aviso de privacidad</a></p>
+      <p class="mut foot">Hecha por <a href="https://www.instagram.com/gaabomx/" target="_blank" rel="noopener">@gaabomx</a>. No es la app oficial de BinniBus. Recorridos y paradas de OpenStreetMap (© sus colaboradores). Clima de <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Los tiempos son aproximados; confirma con el chofer si algo no cuadra. <a href="privacidad.html" target="_blank" rel="noopener">Aviso de privacidad</a></p>
     </div>
   </section>
 
@@ -445,6 +446,7 @@ function plan(W0=1000,W1=900,now){
   if(!now&&W0===1000){const P=$("panel"),home=!!document.querySelector("#panel .homehead");
     const show=()=>{P.classList.remove("leave");P.innerHTML=`<h2>${esc(destName||"")}</h2><p class="muted">Buscando las mejores rutas…</p><div class="prog"><i style="width:70%"></i></div>`;if(!(PLANQUIET&&USERHID)){NORV=true;setSheet(false);NORV=false}setTimeout(()=>plan(W0,W1,true),30)};
     if(home){P.classList.add("leave");return setTimeout(show,190)}return show()}
+  if(!origin||!dest)return; // se arrepintió mientras se buscaba
   plans=[];
   const codes=Object.keys(GEO);
   // avisos de la gente: se suman al tiempo de llegada (tráfico alarga el viaje; bloqueo o camiones parados en la base, la espera)
@@ -627,7 +629,7 @@ let glideRAF=null;
 function glide(to,heading,speed){ // desliza el punto suavemente a la nueva posición
   const from=me.getLatLng(),t0=performance.now(),dur=Math.min(1200,Math.max(350,D([from.lat,from.lng],to)*25));
   cancelAnimationFrame(glideRAF);
-  const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);
+  const step=t=>{if(!me)return;const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);
     me.setLatLng([from.lat+(to[0]-from.lat)*e,from.lng+(to[1]-from.lng)*e]);if(k<1)glideRAF=requestAnimationFrame(step)};
   glideRAF=requestAnimationFrame(step);
   if(heading!=null&&!isNaN(heading)&&((speed>0.5&&!compassOK)||speed>3))setHeading(heading);
@@ -1597,6 +1599,6 @@ x.addEventListener("click",function(){later(10000)},true);})();</script>
   const all=()=>document.querySelectorAll("#legacy button,#legacy [role=button]").forEach(fix);
   all();let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;all()})}).observe(document.body,{childList:true,subtree:true,characterData:true});
 })();</script>
-<script src="noche.js?v=5d385d5e"></script>
+<script src="noche.js?v=8d642e44"></script>
 </body>
 </html>

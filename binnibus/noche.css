@@ -259,6 +259,14 @@ i{display:flex;flex:none;font-style:normal}i svg{display:block}em{font-style:nor
 .sr>em{margin-left:auto;color:var(--mu);font-size:14px;font-weight:300;white-space:nowrap}.sr .two small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .steps li,.steps.five li{height:auto;min-height:56px}.steps.five li{min-height:50px}.steps li:last-child,.steps.five li:last-child{height:auto;min-height:42px}.steps li>u,.steps.five u{top:40px;bottom:0;height:auto}.steps .two{padding-bottom:10px}.steps .two>span{white-space:normal;line-height:1.25;padding-top:1px}.steps .two>small{white-space:normal;line-height:1.35}
 @media(max-height:720px){.steps li,.steps.five li{min-height:36px;align-items:flex-start}.steps li:last-child,.steps.five li:last-child{min-height:28px}.steps .two{padding:3px 0 8px}.steps li>u,.steps.five u{top:28px}}
-#n-tdock .white{font-size:15px;gap:7px;padding:0 8px;white-space:nowrap}#n-tdock .white.off{opacity:.5}
+#n-tdock .white{font-size:15px;letter-spacing:-.25px;gap:7px;padding:0 8px;white-space:nowrap}#n-tdock .white.off{opacity:.5}
 .nbus,.nvis{transition:opacity .4s}.dim{opacity:0!important;pointer-events:none}.nlab b{transition:opacity .3s,translate .3s}
 .sheet>.soft,#n-obody>.soft{flex:none;height:56px;border-radius:28px}
+
+/* hora y clima, en chiquito */
+.bt{display:flex;flex-direction:column;gap:3px;line-height:1.05}.clk{display:flex;align-items:center;gap:5px;font-size:12px;line-height:1.1;font-weight:400;color:var(--mu);white-space:nowrap;font-variant-numeric:tabular-nums}
+.clk .wx{display:flex;align-items:center;gap:3px;animation:swp .5s var(--soft)}.clk svg{display:block;color:var(--ye)}.clk svg .nb{stroke:var(--mu)}
+#n-clk{position:absolute;left:44px;bottom:calc(var(--dh,20px) + 8px);z-index:4;height:28px;padding:0 11px;border-radius:14px;background:var(--s2);color:var(--tx);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s,visibility .4s,bottom .4s}#n-back.t #n-clk{opacity:.92;visibility:visible}
+.day #n-clk{box-shadow:0 4px 14px rgba(40,24,66,.2)}
+@media(min-width:760px){#n-clk{left:auto;right:20px;top:20px;bottom:auto}.maplibregl-ctrl-bottom-left{left:434px!important}}
+#n-tdock .tl{gap:14px}#n-tdock .tl span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#n-tdock .tl span:last-child{flex:none;white-space:nowrap}

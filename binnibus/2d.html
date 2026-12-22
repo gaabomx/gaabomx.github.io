@@ -646,6 +646,7 @@ function plan(W0=1000,W1=900,now){
   if(!now&&W0===1000){const P=$("panel"),home=!!document.querySelector("#panel .homehead");
     const show=()=>{P.classList.remove("leave");P.innerHTML=`<h2>${esc(destName||"")}</h2><p class="muted">Buscando las mejores rutas…</p><div class="prog"><i style="width:70%"></i></div>`;if(!(PLANQUIET&&USERHID)){NORV=true;setSheet(false);NORV=false}setTimeout(()=>plan(W0,W1,true),30)};
     if(home){P.classList.add("leave");return setTimeout(show,190)}return show()}
+  if(!origin||!dest)return; // se arrepintió mientras se buscaba
   plans=[];
   const codes=Object.keys(GEO);
   // avisos de la gente: se suman al tiempo de llegada (tráfico alarga el viaje; bloqueo o camiones parados en la base, la espera)
@@ -828,7 +829,7 @@ let glideRAF=null;
 function glide(to,heading,speed){ // desliza el punto suavemente a la nueva posición
   const from=me.getLatLng(),t0=performance.now(),dur=Math.min(1200,Math.max(350,D([from.lat,from.lng],to)*25));
   cancelAnimationFrame(glideRAF);
-  const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);
+  const step=t=>{if(!me)return;const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);
     me.setLatLng([from.lat+(to[0]-from.lat)*e,from.lng+(to[1]-from.lng)*e]);if(k<1)glideRAF=requestAnimationFrame(step)};
   glideRAF=requestAnimationFrame(step);
   if(heading!=null&&!isNaN(heading)&&((speed>0.5&&!compassOK)||speed>3))setHeading(heading);
