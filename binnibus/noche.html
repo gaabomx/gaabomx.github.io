@@ -12,6 +12,7 @@
     </header>
     <div id="n-fabs">
       <button class="rb tap" id="n-bnorte" aria-label="Apuntar al norte"><i data-i="norte"></i></button>
+      <button class="rb tap" id="n-b3d" aria-label="Ver el mapa en 3D" aria-pressed="false"><b>3D</b></button>
       <button class="rb tap" id="n-bloc" aria-label="Ir a mi ubicación"><i data-i="loc"></i></button>
     </div>
 
@@ -37,10 +38,13 @@
     <div id="n-clk" class="clk"></div>
     <div id="n-isle" role="status" aria-live="polite"></div>
     <section class="dock" id="n-tdock" aria-label="Viaje en curso">
+      <div class="full">
       <div class="count"><b class="roll" id="n-tn"></b><h2 id="n-tt"></h2></div>
       <div class="rail"><div class="track" id="n-trail"></div></div>
       <div class="tl"><span id="n-tnext"></span><span id="n-tarr"></span></div>
       <div class="acts"><button class="white tap" id="n-tshare"><i data-i="share"></i><span></span></button><button class="rb xl tap" id="n-tall" aria-label="Ver todo el recorrido" aria-pressed="false"><i data-i="todo"></i></button><button class="rb xl red tap" id="n-tend" aria-label="Terminar viaje"><i data-i="x"></i></button></div>
+      </div>
+      <button id="n-mini" inert><span class="an3"><svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="39"/><circle class="pr" cx="46" cy="46" r="39"/></svg><b class="roll" id="n-mn"></b></span><span id="n-mt"></span><small id="n-ma"></small></button>
     </section>
     <section class="dock" id="n-done"></section>
     <canvas id="n-fx" aria-hidden="true"></canvas>
@@ -99,5 +103,5 @@
   <div id="n-toast" role="status" aria-live="polite"></div>
   <div id="n-ghost" aria-hidden="true"></div>
   <canvas id="n-wave" aria-hidden="true"></canvas>
-  <div id="n-splash"><div class="halo"></div><img src="logo.png" alt="Binni Rutas" width="84" height="112"></div>
+  <div id="n-splash"><div class="halo"></div><img src="logo.png" alt="Binni Rutas" width="84" height="112"><p class="by">Desarrollado por <b>Angel Velasquez</b></p></div>
 </div>
