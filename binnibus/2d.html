@@ -1744,7 +1744,7 @@ try{if(!localStorage.getItem("bb-intro")){localStorage.setItem("bb-intro","1");s
 (async()=>{
   let RAW={};try{RAW=await (await fetch("geo.json?v=3")).json()}catch(e){}
   /* rutas nuevas o ampliadas que OpenStreetMap aún no tiene al día: mandan sobre las guardadas */
-  let NUEVAS=[];try{NUEVAS=await (await fetch("nuevas.json?v=1")).json()}catch(e){}
+  let NUEVAS=[];try{NUEVAS=await (await fetch("nuevas.json?v=2")).json()}catch(e){}
   const yaNueva=new Set(NUEVAS.map(r=>r.ref));
   let n=0;const tot=OSM_REL.length;
   const st=t=>{const s=$("st");if(s)s.textContent=t};

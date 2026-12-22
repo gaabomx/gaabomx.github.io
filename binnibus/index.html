@@ -283,7 +283,7 @@ window.BB_GL = {
 <script src="noche-map.js?v=4339e1a0"></script>
 <script>/* si el mapa 3D no arranca (red lenta o bloqueada), pasar a la versión plana */
 setTimeout(function(){try{if(!map._loaded&&navigator.onLine!==false)NXPLANO(10)}catch(e){}},30000);</script>
-<script src="routes.js?v=24edc295"></script>
+<script src="routes.js?v=81921582"></script>
 <script src="stops.js?v=373b7506"></script>
 <script>
 const COL={"C1":"#0f9f6e","RC-05":"#267c73","RC-07":"#1A66A3","RA-16":"#dc2626","RA-12":"#3f9a42","RA-14":"#d9412f","RC-02":"#e0708a","RC-03":"#a9473a","RC-08":"#b8692a"};
@@ -1552,7 +1552,7 @@ try{if(!localStorage.getItem("bb-intro")){localStorage.setItem("bb-intro","1");s
 (async()=>{
   let RAW={};try{RAW=await (await fetch("geo.json?v=3")).json()}catch(e){}
   /* rutas nuevas o ampliadas que OpenStreetMap aún no tiene al día: mandan sobre las guardadas */
-  let NUEVAS=[];try{NUEVAS=await (await fetch("nuevas.json?v=1")).json()}catch(e){}
+  let NUEVAS=[];try{NUEVAS=await (await fetch("nuevas.json?v=2")).json()}catch(e){}
   const yaNueva=new Set(NUEVAS.map(r=>r.ref));
   let n=0;const tot=OSM_REL.length;
   const st=t=>{const s=$("st");if(s)s.textContent=t};
@@ -1613,6 +1613,6 @@ x.addEventListener("click",function(){later(10000)},true);})();</script>
 })();</script>
 <script>window.NXCW="lib/ciudad-w.js?v=dc83cca8"</script>
 <script src="ciudad.js?v=b2820048"></script>
-<script src="noche.js?v=af9478b0"></script>
+<script src="noche.js?v=3ea47a1d"></script>
 </body>
 </html>
