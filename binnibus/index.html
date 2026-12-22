@@ -31,7 +31,7 @@ document.write('<style>html,body{margin:0;background:#1d1a16}</style></head><bod
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
 <noscript></noscript>
 <link rel="preload" href="lexend.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="noche.css?v=27cd5a5e">
+<link rel="stylesheet" href="noche.css?v=5b33c9a3">
 </head>
 <body>
 <script>var YO=(function(){try{return localStorage.getItem("bb-yo")==="1"}catch(e){return false}})(); // el dueño no cuenta en estadísticas
@@ -279,7 +279,7 @@ window.BB_GL = {
 
 };
 </script>
-<script src="lib/leaflet-gl.js?v=275bbf00"></script>
+<script src="lib/leaflet-gl.js?v=09fc98cf"></script>
 <script src="noche-map.js?v=5e8e8949"></script>
 <script>/* si el mapa 3D no arranca (red lenta o bloqueada), pasar a la versión plana */
 setTimeout(function(){try{if(!map._loaded&&navigator.onLine!==false)NXPLANO(10)}catch(e){}},30000);</script>
@@ -1611,8 +1611,8 @@ x.addEventListener("click",function(){later(10000)},true);})();</script>
   const all=()=>document.querySelectorAll("#legacy button,#legacy [role=button]").forEach(fix);
   all();let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;all()})}).observe(document.body,{childList:true,subtree:true,characterData:true});
 })();</script>
-<script>window.NXCW="lib/ciudad-w.js?v=2d0441aa"</script>
-<script src="ciudad.js?v=df3f4969"></script>
-<script src="noche.js?v=103bb5cc"></script>
+<script>window.NXCW="lib/ciudad-w.js?v=8ce1dddc";window.NXRW="lib/red-w.js?v=ef130dd7"</script>
+<script src="ciudad.js?v=ca356371"></script>
+<script src="noche.js?v=06ba5beb"></script>
 </body>
 </html>
