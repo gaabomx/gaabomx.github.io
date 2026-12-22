@@ -290,3 +290,5 @@ i{display:flex;flex:none;font-style:normal}i svg{display:block}em{font-style:nor
 .mir{flex:none;height:50px;padding:0 20px 0 14px;border-radius:25px;background:var(--or);color:var(--dk);display:flex;align-items:center;gap:6px;font-size:18px;position:relative;overflow:hidden}.mir b{font-weight:600}.mini2[inert]{pointer-events:none}#n-card.rc:not(.an) .mini2{visibility:hidden}
 /* el dedo mueve la hoja, no la página: sin esto el navegador corta el deslizamiento */
 .dock,#n-sheet{touch-action:none}
+/* qué Binnis pasan por la parada */
+.pasan{font-weight:600;letter-spacing:.2px}.pasan u{text-decoration:none}.pasan em{font-style:normal;font-weight:400;color:var(--mu)}.pasan u+em{margin-left:5px}.nlab .pasan{display:block;font-size:13px;line-height:1.35;white-space:normal;width:max-content;max-width:176px;text-align:center;margin:1px auto 2px}.lejos .nlab .pasan{display:none}.l2 .pasan{font-size:14.5px;letter-spacing:0}.nlab b{text-align:center}.nlab .pasan{text-wrap:balance}
