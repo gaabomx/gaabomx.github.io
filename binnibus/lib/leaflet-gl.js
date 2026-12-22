@@ -131,7 +131,7 @@
         attributionControl: false, fadeDuration: 150, pitchWithRotate: true, dragRotate: true,
         touchPitch: true, cooperativeGestures: false,
         // pantallas de 3x dibujan más del doble de píxeles que a 2x: se nota igual y no traba ni se cierra
-        pixelRatio: Math.min(window.devicePixelRatio || 1, 2) });
+        pixelRatio: Math.min(window.devicePixelRatio || 1, window.NXL ? 1.5 : 2) });
       // Si el estilo del mapa no llega (red lenta o el servidor falla), usar un mapa sencillo
       // en vez de dejar la pantalla en blanco.
       let fell = false;
@@ -144,18 +144,24 @@
       this.gl.on("error", e => { if (!this._loaded && e && !e.sourceId && !e.tile) fallback(); });
       // Si el celular le quita la memoria gráfica al mapa y no la regresa, recargar en vez de quedarse congelado
       const cv = this.gl.getCanvas(); let lost = false, lostT = null;
+      // mientras no hay gráfica el estilo no existe: contestar "no está" en vez de marcar error
+      for (const f of ["getSource", "getLayer", "hasImage", "getStyle", "setPaintProperty", "setLayoutProperty", "setFeatureState"]) { const o = this.gl[f].bind(this.gl); this.gl[f] = (...a) => this.gl.style ? o(...a) : f === "getSource" ? { setData() {} } : undefined; }
       const chk = () => { if (!lost) return; if (document.visibilityState === "visible") location.reload(); else document.addEventListener("visibilitychange", chk, { once: true }); };
       cv.addEventListener("webglcontextlost", () => { lost = true; clearTimeout(lostT); lostT = setTimeout(chk, 4000); });
       cv.addEventListener("webglcontextrestored", () => { lost = false; clearTimeout(lostT); });
       this.gl.addControl(new GL.AttributionControl({ compact: true, customAttribution: S.attribution || "" }), "bottom-left");
       this.store = new Store(this);
-      this.gl.on("load", () => {
-        clearTimeout(fbT);
+      const start = () => {
+        if (this._loaded) return;
+        clearTimeout(fbT); clearInterval(tarde);
         try { S.onLoad && S.onLoad(this.gl); } catch (e) { console.error(e); }
         this.store.init(); this._loaded = true;
         const q = this._q; this._q = []; q.forEach(f => { try { f(); } catch (e) { console.error(e); } });
         this.fire("load");
-      });
+      };
+      this.gl.on("load", start);
+      // con red lenta "load" espera todas las calles: si el estilo ya está, arrancar a los 9 s y que lo demás vaya llegando
+      const t0 = Date.now(), tarde = setInterval(() => { if (Date.now() - t0 > 9000 && this.gl.style && this.gl.style._loaded) start(); }, 500);
       // clics: primero las figuras (paradas), luego el mapa
       this.gl.on("click", e => {
         const oe = e.originalEvent;

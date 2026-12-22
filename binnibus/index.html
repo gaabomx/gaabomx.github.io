@@ -206,20 +206,24 @@ window.hideSplash=function(){}</script>
 </div>
 </div>
 
-<script>/* versión plana (2D) si: no hay WebGL2, el celular tiene poca memoria,
-   o el mapa 3D se cerró de golpe mientras se usaba (así no se vuelve a trabar ni a cerrar) */
-(function(){var q=location.search,go=/[?&]plano/.test(q),now=Date.now(),ok=false;
-if(!go&&!/[?&]3d(&|$)/.test(q)){
-try{var c=document.createElement("canvas");ok=!!(window.WebGL2RenderingContext&&c.getContext("webgl2"))}catch(e){}
-if(!ok||(navigator.deviceMemory&&navigator.deviceMemory<=2))go=true;
-try{var ls=localStorage,h=+ls.getItem("bb-plano-hasta")||0,v=+ls.getItem("bb-gl-vivo")||0;
-if(v&&now-v<60000){h=now+3*864e5;ls.setItem("bb-plano-hasta",String(h))}
-ls.removeItem("bb-gl-vivo");if(h>now)go=true}catch(e){}}
-if(go){location.replace("2d.html"+q+location.hash);return}
-/* latido: mientras el mapa 3D está a la vista; se borra al salir normalmente */
-var beat=function(){try{document.visibilityState==="visible"?localStorage.setItem("bb-gl-vivo",String(Date.now())):localStorage.removeItem("bb-gl-vivo")}catch(e){}};
-beat();setInterval(beat,5000);document.addEventListener("visibilitychange",beat);
-addEventListener("pagehide",function(){try{localStorage.removeItem("bb-gl-vivo")}catch(e){}})})();</script>
+<script>/* arranque del mapa 3D. NXL=1: calidad ligera, porque el mapa se cerró de golpe hace poco.
+   NXPLANO(min): usar la versión sencilla (2d.html) por unos minutos. Sin WebGL2 o con muy poca memoria se queda en la sencilla. */
+var NXL=0,NXPLANO=function(m){var q=location.search,h=location.hash;try{localStorage.setItem("nx-plano-hasta",String(Date.now()+m*6e4));location.replace("2d.html"+q+h)}catch(e){location.replace("2d.html?plano"+h)}};
+(function(){var q=location.search,now=Date.now(),L=null,g=null;
+if(/[?&]plano/.test(q)){location.replace("2d.html"+q+location.hash);return}
+try{L=localStorage;L.removeItem("bb-plano-hasta");L.removeItem("bb-gl-vivo")}catch(e){L=null}
+if(!/[?&]3d(&|$)/.test(q)){
+try{g=window.WebGL2RenderingContext&&document.createElement("canvas").getContext("webgl2");if(g){var x=g.getExtension("WEBGL_lose_context");if(x)x.loseContext()}}catch(e){}
+if(!g||(navigator.deviceMemory&&navigator.deviceMemory<=2)){location.replace("2d.html"+(L?q:"?plano")+location.hash);return}
+if(L)try{if((+L.getItem("nx-plano-hasta")||0)>now){location.replace("2d.html"+q+location.hash);return}
+var c=[];try{c=JSON.parse(L.getItem("nx-golpes"))||[]}catch(e){}
+c=c.filter(function(t){return now-t<864e5});var v=+L.getItem("nx-vivo")||0;if(v&&now-v<9000)c.push(now);
+L.removeItem("nx-vivo");L.setItem("nx-golpes",JSON.stringify(c.slice(-9)));
+var r=c.filter(function(t){return now-t<6e5}).length;NXL=r>0||c.length>2?1:0;if(r>3){L.removeItem("nx-golpes");NXPLANO(60);return}}catch(e){}}
+/* latido mientras el mapa está a la vista; se borra al salir normalmente */
+var on=true,beat=function(){try{on&&document.visibilityState==="visible"?L.setItem("nx-vivo",String(Date.now())):L.removeItem("nx-vivo")}catch(e){}};
+beat();setInterval(beat,2000);document.addEventListener("visibilitychange",beat);
+addEventListener("pagehide",function(){on=false;beat()});addEventListener("pageshow",function(){on=true;beat()})})();</script>
 <script src="lib/maplibre-gl.js?v=3a542956"></script>
 <script>
 /* Estilo 3D: satélite (lo agrega la página), relieve, edificios y negocios */
@@ -271,10 +275,10 @@ window.BB_GL = {
 
 };
 </script>
-<script src="lib/leaflet-gl.js?v=b3c3b5cf"></script>
+<script src="lib/leaflet-gl.js?v=09fc98cf"></script>
 <script src="noche-map.js?v=4339e1a0"></script>
 <script>/* si el mapa 3D no arranca (red lenta o bloqueada), pasar a la versión plana */
-setTimeout(function(){try{if(!map._loaded&&navigator.onLine!==false)location.replace("2d.html"+location.search+location.hash)}catch(e){}},30000);</script>
+setTimeout(function(){try{if(!map._loaded&&navigator.onLine!==false)NXPLANO(10)}catch(e){}},30000);</script>
 <script src="routes.js?v=d4e93c8c"></script>
 <script src="stops.js?v=373b7506"></script>
 <script>
@@ -1599,6 +1603,6 @@ x.addEventListener("click",function(){later(10000)},true);})();</script>
   const all=()=>document.querySelectorAll("#legacy button,#legacy [role=button]").forEach(fix);
   all();let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;all()})}).observe(document.body,{childList:true,subtree:true,characterData:true});
 })();</script>
-<script src="noche.js?v=8d642e44"></script>
+<script src="noche.js?v=e623615e"></script>
 </body>
 </html>

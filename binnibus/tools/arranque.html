@@ -1,0 +1,18 @@
+<script>/* arranque del mapa 3D. NXL=1: calidad ligera, porque el mapa se cerró de golpe hace poco.
+   NXPLANO(min): usar la versión sencilla (2d.html) por unos minutos. Sin WebGL2 o con muy poca memoria se queda en la sencilla. */
+var NXL=0,NXPLANO=function(m){var q=location.search,h=location.hash;try{localStorage.setItem("nx-plano-hasta",String(Date.now()+m*6e4));location.replace("2d.html"+q+h)}catch(e){location.replace("2d.html?plano"+h)}};
+(function(){var q=location.search,now=Date.now(),L=null,g=null;
+if(/[?&]plano/.test(q)){location.replace("2d.html"+q+location.hash);return}
+try{L=localStorage;L.removeItem("bb-plano-hasta");L.removeItem("bb-gl-vivo")}catch(e){L=null}
+if(!/[?&]3d(&|$)/.test(q)){
+try{g=window.WebGL2RenderingContext&&document.createElement("canvas").getContext("webgl2");if(g){var x=g.getExtension("WEBGL_lose_context");if(x)x.loseContext()}}catch(e){}
+if(!g||(navigator.deviceMemory&&navigator.deviceMemory<=2)){location.replace("2d.html"+(L?q:"?plano")+location.hash);return}
+if(L)try{if((+L.getItem("nx-plano-hasta")||0)>now){location.replace("2d.html"+q+location.hash);return}
+var c=[];try{c=JSON.parse(L.getItem("nx-golpes"))||[]}catch(e){}
+c=c.filter(function(t){return now-t<864e5});var v=+L.getItem("nx-vivo")||0;if(v&&now-v<9000)c.push(now);
+L.removeItem("nx-vivo");L.setItem("nx-golpes",JSON.stringify(c.slice(-9)));
+var r=c.filter(function(t){return now-t<6e5}).length;NXL=r>0||c.length>2?1:0;if(r>3){L.removeItem("nx-golpes");NXPLANO(60);return}}catch(e){}}
+/* latido mientras el mapa está a la vista; se borra al salir normalmente */
+var on=true,beat=function(){try{on&&document.visibilityState==="visible"?L.setItem("nx-vivo",String(Date.now())):L.removeItem("nx-vivo")}catch(e){}};
+beat();setInterval(beat,2000);document.addEventListener("visibilitychange",beat);
+addEventListener("pagehide",function(){on=false;beat()});addEventListener("pageshow",function(){on=true;beat()})})();</script>

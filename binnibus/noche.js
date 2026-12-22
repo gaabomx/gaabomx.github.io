@@ -2,7 +2,7 @@
    planeador, ubicación, camiones en vivo, reportes, avisos y estadísticas son los mismos.
    Aquí solo se reemplazan las funciones que dibujan. */
 let nxOK=false;try{nxOK=!!(map&&map.gl)}catch(e){} // sin gráficos 3D el mapa no arranca: pasar a la versión sencilla
-if(!nxOK)location.replace('2d.html'+location.search+location.hash);else{
+if(!nxOK)NXPLANO(10);else{
 const q=(s,r=document)=>r.querySelector(s),Q=(s,r=document)=>[...r.querySelectorAll(s)],N=id=>document.getElementById('n-'+id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,outQ=t=>1-Math.pow(1-t,4);
@@ -77,7 +77,7 @@ const prLL=ll=>pr(...wx(ll));
 
 /* ---------- capa de luz sobre el mapa ---------- */
 const box=gl.getCanvasContainer(),mkCv=id=>{const c=document.createElement('canvas');c.id=id;box.insertBefore(c,gl.getCanvas().nextSibling);return c};
-const ov=mkCv('n-ov'),lit=mkCv('n-lit'),g=ov.getContext('2d'),lg=lit.getContext('2d');let dpr=1,maxD=2;
+const ov=mkCv('n-ov'),lit=mkCv('n-lit'),g=ov.getContext('2d'),lg=lit.getContext('2d');let dpr=1,maxD=window.NXL?1.35:2;
 const glow=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),r=x.createRadialGradient(128,128,0,128,128,128);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.35,'rgba(255,255,255,.55)');r.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=r;x.fillRect(0,0,256,256);return c})();
 const tints={};function tint(c){if(tints[c])return tints[c];const v=document.createElement('canvas');v.width=v.height=128;const x=v.getContext('2d');x.drawImage(glow,0,0,128,128);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,128,128);return tints[c]=v}
 const cone=(()=>{const c=document.createElement('canvas');c.width=c.height=600;const x=c.getContext('2d');for(let i=0;i<22;i++){const f=.12+.88*i/21;x.fillStyle='rgba(255,232,186,.05)';x.beginPath();x.moveTo(300-12*f,582);x.quadraticCurveTo(300-62*f,400,300-250*f,0);x.lineTo(300+250*f,0);x.quadraticCurveTo(300+62*f,400,300+12*f,582);x.fill()}x.globalCompositeOperation='destination-in';const r=x.createLinearGradient(0,582,0,0);r.addColorStop(0,'rgba(0,0,0,.95)');r.addColorStop(.3,'rgba(0,0,0,.42)');r.addColorStop(.7,'rgba(0,0,0,.13)');r.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=r;x.fillRect(0,0,600,600);return c})();
@@ -430,6 +430,8 @@ function city3(on){if(!gl.isStyleLoaded||!gl.getLayer('building-3d'))return;R3.o
     ex('parada3',['==',['get','k'],2],{'fill-extrusion-color':['get','c'],'fill-extrusion-height':['get','h'],'fill-extrusion-base':['get','b'],'fill-extrusion-opacity':1},{source:'nx-3d'});gl.addLayer(rutax,'parada3')}
   if(!gl.getLayer('nx-ruta'))return;for(const id of['casa3-1','casa3-2','casa3-3','techo3','arbol'])gl.setLayoutProperty(id,'visibility',on&&rico?'visible':'none');gl.setLayoutProperty('parada3','visibility',v);gl.setLayoutProperty('nx-rutax','visibility',on&&rico?'visible':'none');gl.setLayoutProperty('building-3d','visibility',on&&rico?'none':'visible');
   if(on){for(const n of[1,2,3])gl.updateImage('fach'+n,fachada(n));gl.setPaintProperty('techo3','fill-extrusion-color',day?'#F6F1FC':'#2D2640');gl.setLight({anchor:'viewport',position:[1.4,215,38],color:day?'#ffffff':'#efe8ff',intensity:day?.3:.34});R3.tk='';para3()}}
+// el iPhone a veces le quita la gráfica al mapa al salir de la app: al volver, rearmar la ruta y los edificios
+gl.on('webglcontextrestored',()=>{let n=0;R3.bufs=[];R3.T=null;const z=setInterval(()=>{if(++n>60)return clearInterval(z);if(!gl.style||!gl.style._loaded||!gl.getLayer('building-3d'))return;clearInterval(z);try{for(const i of['nx-rutax','parada3','arbol','techo3','casa3-3','casa3-2','casa3-1','nx-ruta'])if(gl.getLayer(i))gl.removeLayer(i);for(const i of['nx-3d','nx-arb'])if(gl.getSource(i))gl.removeSource(i);for(const i of[1,2,3])if(gl.hasImage('fach'+i))gl.removeImage('fach'+i);if(T&&R3.on)city3(true)}catch(e){}},150)});
 function para3(){const f=[];T.legs.forEach((l,i)=>l.stops.forEach((s2,k)=>{const[x,y]=l.poly.at(s2.s),end=k===l.stops.length-1||k===0;f.push(pol(oct(x,y,end?5.4:3.7,12),{k:2,b:0,h:end?1.6:1,c:edge()}),pol(oct(x,y,end?3.9:2.4,12),{k:2,b:0,h:end?2.6:1.7,c:end?'#FF8A1F':day?'#2A2140':'#F6F2FB'}))}));gl.getSource('nx-3d').setData(fc(f))}
 const dentro=(x,y,rg)=>{let c=false;for(let i=0,j=rg.length-1;i<rg.length;j=i++){const a=rg[i],b=rg[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c};
 function arboles(){if(maxD<=1.6||!gl.getLayer('arbol'))return;const S0=13,cx=Math.round(T.x/S0),cy=Math.round(T.y/S0),k=Math.round(cx/8)+'_'+Math.round(cy/8);if(k===R3.tk)return;R3.tk=k;const P2=[];for(const[sl,fl]of[['park',null],['landcover',['match',['get','class'],['wood','grass'],true,false]],['landuse',['match',['get','class'],['cemetery','pitch','school'],true,false]]])try{for(const f of gl.querySourceFeatures('omt',{sourceLayer:sl,...(fl?{filter:fl}:{})}))for(const pg of f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.type==='MultiPolygon'?f.geometry.coordinates:[]){let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const q2 of pg[0]){a=Math.min(a,q2[0]);b=Math.min(b,q2[1]);c=Math.max(c,q2[0]);d=Math.max(d,q2[1])}P2.push([a,b,c,d,pg])}}catch(e){}

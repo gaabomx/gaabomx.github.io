@@ -29,6 +29,12 @@ def rep(old, new, what=None):
 
 ver = lambda f: f + "?v=" + hashlib.md5(open(os.path.join(base, f), "rb").read()).hexdigest()[:8]
 
+# 0) arranque: el diseño nuevo se queda siempre que haya gráficos 3D; si el mapa se cierra de golpe baja la calidad (NXL=1)
+#    y solo si truena varias veces seguidas se usa 2d.html un rato
+i = s.index('<script>/* regreso: esta es'); s = s[:i] + s[s.index("</script>", i) + len("</script>\n"):]
+cut("<script>/* versión plana (2D) si:", '<script src="lib/maplibre-gl.js', open(os.path.join(here, "arranque.html"), encoding="utf-8").read().strip() + "\n", "seguro de arranque")
+rep('if(!map._loaded&&navigator.onLine!==false)location.replace("2d.html"+location.search+location.hash)', "if(!map._loaded&&navigator.onLine!==false)NXPLANO(10)")
+
 # 1) estilos: fuera los anteriores, entra el de Noche
 head_end = s.index("</head>")
 i = s.index("<style>\n") if "<style>\n" in s[:head_end] else s.index("<style>", s.index("ld+json"))

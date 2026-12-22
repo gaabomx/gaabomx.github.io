@@ -7,6 +7,12 @@ if(/Linux/.test(u)&&!/Android|CrOS/.test(u)&&!yo&&!/^(localhost|127\.0\.0\.1)$/.
 document.write('<style>html,body{margin:0;background:#1d1a16}</style></head><body><div style="display:flex;align-items:center;justify-content:center;height:100vh;color:#fff;font:600 17px system-ui;text-align:center;padding:24px">Binni Rutas no está disponible en este equipo.</div><plaintext style="display:none">')}}catch(e){}})();</script>
 
 <meta charset="utf-8">
+<script>/* regreso: esta es la versión de respaldo; si el celular sí puede con el mapa 3D, volver a la página principal */
+(function(){try{var q=location.search;if(/[?&]plano/.test(q)||(navigator.deviceMemory&&navigator.deviceMemory<=2))return;
+if((+localStorage.getItem("nx-plano-hasta")||0)>Date.now())return;
+var g=window.WebGL2RenderingContext&&document.createElement("canvas").getContext("webgl2");if(!g)return;
+var x=g.getExtension("WEBGL_lose_context");if(x)x.loseContext();
+document.documentElement.style.visibility="hidden";location.replace("./"+q+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
