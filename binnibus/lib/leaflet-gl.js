@@ -130,6 +130,8 @@
         center: [-96.7266, 17.0654], zoom: 13, pitch: S.pitch || 0, bearing: 0, maxPitch: 60,
         attributionControl: false, fadeDuration: 150, pitchWithRotate: true, dragRotate: true,
         touchPitch: true, cooperativeGestures: false,
+        // orillas suaves en los edificios, si el celular tiene memoria de sobra
+        canvasContextAttributes: { antialias: !window.NXL && (navigator.deviceMemory || 8) > 4 },
         // pantallas de 3x dibujan más del doble de píxeles que a 2x: se nota igual y no traba ni se cierra
         pixelRatio: Math.min(window.devicePixelRatio || 1, window.NXL ? 1.5 : 2) });
       // Si el estilo del mapa no llega (red lenta o el servidor falla), usar un mapa sencillo

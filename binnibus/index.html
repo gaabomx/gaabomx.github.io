@@ -279,8 +279,8 @@ window.BB_GL = {
 
 };
 </script>
-<script src="lib/leaflet-gl.js?v=09fc98cf"></script>
-<script src="noche-map.js?v=4339e1a0"></script>
+<script src="lib/leaflet-gl.js?v=275bbf00"></script>
+<script src="noche-map.js?v=5e8e8949"></script>
 <script>/* si el mapa 3D no arranca (red lenta o bloqueada), pasar a la versión plana */
 setTimeout(function(){try{if(!map._loaded&&navigator.onLine!==false)NXPLANO(10)}catch(e){}},30000);</script>
 <script src="routes.js?v=81921582"></script>
@@ -1611,8 +1611,8 @@ x.addEventListener("click",function(){later(10000)},true);})();</script>
   const all=()=>document.querySelectorAll("#legacy button,#legacy [role=button]").forEach(fix);
   all();let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;all()})}).observe(document.body,{childList:true,subtree:true,characterData:true});
 })();</script>
-<script>window.NXCW="lib/ciudad-w.js?v=dc83cca8"</script>
-<script src="ciudad.js?v=b2820048"></script>
-<script src="noche.js?v=3ea47a1d"></script>
+<script>window.NXCW="lib/ciudad-w.js?v=2d0441aa"</script>
+<script src="ciudad.js?v=df3f4969"></script>
+<script src="noche.js?v=103bb5cc"></script>
 </body>
 </html>
