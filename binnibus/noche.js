@@ -39,14 +39,15 @@ function roll(el,v){v=String(v);const sh=[...v].map(c=>/\d/.test(c)?'0':c).join(
 
 /* ---------- resortes ---------- */
 function tween(ms,fn,ease=io){if(RM)ms=1;return new Promise(res=>{let t0=0;const a=t=>{if(!t0)t0=t;const k=clamp((t-t0)/ms,0,1);fn(ease(k),k);if(k>=1){anims.delete(a);res()}};a.stop=()=>{anims.delete(a);res()};anims.add(a);tween.last=a})}
-class Spring{constructor(x=0,k=300,c=30){this.x=x;this.t=x;this.v=0;this.k=k;this.c=c}step(dt){if(RM){this.x=this.t;return}for(let i=0;i<2;i++){const h=dt/2;this.v+=(-this.k*(this.x-this.t)-this.c*this.v)*h;this.x+=this.v*h}if(Math.abs(this.x-this.t)<.05&&Math.abs(this.v)<.5){this.x=this.t;this.v=0}}}
+class Spring{constructor(x=0,k=300,c=30){this.x=x;this.t=x;this.v=0;this.k=k;this.c=c}step(dt){if(RM){this.x=this.t;this.v=0;return}for(let i=0;i<2;i++){const h=dt/2;this.v+=(-this.k*(this.x-this.t)-this.c*this.v)*h;this.x+=this.v*h}if(Math.abs(this.x-this.t)<.05&&Math.abs(this.v)<.5){this.x=this.t;this.v=0}}}
 const sheets=[];let block=0;
 class Sheet{constructor(el,{peek,close}={}){this.el=el;this.s=new Spring(1000);this.peek=peek;this.close=close;this.open=false;this.low=false;el.style.visibility='hidden';sheets.push(this);this.drag()}
   get h(){return this.el.offsetHeight+70+SB}
   show(){this.open=true;this.low=false;if(this.s.x>this.h)this.s.x=this.h;this.s.t=0;this.el.style.visibility='visible'}
   hide(){this.open=false;this.s.t=this.h}
   lower(v){if(!this.peek||!this.open||this.low===v)return;this.low=v;this.s.t=v?this.peek():0;dockVar()}
-  step(dt){if(!this.d)this.s.step(dt);const y=this.s.x;if(y!==this.y){this.y=y;this.el.style.transform=`translate3d(0,${y}px,0)`;if(!this.open&&y>=this.h-1)this.el.style.visibility='hidden'}}
+  step(dt){if(!this.d)this.s.step(dt);const y=this.s.x;const q3=!this.d&&this.s.x===this.s.t&&!this.s.v;if(y!==this.y||q3!==this.q){this.y=y;this.q=q3;const e=this.el.style; // quieto: sin capa aparte, para que el iPhone vuelva a pintar todo lo de adentro
+    e.willChange=q3?'auto':'transform';e.transform=q3?y?`translate(0,${y}px)`:'none':`translate3d(0,${y}px,0)`;if(!this.open&&y>=this.h-1)e.visibility='hidden'}}
   drag(){let y0=0,b=0,on=false,id,ly,lt,vy=0;
     this.el.addEventListener('pointerdown',e=>{if(e.target.closest('.slide,.car,input,.wsteps,.dirs'))return;id=e.pointerId;y0=ly=e.clientY;b=this.s.x;lt=e.timeStamp;vy=0;on=true});
     addEventListener('pointermove',e=>{if(!on||e.pointerId!==id)return;const d=e.clientY-y0;if(!this.d){if(Math.abs(d)<8)return;this.d=true;Q('.dn',this.el).forEach(x=>x.classList.remove('dn'))}
@@ -217,8 +218,10 @@ async function doFind(){const v=N('sq').value.trim(),k=++sN;if(v.length<2){sIdle
 function openSearch(m){sMode=m||'to';const a=rect(N(mode==='opts'?'odest':'hsearch')),i=N('sq'),was=!pages.search.off;i.value='';i.placeholder=sMode==='from'?'¿Desde dónde sales?':'Tienda, lugar, calle o ruta';N('sclear').style.visibility='hidden';sN++;sIdle();open('search',false);if(card.open)closeCard(true);const b=q('.sbar'),r=rect(b);
   if(!RM&&!was)b.animate([{left:a.x+'px',right:r.x+r.w+12-a.x-a.w+'px',top:a.y+'px',height:a.h+'px'},{left:r.x+'px',right:'12px',top:r.y+'px',height:r.h+'px'}],{duration:560,easing:'cubic-bezier(.3,1.2,.4,1)'});if(mode==='home')home.hide();i.focus({preventScroll:true})}
 function closeSearch(q2){N('sq').blur();sN++;close('search');if(mode==='home'&&!q2)home.show();else if(mode==='home'&&!dest)home.show()}
+// con el teclado abierto, la página del buscador mide solo lo que se ve: la barra nunca se esconde
+if(window.visualViewport){const vv=visualViewport,f=()=>{const k=stage.clientHeight-vv.height>120&&vv.scale<1.05;for(const n of['search','routes']){const e=N(n).style;e.top=k?vv.offsetTop+'px':'';e.bottom=k?'auto':'';e.height=k?vv.height+'px':''}};vv.addEventListener('resize',f);vv.addEventListener('scroll',f)}
 N('sback').onclick=()=>{if(sMode==='from'&&mode==='home'&&!dest)openSearch('to');else closeSearch()};N('sclear').onclick=()=>{N('sq').value='';N('sclear').style.visibility='hidden';sIdle();N('sq').focus()};
-N('sq').oninput=()=>{N('sclear').style.visibility=N('sq').value?'visible':'hidden';clearTimeout(sT2);sT2=setTimeout(doFind,320)};N('sform').onsubmit=e=>{e.preventDefault();clearTimeout(sT2);N('sq').blur();doFind()};
+N('sq').oninput=()=>{N('sclear').style.visibility=N('sq').value?'':'hidden';clearTimeout(sT2);sT2=setTimeout(doFind,320)};N('sform').onsubmit=e=>{e.preventDefault();clearTimeout(sT2);N('sq').blur();doFind()};
 
 /* ---------- opciones de viaje ---------- */
 const cnt=l=>l.dir.stops.filter(s=>s.i!=null&&!s.bad&&s.ll&&s.i>l.b.s.i&&s.i<=l.a.s.i).length||Math.max(1,l.a.k-l.b.k);

@@ -31,7 +31,7 @@ document.write('<style>html,body{margin:0;background:#1d1a16}</style></head><bod
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
 <noscript></noscript>
 <link rel="preload" href="lexend.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="noche.css?v=666b346d">
+<link rel="stylesheet" href="noche.css?v=68a7ec06">
 </head>
 <body>
 <script>var YO=(function(){try{return localStorage.getItem("bb-yo")==="1"}catch(e){return false}})(); // el dueño no cuenta en estadísticas
@@ -85,7 +85,7 @@ window.hideSplash=function(){}</script>
   </div>
 
   <section class="page" id="n-search" aria-label="Buscar">
-    <form class="sbar" id="n-sform"><button type="button" class="rb tap" id="n-sback" aria-label="Volver"><i data-i="back"></i></button><input id="n-sq" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="Tienda, lugar, calle o ruta" aria-label="¿A dónde vas?"><button type="button" class="rb tap" id="n-sclear" aria-label="Borrar"><i data-i="x"></i></button></form>
+    <form class="sbar" id="n-sform"><button type="button" class="rb tap" id="n-sback" aria-label="Volver"><i data-i="back"></i></button><input id="n-sq" type="search" name="buscar" autocorrect="off" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="Tienda, lugar, calle o ruta" aria-label="¿A dónde vas?"><button type="button" class="rb tap" id="n-sclear" aria-label="Borrar"><i data-i="x"></i></button></form>
     <div class="scroll" id="n-sres"></div>
   </section>
 
@@ -1603,6 +1603,6 @@ x.addEventListener("click",function(){later(10000)},true);})();</script>
   const all=()=>document.querySelectorAll("#legacy button,#legacy [role=button]").forEach(fix);
   all();let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;all()})}).observe(document.body,{childList:true,subtree:true,characterData:true});
 })();</script>
-<script src="noche.js?v=828791c2"></script>
+<script src="noche.js?v=3e2e60dc"></script>
 </body>
 </html>
