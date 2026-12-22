@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-21T22:37:37+00:00",
+ "generado": "2026-12-22T06:41:52+00:00",
  "fuente": "https://portal.ine.mx",
  "anios": [
   2024,
@@ -39643,6 +39643,16 @@
      "fecha": "2026-12-17"
     },
     {
+     "punto": "27",
+     "doc": "https://repositoriodocumental.ine.mx/bitstream/handle/123456789/191463/CGor202612-17-ap-27.pdf",
+     "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral por el que, en cumplimiento al acuerdo de la Sala Superior del Tribunal Electoral del Poder Judicial de la Federación dictado en el expediente SUP-AG-103/2026, se da respuesta al escrito presentado por el Ciudadano Alfonso Alcántara Hernández, quien se ostenta como apoderado legal de la Gubernatura Indígena Nacional, A.C.",
+     "anexos": [],
+     "tipo": "Acuerdo",
+     "ficha": "",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
      "punto": "28",
      "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191380/CGor202612-17-ap-28.pdf",
      "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral por el que se aprueba la delimitación territorial de las demarcaciones electorales del Municipio de Bahía de Banderas, Nayarit, a propuesta de la Junta General Ejecutiva.",
@@ -39666,6 +39676,21 @@
      ],
      "tipo": "Acuerdo",
      "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191380",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
+     "punto": "29",
+     "doc": "https://repositoriodocumental.ine.mx/bitstream/handle/123456789/191464/CGor202612-17-ap-29.pdf",
+     "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral por el que se aprueba la Política de Igualdad de Género y No Discriminación del Instituto Nacional Electoral 2026-2035.",
+     "anexos": [
+      {
+       "nombre": "Anexo",
+       "url": "https://repositoriodocumental.ine.mx/bitstream/handle/123456789/191464/CGor202612-17-ap-29-a.pdf"
+      }
+     ],
+     "tipo": "Acuerdo",
+     "ficha": "",
      "clave": "",
      "fecha": "2026-12-17"
     }
