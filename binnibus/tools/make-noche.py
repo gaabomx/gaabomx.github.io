@@ -56,7 +56,7 @@ s = s[:i] + noche + '\n\n<div id="legacy" hidden>\n' + s[i + len('<div id="map">
 m = re.search(r'<script src="lib/leaflet-gl\.js[^"]*"></script>', s)
 s = s[:m.end()] + '\n<script src="%s"></script>' % ver("noche-map.js") + s[m.end():]
 rep('document.querySelectorAll("button,[role=button]").forEach(fix)', 'document.querySelectorAll("#legacy button,#legacy [role=button]").forEach(fix)')
-i = s.rindex("</body>"); s = s[:i] + '<script src="%s"></script>\n' % ver("noche.js") + s[i:]
+i = s.rindex("</body>"); s = s[:i] + '<script>window.NXCW="%s"</script>\n<script src="%s"></script>\n<script src="%s"></script>\n' % (ver("lib/ciudad-w.js"), ver("ciudad.js"), ver("noche.js")) + s[i:]
 s = s.replace("GENERADO por tools/make-3d.py desde 2d.html. Edita 2d.html y vuelve a correr el script.", "GENERADO por tools/make-noche.py. Edita 2d.html (lógica) o noche.* (diseño) y vuelve a correr el script.", 1)
 open(dst, "w", encoding="utf-8").write(s)
 print("ok ->", dst, len(s))

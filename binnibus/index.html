@@ -124,7 +124,7 @@ window.hideSplash=function(){}</script>
       <label class="tg"><span>Ver el mapa en satélite</span><input type="checkbox" id="n-tsat"></label>
       <button class="acc tg" id="n-mrec" style="display:none"><span>Grabar un recorrido (solo tú)</span><i data-i="chev"></i></button>
       <a class="op tap" href="https://gaabomx.github.io/mensaje" target="_blank" rel="noopener"><b>Déjame tu opinión</b><span>Es anónima y me ayuda a mejorar la app</span></a>
-      <p class="mut foot">Hecha por <a href="https://www.instagram.com/gaabomx/" target="_blank" rel="noopener">@gaabomx</a>. No es la app oficial de BinniBus. Recorridos y paradas de OpenStreetMap (© sus colaboradores). Clima de <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Los tiempos son aproximados; confirma con el chofer si algo no cuadra. <a href="privacidad.html" target="_blank" rel="noopener">Aviso de privacidad</a></p>
+      <p class="mut foot">Hecha por <a href="https://www.instagram.com/gaabomx/" target="_blank" rel="noopener">@gaabomx</a>. No es la app oficial de BinniBus. Recorridos y paradas de OpenStreetMap (© sus colaboradores). Casas en 3D: contornos de Google, Microsoft y OpenStreetMap reunidos por <a href="https://source.coop/vida/google-microsoft-osm-open-buildings" target="_blank" rel="noopener">VIDA</a>; su altura es aproximada. Foto de satélite © Esri. Clima de <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Los tiempos son aproximados; confirma con el chofer si algo no cuadra. <a href="privacidad.html" target="_blank" rel="noopener">Aviso de privacidad</a></p>
     </div>
   </section>
 
@@ -1607,6 +1607,8 @@ x.addEventListener("click",function(){later(10000)},true);})();</script>
   const all=()=>document.querySelectorAll("#legacy button,#legacy [role=button]").forEach(fix);
   all();let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;all()})}).observe(document.body,{childList:true,subtree:true,characterData:true});
 })();</script>
-<script src="noche.js?v=e3976c75"></script>
+<script>window.NXCW="lib/ciudad-w.js?v=dc83cca8"</script>
+<script src="ciudad.js?v=b2820048"></script>
+<script src="noche.js?v=d694870d"></script>
 </body>
 </html>
