@@ -2,9 +2,11 @@
 <!-- GENERADO por tools/make-noche.py. Edita 2d.html (lógica) o noche.* (diseño) y vuelve a correr el script. -->
 <html lang="es">
 <head>
-<script>/* computadoras Linux bloqueadas (no cuenta Android ni Chromebook; el dueño y las pruebas locales sí entran) */
+<script>/* computadoras Linux bloqueadas (no cuenta Android ni Chromebook; el dueño y las pruebas locales sí entran).
+   Un Android con "Sitio de escritorio" se presenta como computadora Linux: se reconoce porque se maneja con el dedo, y entra */
 (function(){try{var u=navigator.userAgent,yo=false;try{yo=localStorage.getItem("bb-yo")==="1"}catch(e){}
-if(/Linux/.test(u)&&!/Android|CrOS/.test(u)&&!yo&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){
+var cel=/Linux/.test(u)&&!/Android|CrOS/.test(u)&&navigator.maxTouchPoints>0&&matchMedia("(pointer:coarse)").matches;window.BBESC=cel;
+if(/Linux/.test(u)&&!/Android|CrOS/.test(u)&&!cel&&!yo&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){
 document.write('<style>html,body{margin:0;background:#1d1a16}</style></head><body><div style="display:flex;align-items:center;justify-content:center;height:100vh;color:#fff;font:600 17px system-ui;text-align:center;padding:24px">Binni Rutas no está disponible en este equipo.</div><plaintext style="display:none">')}}catch(e){}})();</script>
 
 <meta charset="utf-8">
@@ -1030,7 +1032,7 @@ const SBR="https://gwissessaumhyyoinhjz.supabase.co/rest/v1/rpc/",SBK="sb_publis
 function sb(fn,body){try{fetch(SBR+fn,{method:"POST",keepalive:true,headers:{apikey:SBK,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(body)}).catch(()=>{})}catch(e){}}
 const SES=(()=>{let s=null;try{s=localStorage.getItem("bb-ses")}catch(e){}if(!s){s=(crypto.randomUUID?crypto.randomUUID():"10000000-1000-4000-8000-100000000000".replace(/[018]/g,c=>(c^Math.random()*16>>c/4).toString(16)));try{localStorage.setItem("bb-ses",s)}catch(e){}}return s})();
 const PLAT=(()=>{try{const C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform())return "app-"+C.getPlatform()}catch(e){}try{if(navigator.standalone||matchMedia("(display-mode: standalone)").matches)return "web-inicio"}catch(e){}return "web"})();
-const UA=navigator.userAgent,DISP=/iPhone/.test(UA)?"iphone":/iPad/.test(UA)?"ipad":/Android/.test(UA)?(/Mobi/.test(UA)?"android":"tablet"):/Mac/.test(UA)?"mac":/Windows/.test(UA)?"windows":/Linux/.test(UA)?"linux":"otro";
+const UA=navigator.userAgent,DISP=window.BBESC?"android":/iPhone/.test(UA)?"iphone":/iPad/.test(UA)?"ipad":/Android/.test(UA)?(/Mobi/.test(UA)?"android":"tablet"):/Mac/.test(UA)?"mac":/Windows/.test(UA)?"windows":/Linux/.test(UA)?"linux":"otro";
 (()=>{let ya=false;try{ya=!!sessionStorage.getItem("bb-v");sessionStorage.setItem("bb-v","1")}catch(e){}
   let org=null;try{const r=document.referrer&&new URL(document.referrer).hostname;if(r&&r!==location.hostname)org=r.replace(/^www\./,"").replace(/^(l\.|lm\.)/,"")}catch(e){}
   const u=new URLSearchParams(location.search).get("utm_source");if(u)org=u;
@@ -1613,6 +1615,6 @@ x.addEventListener("click",function(){later(10000)},true);})();</script>
 })();</script>
 <script>window.NXCW="lib/ciudad-w.js?v=8ce1dddc";window.NXRW="lib/red-w.js?v=1c8fc149"</script>
 <script src="ciudad.js?v=ca356371"></script>
-<script src="noche.js?v=808bb91f"></script>
+<script src="noche.js?v=81606cd6"></script>
 </body>
 </html>
