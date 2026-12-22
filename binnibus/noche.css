@@ -107,7 +107,7 @@ i{display:flex;flex:none;font-style:normal}i svg{display:block}em{font-style:nor
 .note{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:24px;background:var(--s1);margin-top:8px;font-size:15px;line-height:1.35}.note i{color:var(--ye)}.note em{color:var(--mu);font-weight:300}
 #n-pfav[aria-pressed=true]{color:var(--ye)}#n-pfav[aria-pressed=true] svg{fill:currentColor;animation:pop .7s var(--bounce)}
 
-#n-search{background:rgba(18,14,25,.97)}.sbar{position:absolute;left:12px;right:12px;top:calc(var(--st) + 14px);z-index:2;display:flex;align-items:center;gap:4px;height:60px;border-radius:30px;background:var(--tx);color:var(--dk);padding:0 6px}
+#n-search{background:#120E19}.sbar{position:absolute;left:12px;right:12px;top:calc(var(--st) + 14px + var(--ko,0px));z-index:2;display:flex;align-items:center;gap:4px;height:60px;border-radius:30px;background:var(--tx);color:var(--dk);padding:0 6px}
 .sbar input{flex:1;height:60px;font-size:18px;font-weight:500;user-select:text;-webkit-user-select:text}.sbar input{-webkit-appearance:none;appearance:none}.sbar input::-webkit-search-cancel-button,.sbar input::-webkit-search-decoration{display:none}.sbar input::placeholder{color:#6F6480}.page .sbar .rb{background:none;width:46px}
 #n-sres{padding-top:calc(var(--st) + 92px)}#n-sres h3{margin:20px 6px 8px;font-size:15px;font-weight:500;color:var(--mu)}#n-sres h3:first-child{margin-top:0}
 .sr{display:flex;align-items:center;gap:14px;width:100%;padding:12px 12px;border-radius:22px}.sr>b{width:44px;height:44px;border-radius:50%;background:var(--s2);display:flex;align-items:center;justify-content:center;flex:none}.sr .two{flex:1}.sr .dots u{width:14px}
@@ -272,3 +272,4 @@ i{display:flex;flex:none;font-style:normal}i svg{display:block}em{font-style:nor
 .sheet.in>*{animation:none}.sheet.in>.kinds>*,.sheet.in .cd{animation:none}
 .tag{color:var(--dk)!important;font-weight:600!important}.sr>.tag{min-width:66px;height:32px;line-height:32px;border-radius:16px;font-size:15px}
 .page:not(.on),.page:not(.on) *{pointer-events:none!important}.page:not(.on) #n-sclear{visibility:hidden!important}
+#n-search,#n-routes{padding-top:var(--ko,0px)}
