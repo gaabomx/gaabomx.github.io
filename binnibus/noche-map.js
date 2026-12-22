@@ -6,7 +6,7 @@
   // cada color: [de noche, de día]
   const K = {
     bg: ["#17131F", "#F4F0F8"], verde: ["#191B22", "#E6EFE3"], agua: ["#152C40", "#BFDDF2"], casa: ["#1F1A2B", "#ECE6F4"], alto: ["#2B2439", "#E1D9EE"],
-    andador: ["#322B42", "#E7E0F5"], calle: ["#40384F", "#DDD4F3"], media: ["#544B69", "#D3C8F6"], avenida: ["#6E648A", "#C5B7F5"], auto: ["#8175A2", "#B8A7F3"],
+    andador: ["#322B42", "#E7E0F5"], calle: ["#494060", "#DDD4F3"], media: ["#5F557A", "#D3C8F6"], avenida: ["#7A6F98", "#C5B7F5"], auto: ["#8B7FAE", "#B8A7F3"],
     luz: ["#A898DD", "#FFFFFF"], tren: ["#2E273C", "#DCD3EA"], pista: ["#262033", "#E3DBF0"], letra: ["#A79CBB", "#675B7E"], letra2: ["#8A7F9F", "#83779A"], halo: ["#17131F", "#F4F0F8"], agual: ["#6F9CC4", "#4F86B4"]
   };
   const i = () => mq.matches ? 1 : 0, ex = (...s) => ["interpolate", ["exponential", 1.5], ["zoom"], ...s];
@@ -40,7 +40,8 @@
       road("carretera", "auto", ["trunk", "motorway"], [6, .8, 14, 4, 16, 9, 18, 24], 6),
       L("building-3d", "fill-extrusion", "building", { "fill-extrusion-color": "alto" }, { minzoom: 15.2, paint: {
         "fill-extrusion-height": ["max", 5, ["coalesce", ["get", "render_height"], 0]], "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0], "fill-extrusion-opacity": .82, "fill-extrusion-vertical-gradient": true } }),
-      text("n-calle", "transportation_name", "letra2", ["interpolate", ["linear"], ["zoom"], 13, 10.5, 17, 13.5], 13.4, null, { "symbol-placement": "line", "text-max-width": 99, "text-letter-spacing": .01, "symbol-spacing": 320 }),
+      text("n-calle", "transportation_name", "letra2", ["interpolate", ["linear"], ["zoom"], 13, 10.5, 17, 13.5], 15.4, cls("minor", "service", "track", "path", "pedestrian"), { "symbol-placement": "line", "text-max-width": 99, "text-letter-spacing": .01, "symbol-spacing": 320 }),
+      text("n-avenida", "transportation_name", "letra2", ["interpolate", ["linear"], ["zoom"], 13, 11, 17, 14], 13.6, cls("primary", "secondary", "tertiary", "trunk", "motorway"), { "symbol-placement": "line", "text-max-width": 99, "symbol-spacing": 340 }),
       text("n-agua", "waterway", "agual", 12, 13, null, { "symbol-placement": "line", "text-font": ["Noto Sans Italic"] }),
       text("n-lugar", "poi", "letra2", 11.5, 15.6, ["all", ["<=", ["coalesce", ["get", "rank"], 99], 25], ["!", cls("bus", "parking", "bicycle_parking", "toilets", "bollard", "gate")]], { "text-anchor": "top", "text-max-width": 9 }),
       text("n-barrio", "place", "letra", ["interpolate", ["linear"], ["zoom"], 12, 11.5, 16, 14.5], 12.4, cls("suburb", "neighbourhood", "quarter", "hamlet"), {}),

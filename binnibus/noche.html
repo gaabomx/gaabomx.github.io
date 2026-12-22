@@ -1,0 +1,102 @@
+<div id="n-stage">
+  <div id="n-back">
+    <div id="map" aria-label="Mapa de Oaxaca con las rutas del BinniBus"></div>
+    <div id="n-veil"></div>
+    <div id="n-sky"></div>
+    <div id="n-pins" aria-hidden="true"></div>
+    <div id="n-busw" aria-hidden="true"></div>
+
+    <header id="n-top">
+      <div class="brand"><img src="logo.png" alt="" id="n-brandlogo"><span>Binni Rutas</span></div>
+      <button class="rb tap" id="n-bmenu" aria-label="Menú"><i data-i="menu"></i></button>
+    </header>
+    <div id="n-fabs">
+      <button class="rb tap" id="n-bnorte" aria-label="Apuntar al norte"><i data-i="norte"></i></button>
+      <button class="rb tap" id="n-bloc" aria-label="Ir a mi ubicación"><i data-i="loc"></i></button>
+    </div>
+
+    <section class="dock" id="n-home" aria-label="Inicio">
+      <div class="grab"></div>
+      <button class="next tap" id="n-hnext"></button>
+      <button class="pill tap" id="n-hsearch"><span>¿A dónde vas?</span><b><i data-i="search"></i></b></button>
+      <div class="favs" id="n-favs"></div>
+      <div class="duo"><button class="soft tap" id="n-bseen"><i data-i="eye"></i>Vi un Binni</button><button class="soft tap" id="n-bwarn"><i data-i="warn"></i>Avisar algo</button></div>
+    </section>
+
+    <div id="n-otop">
+      <button class="rb big tap" id="n-oback" aria-label="Volver"><i data-i="back"></i></button>
+      <button class="dest tap" id="n-odest" aria-label="Cambiar destino u origen"><small id="n-ofrom"></small><span id="n-oto"></span></button>
+    </div>
+    <section class="dock" id="n-opts" aria-label="Opciones de ruta">
+      <div class="grab"></div>
+      <div id="n-obody"></div>
+    </section>
+
+    <section class="dock" id="n-card" aria-label="Lugar elegido"></section>
+    <div id="n-edge"></div>
+    <div id="n-isle" role="status" aria-live="polite"></div>
+    <section class="dock" id="n-tdock" aria-label="Viaje en curso">
+      <div class="count"><b class="roll" id="n-tn"></b><h2 id="n-tt"></h2></div>
+      <div class="rail"><div class="track" id="n-trail"></div></div>
+      <div class="tl"><span id="n-tnext"></span><span id="n-tarr"></span></div>
+      <div class="acts"><button class="white tap" id="n-tshare"><i data-i="share"></i><span></span></button><button class="rb xl tap" id="n-tall" aria-label="Ver todo el recorrido" aria-pressed="false"><i data-i="todo"></i></button><button class="rb xl red tap" id="n-tend" aria-label="Terminar viaje"><i data-i="x"></i></button></div>
+    </section>
+    <section class="dock" id="n-done"></section>
+    <canvas id="n-fx" aria-hidden="true"></canvas>
+  </div>
+
+  <section class="page" id="n-search" aria-label="Buscar">
+    <form class="sbar" id="n-sform"><button type="button" class="rb tap" id="n-sback" aria-label="Volver"><i data-i="back"></i></button><input id="n-sq" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="Tienda, lugar, calle o ruta" aria-label="¿A dónde vas?"><button type="button" class="rb tap" id="n-sclear" aria-label="Borrar"><i data-i="x"></i></button></form>
+    <div class="scroll" id="n-sres"></div>
+  </section>
+
+  <section class="page" id="n-stop" aria-label="Parada">
+    <div class="scroll">
+      <div class="bar"><button class="rb tap" data-close aria-label="Volver"><i data-i="back"></i></button><button class="rb tap" id="n-pfav" aria-label="Guardar parada" aria-pressed="false"><i data-i="save"></i></button></div>
+      <h1 id="n-pname"></h1>
+      <p class="mut" id="n-pdist"></p>
+      <div class="hero" id="n-phero"></div>
+      <div id="n-pnotes"></div>
+      <div id="n-prows"></div>
+      <button class="cta tap" id="n-pgo"><span>Ir a esta parada</span></button>
+      <button class="soft tap" id="n-pseen"><i data-i="eye"></i>Vi un Binni aquí</button>
+      <p class="mut foot">Los minutos salen de lo que comparten y ven otras personas. Si no hay reportes, los camiones pasan cada 10 a 15 min.</p>
+    </div>
+  </section>
+
+  <section class="page" id="n-menu" aria-label="Menú">
+    <div class="scroll">
+      <div class="bar"><div class="brand"><img src="logo.png" alt=""><span>Binni Rutas</span></div><button class="rb tap" data-close aria-label="Cerrar menú"><i data-i="x"></i></button></div>
+      <nav>
+        <button class="mi tap" id="n-mroutes">Todas las rutas<i data-i="chev"></i></button>
+        <button class="mi tap" id="n-mstop">Mi parada<i data-i="chev"></i></button>
+        <button class="mi tap" id="n-mseen">Vi un Binni<i data-i="chev"></i></button>
+        <button class="mi tap" id="n-mwarn">Avisar un problema<i data-i="chev"></i></button>
+      </nav>
+      <details class="acc" id="n-mis"><summary>Mis lugares<i data-i="down"></i></summary><div id="n-mislist"></div></details>
+      <details class="acc"><summary>¿Cómo funciona?<i data-i="down"></i></summary><div><p>Escribe a dónde vas: una tienda, calle, colonia o lugar. También puedes tocar el mapa.</p><p>Te muestro qué ruta tomar, con qué letrero, dónde subir y dónde bajarte.</p><p>Toca Iniciar viaje y deja la página abierta: te avisa cuando ya casi llegas a tu parada.</p><p>¿Vas en el camión? Compártelo en vivo, es anónimo, para que otros vean por dónde viene.</p><p>¿No sale tu casa o privada? Toca el mapa ahí y guarda el lugar.</p></div></details>
+      <details class="acc"><summary>Tarifas y horario<i data-i="down"></i></summary><div class="fares"><p><b>$10</b>Con tarjeta o en efectivo</p><p><b>$5</b>Estudiantes y adultos mayores</p><p><b>$15</b>Servicio nocturno</p><p><b>Gratis</b>Personas con discapacidad</p><p><b>6:00 a 22:00</b>Horario</p></div></details>
+      <details class="acc" id="n-app"><summary>Ponla como app en tu iPhone<i data-i="down"></i></summary><div><p>Queda en tu pantalla de inicio con su ícono. Son 5 toques:</p><video id="n-appvid" src="como-app.mp4" poster="como-app.jpg" playsinline muted loop preload="none" controls></video><p>En Android: Chrome, menú de tres puntos, Agregar a pantalla principal.</p></div></details>
+      <label class="tg"><span>Avisarme cerca de una parada</span><input type="checkbox" id="n-tnear"></label>
+      <label class="tg"><span>Ver el mapa en satélite</span><input type="checkbox" id="n-tsat"></label>
+      <button class="acc tg" id="n-mrec" style="display:none"><span>Grabar un recorrido (solo tú)</span><i data-i="chev"></i></button>
+      <a class="op tap" href="https://gaabomx.github.io/mensaje" target="_blank" rel="noopener"><b>Déjame tu opinión</b><span>Es anónima y me ayuda a mejorar la app</span></a>
+      <p class="mut foot">Hecha por <a href="https://www.instagram.com/gaabomx/" target="_blank" rel="noopener">@gaabomx</a>. No es la app oficial de BinniBus. Recorridos y paradas de OpenStreetMap (© sus colaboradores). Los tiempos son aproximados; confirma con el chofer si algo no cuadra. <a href="privacidad.html" target="_blank" rel="noopener">Aviso de privacidad</a></p>
+    </div>
+  </section>
+
+  <section class="page" id="n-routes" aria-label="Todas las rutas">
+    <div class="bar"><button class="rb tap" data-close aria-label="Volver"><i data-i="back"></i></button><input id="n-rq" type="text" autocomplete="off" spellcheck="false" placeholder="Busca entre 35 rutas" aria-label="Buscar ruta"></div>
+    <div class="scroll" id="n-rlist"></div>
+  </section>
+
+  <section class="page" id="n-route" aria-label="Ruta"><div class="scroll" id="n-rbody"></div></section>
+
+  <div class="scrim" id="n-scrim"></div>
+  <section class="dock sheet" id="n-sheet" role="dialog" aria-modal="true"></section>
+  <button id="n-ban" aria-live="polite"></button>
+  <div id="n-toast" role="status" aria-live="polite"></div>
+  <div id="n-ghost" aria-hidden="true"></div>
+  <canvas id="n-wave" aria-hidden="true"></canvas>
+  <div id="n-splash"><div class="halo"></div><img src="logo.png" alt="Binni Rutas" width="84" height="112"></div>
+</div>
