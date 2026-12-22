@@ -73,6 +73,7 @@
           for (const f of this.lines.values()) { if (!f.properties.arrow || f.geometry.coordinates.length < 2) continue; const sg = seg(f);
             for (let d = ph; d < sg.L; d += sp) { const [c, r] = arrowAt(sg, d); if (c[0] < w || c[0] > e || c[1] < so || c[1] > n) continue; out.push({ type: "Feature", properties: { r }, geometry: { type: "Point", coordinates: c } }); }
             if (out.length > 1500) break; } }
+        if (!out.length && !this.m._arrN) return; // sin flechas que mover no se toca el mapa: cada setData lo repinta completo
         this.m._arrN = out.length; const src = g.getSource("lf-pts"); if (src) src.setData({ type: "FeatureCollection", features: out }); };
       requestAnimationFrame(tick);
       this.ready = true; this.flush();
