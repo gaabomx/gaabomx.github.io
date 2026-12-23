@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-22T23:03:17+00:00",
+ "generado": "2026-12-23T05:57:36+00:00",
  "fuente": "https://portal.ine.mx",
  "anios": [
   2024,
@@ -39639,6 +39639,16 @@
      ],
      "tipo": "Informe",
      "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191361",
+     "clave": "",
+     "fecha": "2026-12-17"
+    },
+    {
+     "punto": "26.3",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191478/CGor202612-17-ip-26-3.pdf",
+     "asunto": "Plan de Trabajo y Calendario para la elaboración del Diagnóstico Institucional de Riesgos de Corrupción y Deficiencias de Control, así como del Programa de Debida Diligencia e Integridad para el INE, en cumplimiento al punto vigésimo primero del Acuerdo INE/CG728/2026.",
+     "anexos": [],
+     "tipo": "Informe",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191478",
      "clave": "",
      "fecha": "2026-12-17"
     },
