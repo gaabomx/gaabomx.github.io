@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Cielo en vivo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="description" content="Apunta tu cel al cielo y mira qué estrella, planeta, galaxia o satélite tienes enfrente.">
+<meta name="theme-color" content="#07080f"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#07080f;--p:#12141ef0;--ink:#f6f1e7;--dim:#a9abb8;--gal:#8fe3d9;--raro:#ff8a72;--line:#ffffff1f}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.45 "Red Hat Text",system-ui,sans-serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;line-height:1.1}
+button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;min-height:44px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gal);outline-offset:2px}
+video,canvas{position:fixed;inset:0;width:100%;height:100%;display:block}video{object-fit:cover;opacity:0}
+.cam video{opacity:1}.cam #gl{opacity:0}#c{touch-action:none}
+[hidden]{display:none!important}
+#top{position:fixed;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;font-size:14px;font-variant-numeric:tabular-nums}
+#top>*{background:var(--p);border-radius:99px;padding:8px 14px;pointer-events:auto;min-height:0}
+#bot{position:fixed;left:0;right:0;bottom:0;padding:0 12px calc(8px + env(safe-area-inset-bottom));max-width:560px;margin:auto}
+#card{background:var(--p);border-radius:20px;padding:14px 16px;margin-bottom:8px;width:100%;text-align:left;display:block}
+#card h2{font-size:21px}#card p{font-size:14px;color:var(--dim);margin-top:2px}#card b{font-weight:600;color:var(--gal);font-size:14px;display:block;margin-top:6px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);background:var(--p);border-radius:20px;padding:6px 4px}
+nav button{font-size:13px;font-weight:500;display:grid;justify-items:center;gap:3px;padding:6px 0;border-radius:14px}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav .on{background:#ffffff1c;color:var(--gal)}
+.hoja{position:fixed;inset:auto 0 0;max-width:560px;margin:auto;background:#12141e;border-radius:24px 24px 0 0;max-height:82%;display:flex;flex-direction:column;z-index:5;box-shadow:0 -20px 60px #000a}
+.hoja header{display:flex;align-items:center;justify-content:space-between;padding:16px 12px 8px 20px;gap:10px}.hoja header h2{font-size:24px}
+.x{width:44px;font-size:26px;color:var(--dim);flex:none}
+.cu{overflow-y:auto;padding:4px 20px calc(24px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.cu p{color:var(--dim);margin:6px 0 12px}.cu h3{font-size:17px;margin:18px 0 6px}
+input[type=search]{width:100%;background:#ffffff12;border:0;border-radius:14px;padding:12px 14px;font-size:16px}
+.f{display:grid;grid-template-columns:1fr auto;gap:2px 12px;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--line)}
+.f strong{font-weight:600}.f span{font-size:14px;color:var(--dim)}.f i{font-style:normal;font-size:14px;text-align:right;grid-row:1/3;grid-column:2;align-self:center;color:var(--dim)}.f .si{color:var(--gal)}
+.g{background:var(--ink);color:#12141e;font-weight:600;border-radius:14px;padding:12px 18px;min-height:50px;width:100%}
+.s{background:#ffffff17;border-radius:14px;padding:10px 14px;font-weight:500}.s.on{background:var(--gal);color:#0c1a1a}
+.fila{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.fila>*{flex:1}
+#fw{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;background:#000;margin-bottom:10px;display:grid;place-items:center;color:var(--dim);font-size:14px;text-align:center}
+#fw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.op{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--line)}
+.op small{display:block;color:var(--dim);font-size:14px}.op::after{content:"";flex:none;width:46px;height:28px;border-radius:99px;background:radial-gradient(circle at 14px 50%,#fff 10px,#0000 11px),#ffffff2b}.op.on::after{background:radial-gradient(circle at 32px 50%,#10201f 10px,#0000 11px),var(--gal)}
+.op.no::after{display:none}
+input[type=range]{width:100%;accent-color:var(--gal);height:44px}
+#ini{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 24px calc(28px + env(safe-area-inset-bottom));background:linear-gradient(#07080f00 25%,#07080fd9 62%,#07080f 85%)}
+#ini>*{max-width:500px;width:100%;margin-inline:auto}#ini h1{font-size:clamp(40px,12vw,60px);letter-spacing:-.02em;text-wrap:balance}#ini p{margin-block:12px 20px;color:#d5d3cf}#ini .m{font-size:14px;color:var(--dim);margin:12px auto 0;text-align:center}
+#av{position:fixed;top:calc(64px + env(safe-area-inset-top));left:20px;right:20px;margin:auto;max-width:420px;background:var(--ink);color:#12141e;border-radius:16px;padding:12px 16px;text-align:center;z-index:8;font-weight:500}
+#cz{background:var(--p);border-radius:20px;padding:14px 16px;margin-bottom:8px}#cz h2{font-size:19px}#cz p{font-size:14px;color:var(--dim);margin:4px 0 8px}
+.cap{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.cap img{width:72px;height:72px;border-radius:12px;background:#000}.cap p{margin:2px 0 0;font-size:14px}
+.vr #top,.vr #bot{display:none}#sv{position:fixed;top:0;left:50%;transform:translateX(-50%);width:64px;height:54px;z-index:6;font-size:26px;color:#fff9}
+#rojo{position:fixed;inset:0;background:#f00;mix-blend-mode:multiply;pointer-events:none;z-index:20}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<video id="v" playsinline muted autoplay></video><canvas id="gl"></canvas><canvas id="c" aria-label="Mapa del cielo"></canvas>
+<div id="top" hidden><span id="dir"></span><button id="est"></button></div>
+<div id="bot" hidden>
+ <button id="card"><h2></h2><p></p><b></b></button>
+ <section id="cz" hidden><h2 id="czt"></h2><p id="czp"></p><div class="fila"><button class="s" id="bid">¿Qué es esa luz?</button><button class="s" id="blog">Capturas (0)</button></div></section>
+ <nav>
+ <button data-h="gal"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/><circle cx="12" cy="12" r="1.8"/></svg>Buscar</button>
+ <button data-h="raro"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M2 14c3 3 17 1 20-4M4 6l1.500 1.500M19 17l1.500 1.500"/></svg>Rarezas</button>
+ <button id="bcam"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/></svg>Cámara</button>
+ <button id="bcaz"><svg viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><circle cx="12" cy="12" r="2"/></svg>Vigilar</button>
+ <button data-h="mas"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Ajustes</button>
+ </nav></div>
+<button id="sv" hidden aria-label="Salir de VR">×</button>
+<section class="hoja" id="hoja" hidden><header><h2 id="ht"></h2><button class="x" id="hx" aria-label="Cerrar">×</button></header><div class="cu" id="hc"></div></section>
+<div id="av" role="status" hidden></div><div id="rojo" hidden></div>
+<div id="ini"><h1>Apunta tu cel al cielo</h1><p>Te digo qué estrella, planeta o galaxia tienes enfrente y te guío hasta lo más raro que hay allá arriba.</p><button class="g" id="go" disabled>Cargando el cielo…</button><p class="m">Pide permiso de movimiento y ubicación. Tu ubicación se usa en tu cel.</p></div>
+<script src="astronomia.js"></script><script src="satelites.js"></script><script src="magnetismo.js"></script>
+<script src="app.js"></script></body></html>
