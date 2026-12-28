@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-28T11:24:12+00:00",
+ "generado": "2026-12-28T22:24:49+00:00",
  "fuente": "https://portal.ine.mx",
  "anios": [
   2024,
@@ -39705,6 +39705,27 @@
      "fecha": "2026-12-17"
     }
    ]
+  },
+  {
+   "url": "https://portal.ine.mx/sesion-extraordinaria-del-consejo-general-28-de-diciembre-de-2026/",
+   "titulo": "Sesión Extraordinaria del Consejo General, 28 de diciembre de 2026",
+   "tipo": "Extraordinaria",
+   "fecha": "2026-12-28",
+   "docs": [
+    {
+     "nombre": "Orden del día",
+     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191480/CGex202612-28-Orden.pdf"
+    },
+    {
+     "nombre": "Versión Estenográfica",
+     "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191481/CGex202612-28-VE.pdf"
+    },
+    {
+     "nombre": "Video de la sesión",
+     "url": "https://www.youtube.com/watch?v=He71LWg6-dA"
+    }
+   ],
+   "puntos": []
   }
  ]
 }
