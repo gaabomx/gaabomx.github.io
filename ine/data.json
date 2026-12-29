@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-29T17:14:22+00:00",
+ "generado": "2026-12-29T23:34:22+00:00",
  "fuente": "https://portal.ine.mx",
  "anios": [
   2024,
@@ -39725,7 +39725,23 @@
      "url": "https://www.youtube.com/watch?v=He71LWg6-dA"
     }
    ],
-   "puntos": []
+   "puntos": [
+    {
+     "punto": "Único",
+     "doc": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191482/CGex202612-28-ap-1.pdf",
+     "asunto": "Acuerdo del Consejo General del Instituto Nacional Electoral por el que, en acatamiento a lo ordenado en la sentencia dictada por la Sala Superior del Tribunal Electoral del Poder Judicial de la Federación en los expedientes SUP-JDC-595/2026, SUP-JDC-601/2026 y SUP-JDC-602/2026, acumulados, se modifica el Acuerdo INE/CG744/2026 por el que se emitieron los criterios aplicables para el registro de candidaturas a diputaciones federales que soliciten los Partidos Políticos Nacionales y, en su caso, las coaliciones, ante los Consejos del Instituto en el proceso electoral federal 2026-2027, en lo relativo a la acción afirmativa para personas afromexicanas y su armonización con la acción afirmativa para personas indígenas.",
+     "anexos": [
+      {
+       "nombre": "Voto razonado de la CE Rita Bell López Vences",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191482/CGex202612-28-ap-1-VR-RBLV.pdf"
+      }
+     ],
+     "tipo": "Acuerdo",
+     "ficha": "https://repositoriodocumental.ine.mx/xmlui/handle/123456789/191482",
+     "clave": "",
+     "fecha": "2026-12-28"
+    }
+   ]
   }
  ]
 }
