@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-30T23:36:55+00:00",
+ "generado": "2026-12-31T06:15:20+00:00",
  "fuente": "https://portal.ine.mx",
  "anios": [
   2024,
@@ -39734,6 +39734,10 @@
       {
        "nombre": "Voto razonado de la CE Rita Bell López Vences",
        "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191482/CGex202612-28-ap-1-VR-RBLV.pdf"
+      },
+      {
+       "nombre": "Voto particular del CE Uuc-kib Espadas Ancona",
+       "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191482/CGex202612-28-ap-1-VP-UEA.pdf"
       }
      ],
      "tipo": "Acuerdo",
