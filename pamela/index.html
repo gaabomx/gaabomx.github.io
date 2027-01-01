@@ -3,252 +3,200 @@
 <head>
 <meta charset="utf-8">
 <title>Para Pamela</title>
-<meta name="claude:search" content="Una carta de amor para el celular con acabado de cine. La portada tiene dos iniciales en la arena, agua en movimiento y una cuenta regresiva que dice cuándo se abre. Al abrirla, fotos y videos llenan la pantalla detrás del texto. Cada toque pasa a la siguiente escena, con música de fondo. También: carta digital, tarjeta de año nuevo.">
+<meta name="claude:search" content="Una carta de amor para el celular que se recorre hacia abajo. La portada tiene dos iniciales en la arena, agua en movimiento y una cuenta regresiva que dice cuándo se abre. Al bajar, las fotos y los videos se abren como ventanas y el texto pasa por encima, con música de fondo. Termina con un mensaje en video. También: carta digital, tarjeta de año nuevo.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:Figtree;src:url(font/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--an:min(100vw,62vh)}
+@supports(height:1svh){:root{--an:min(100vw,62svh)}}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;color-scheme:dark;background:#000;color:#fff;font:500 17px/1.42 Figtree,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+body{margin:0;color-scheme:dark;background:#0a0909;color:#fff;font:600 17px/1.42 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body.cerrada{overflow:hidden;height:100vh;height:100svh}
+body.cerrada #carta{display:none}
 h1,p{margin:0}
-#foro{position:relative;container-type:size;height:100vh;height:100svh;width:min(100vw,62vh);width:min(100vw,62svh);margin:auto;overflow:hidden;background:#000;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-#foro>canvas,#fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+img,video,canvas{display:block}
 button{font:700 17px/1 Figtree,system-ui,sans-serif;cursor:pointer;touch-action:manipulation;border:0;color:inherit;background:none}
-button:focus-visible{outline:2px solid #fff;outline-offset:-6px}
+button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.col{width:var(--an);margin-inline:auto;position:relative}
+.fija{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}}
 </style>
 </head>
-<body>
-<main id="foro">
-<img id="fondo" src="img/portada.jpg" alt="">
+<body class="cerrada">
 
 <style>
-#portada{position:absolute;inset:0;z-index:4;transition:opacity 1.2s ease,visibility 0s 1.2s}
-#portada.fuera{opacity:0;visibility:hidden}
-#portada::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(20,13,3,.66),rgba(20,13,3,.3) 20%,rgba(20,13,3,0) 36%,rgba(20,13,3,0) 56%,rgba(20,13,3,.84) 88%)}
-#portada>*{position:absolute;left:6cqw;right:6cqw}
-#portada h1{top:4cqh;left:0;right:0;text-align:center;font-size:min(26.5cqw,15cqh);font-weight:800;letter-spacing:-.055em;line-height:.95}
-#portada .datos{top:calc(5.2cqh + min(25.2cqw,14.2cqh));display:flex;justify-content:space-between;font-weight:600;font-size:min(3.9cqw,2.1cqh)}
-#pie{bottom:calc(4cqh + env(safe-area-inset-bottom,0px));display:grid;gap:.6cqh}
-#pie p{font-size:min(4.6cqw,2.4cqh);font-weight:600}
+#portada{height:100vh;height:100svh}
+body:not(.cerrada) #portada{height:170vh;height:170svh}
+#portada .fija{container-type:size;background:#2b2110}
+#vista{position:absolute;inset:0;transform-origin:50% 45%;will-change:transform}
+#vista img,#vista canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+#vista canvas{opacity:0}#vista canvas.lista{opacity:1}
+#sombra{position:absolute;inset:0;background:#000;opacity:.16}
+#portada .tx{position:absolute;left:6cqw;right:6cqw;text-shadow:0 1px 3px rgba(0,0,0,.45),0 0 18px rgba(0,0,0,.35)}
+#titulo{top:4cqh;left:0!important;right:0!important;text-align:center;font-size:min(26.5cqw,15cqh);font-weight:800;letter-spacing:-.055em;line-height:.95}
+#datos{top:calc(5.2cqh + min(25.2cqw,14.2cqh));display:flex;justify-content:space-between;font-size:min(3.9cqw,2.1cqh)}
+#pie{bottom:4.4cqh;display:grid;gap:.6cqh}
+#pie p{font-size:min(4.6cqw,2.4cqh)}
 #cuenta{font-weight:800;font-size:min(25cqw,13cqh);line-height:.95;letter-spacing:-.055em;font-variant-numeric:tabular-nums;margin-left:-.03em}
-#pie .de{margin-top:1.2cqh;font-weight:500;opacity:.86}
-#abrir{height:60px;border-radius:99px;background:#fff;color:#14100a;font-size:18px;animation:sale 1.4s ease both}
-#abrir[hidden],#espera[hidden]{display:none}
+#abrir{height:60px;border-radius:99px;background:#fff;color:#14100a;font-size:18px;text-shadow:none;animation:sale 1.2s ease both}
+[hidden]{display:none!important}
 @keyframes sale{from{opacity:0}}
+#baja{display:flex;align-items:center;gap:12px;font-size:min(4.6cqw,2.4cqh);animation:sale 1.2s .3s ease both}
+#baja i{width:1.5px;height:40px;background:rgba(255,255,255,.35);position:relative;overflow:hidden}
+#baja i::after{content:"";position:absolute;inset:0;background:#fff;animation:cae 1.9s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes cae{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
 </style>
-<section id="portada">
-  <h1 id="titulo">Pamela</h1>
-  <div class="datos"><span>Edición única</span><span>Diciembre de 2026</span></div>
-  <div id="pie">
+<section id="portada"><div class="fija col">
+  <div id="vista"><img src="img/portada.jpg" alt="Las letras P y G y un corazón escritos en la arena, junto al agua"><canvas aria-hidden="true"></canvas></div>
+  <div id="sombra"></div>
+  <h1 id="titulo" class="tx">Pamela</h1>
+  <div id="datos" class="tx"><span>Edición única</span><span>Diciembre de 2026</span></div>
+  <div id="pie" class="tx">
     <div id="espera" role="timer"><p>Abriendo en</p><div id="cuenta">--:--</div></div>
     <button type="button" id="abrir" hidden>Abrir</button>
-    <p class="de">Una carta de Ángel Velázquez</p>
+    <div id="baja" hidden><i></i><span>Desliza hacia abajo</span></div>
+    <p>Una carta de Ángel Velázquez</p>
   </div>
-</section>
+</div></section>
 
 <style>
-#escenas{position:absolute;inset:0;z-index:2;pointer-events:none}
-.es{position:absolute;left:6.5cqw;right:6.5cqw;top:9cqh;bottom:calc(5.6cqh + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:flex-end;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .55s ease,transform 0s .55s,visibility 0s .55s}
-.es.va{opacity:1;visibility:visible;transform:none;transition:opacity 1.7s cubic-bezier(.3,0,.2,1) .75s,transform 2.1s cubic-bezier(.16,.8,.24,1) .75s,visibility 0s}
-.es .txt{font-size:calc(var(--k,1)*min(5.35cqw,2.62cqh));color:rgba(255,255,255,.9)}
-.es b{display:block;margin:.3em 0 .36em;color:#fff;font-weight:800;font-size:2.12em;letter-spacing:-.045em;line-height:1;text-wrap:balance}
-.es p:first-child b:first-child{margin-top:0}
-.es p+p{margin-top:1em}
-#firma{display:flex;align-items:flex-end;justify-content:space-between;gap:5cqw;margin-top:.35em}
-#firma p{flex:1}#firma b{margin:0}
-#firma svg{flex:none;height:10.5cqh;width:auto;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-.toque{position:absolute;z-index:3;top:0;bottom:0;padding:0}
-#ant{left:0;width:27%}#sig{right:0;width:73%}
-#linea{position:absolute;z-index:3;left:6.5cqw;right:6.5cqw;top:calc(20px + env(safe-area-inset-top,0px));height:2px;border-radius:2px;background:rgba(255,255,255,.24)}
-#linea i{display:block;height:100%;border-radius:2px;background:#fff;transform-origin:0 50%;transform:scaleX(0);transition:transform .9s cubic-bezier(.3,0,.2,1)}
-#son{position:absolute;z-index:5;right:calc(6.5cqw - 13px);top:calc(28px + env(safe-area-inset-top,0px));width:48px;height:48px;padding:0;display:grid;place-items:center;opacity:.78}
+.parte{position:relative}
+.parte .fija{z-index:0}
+.med{position:absolute;inset:0;background:#0a0909;overflow:hidden;will-change:clip-path}
+.med>*{position:absolute;left:0;top:0;width:100%;object-fit:cover;will-change:transform;transform-origin:50% 40%}
+.velo{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.letra{position:relative;z-index:1;margin-top:-34vh;margin-top:-34svh;padding:0 calc(var(--an)*.062) 40vh;padding-bottom:40svh;pointer-events:none}
+.letra.larga{padding-bottom:128vh;padding-bottom:128svh}
+.letra p{font-size:clamp(20px,calc(var(--an)*.0605),29px);line-height:1.46;letter-spacing:-.008em;text-wrap:pretty;text-shadow:0 1px 2px rgba(0,0,0,.6),0 0 16px rgba(0,0,0,.55);will-change:opacity,transform}
+.letra p+p{margin-top:1.5em}
+#fir{display:flex;align-items:flex-end;justify-content:space-between;margin-top:1.1em}
+#fir p{margin:0}
+#fir svg{height:112px;width:auto;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+#fir path{stroke-dasharray:1;stroke-dashoffset:1}
+#linea{position:fixed;z-index:20;left:0;right:0;top:0;height:3px;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
+#son{position:fixed;z-index:20;right:max(8px,calc(50vw - var(--an)/2 + 8px));top:12px;width:48px;height:48px;padding:0;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.32)}
 #son svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #son .no{display:none}#son.mudo .no{display:block}#son.mudo .si{display:none}
-#pista{position:absolute;z-index:2;left:6.5cqw;top:calc(41px + env(safe-area-inset-top,0px));font-size:15px;font-weight:600;opacity:0;transition:opacity 1s ease;pointer-events:none}
-#pista.va{opacity:.85;transition-delay:3s}
-.ui{transition:opacity .8s ease}.oculta{opacity:0!important;pointer-events:none;visibility:hidden}
-</style>
-<div id="escenas"></div>
-<div id="linea" class="ui oculta" aria-hidden="true"><i></i></div>
-<p id="pista">Toca para seguir</p>
-<button type="button" class="toque oculta" id="ant" aria-label="Anterior"></button>
-<button type="button" class="toque oculta" id="sig" aria-label="Siguiente"></button>
-<button type="button" id="son" class="ui oculta" aria-label="Quitar la música"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><g class="si"><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.5a7.8 7.8 0 0 1 0 11"/></g><path class="no" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
-
-<style>
-#mensaje{position:absolute;inset:0;z-index:6;background:#000;opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 0s 1s}
-#mensaje.va{opacity:1;visibility:visible;transition:opacity 1.2s ease}
+#mensaje{height:150vh;height:150svh;position:relative}
 #mensaje video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#mensaje::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,0) 24%,rgba(0,0,0,0) 62%,rgba(0,0,0,.74))}
-#mensaje .quien{position:absolute;z-index:1;left:6.5cqw;right:6.5cqw;bottom:calc(5.4cqh + env(safe-area-inset-bottom,0px));display:grid;gap:10px;pointer-events:none}
-#mensaje .quien p{font-size:16px;font-weight:600;opacity:.9}
-#mensaje .quien strong{font-size:min(13cqw,7cqh);font-weight:800;letter-spacing:-.05em;line-height:.95}
-#mensaje .quien p,#mensaje .quien strong{transition:opacity 1.4s ease}#mensaje.va:not(.acabo) .quien p,#mensaje.va:not(.acabo) .quien strong{animation:nombre 8s ease both}@keyframes nombre{0%{opacity:0}14%,78%{opacity:1}100%{opacity:0}}
-#mensaje .hilo{height:3px;border-radius:3px;background:rgba(255,255,255,.28);margin-top:8px}#mensaje .hilo i{display:block;height:100%;border-radius:3px;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
-#mensaje .fin{position:absolute;z-index:2;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:opacity .8s}
-#mensaje.acabo .fin{opacity:1;visibility:visible}
-#mensaje .fin button{height:54px;min-width:220px;padding:0 28px;border-radius:99px;background:#fff;color:#111}
-#mensaje .fin button+button{background:rgba(255,255,255,.16);color:#fff}
+#mensaje .quien{position:absolute;left:6.2%;right:6.2%;bottom:5svh;display:grid;gap:6px;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.6),0 0 18px rgba(0,0,0,.5);transition:opacity 1.2s}
+#mensaje.corre .quien{opacity:0;transition-delay:4.5s}
+#mensaje .quien strong{font-size:52px;font-weight:800;letter-spacing:-.05em;line-height:.95}
+#ver{position:absolute;left:50%;top:50%;translate:-50% -50%;height:58px;padding:0 30px;border-radius:99px;background:#fff;color:#111;white-space:nowrap}
+#hilo{position:absolute;left:0;right:0;bottom:0;height:4px;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
 </style>
-<section id="mensaje" aria-label="Mensaje en video"></section>
+<main id="carta">
+<div id="partes"></div>
+<section id="mensaje"><div class="fija col">
+  <video playsinline preload="none" poster="img/mensaje.jpg" src="mensaje.mp4"></video>
+  <div class="quien"><p>Un mensaje para ti</p><strong>Ángel</strong></div>
+  <button type="button" id="ver" hidden>Ver el mensaje</button><i id="hilo"></i>
+</div></section>
 </main>
+<i id="linea" aria-hidden="true"></i>
+<button type="button" id="son" hidden aria-label="Quitar la música"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><g class="si"><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.5a7.8 7.8 0 0 1 0 11"/></g><path class="no" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
 
 <audio id="musica" src="musica.mp3" preload="auto" loop></audio>
-<script src="ritmo.js"></script>
 <script>
 {
-const $=s=>document.querySelector(s),foro=$('#foro');
-const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
-
+const $=s=>document.querySelector(s),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Se abre el 31 de diciembre de 2026 a las 11:53 p. m., hora de México
 const ABRE=Date.UTC(2027,0,1,5,53,0);
-// Video final: nombre del archivo, o null mientras no esté
-const MENSAJE='mensaje.mp4';
-
-// Cada escena: fondo (c- es clip), 1 si la foto tiene capas de profundidad, foco x y, acercamiento, cuánto sube para dejar libres las caras, texto. Entre [ ] va lo grande; | separa párrafos.
-const ESC=[
-['luces',1,.36,.5,1,0.09,'[Chiquis,] sé que ha sido un año con muchas emociones, con muchos cambios que no esperabas. Y más que nada, quiero decirte en estas breves palabras que [haberte conocido fue la mayor sorpresa] que pude haberme llevado en todo el año.'],
-['c-cielo',0,.5,.5,1,.08,'Honestamente, yo no pensaba enamorarme, no pensaba volver a tener algo con alguien. Pero qué curioso es la vida que [llegas tú] y me haces cambiar los planes en una vuelta de 180 grados.'],
-['sax2',1,.58,.45,1,0.06,'Sé que apenas llevamos pocos meses conociéndonos, pero créeme que todo este tiempo me he dado cuenta de que [quiero que seas tú la mujer de mi vida.] Creo que te lo he dicho siempre, te lo he repetido hasta el cansancio.'],
-['c-grabando',0,.5,.5,1,.08,'Y sabes una cosa, quiero dedicarme día y noche a estar contigo, a conocerte, a aprender qué te molesta, a aprender tus gustos, a aprender [cada pequeño detalle de ti.] Y creo que eso es el amor, enamorarse de alguien y de sus acciones, de sus actos, de todo.'],
-['oscura',1,.58,.5,1,0.2,'Sé que no ha sido un año fácil, ni para ti ni para mí, que habrán problemas en el futuro, porque siempre van a haber problemas. Y es normal, no tiene nada de malo. Pero déjame decirte que ahora [no estás sola, me tienes a mí.]'],
-['serios',1,.42,.5,1,0.33,'Y como te lo dije hace tiempo, [tú y yo somos un equipo.] Y si el problema tiene solución, puedes contar conmigo para que podamos solucionarlo.'],
-['c-lancha',0,.5,.5,1,.14,'Más que tu pareja, tu novio, bueno, casi novio, [soy tu mejor amigo,] soy tu baúl de secretos, soy tu confidente. Y eso quiero que nunca lo olvides, Pamela.'],
-['sax1',0,.52,.5,1,0.06,'A lo largo de todos estos meses [he aprendido muchas cosas sobre ti,] cosas que me han hecho madurar de cierta manera y cambiar mi manera de pensar.'],
-['c-plaza',0,.5,.5,1,.04,'Y lo que quiero desearte para el otro año es que [venga lleno de cosas bonitas para ti,] que puedas cumplir tus metas y que experimentes muchísimas cosas nuevas. Y qué emoción, qué nervios pensar en todo lo que viene.'],
-['c-plaza',0,.5,.5,1,.04,'Quiero acompañarte en cada paso, en cada logro que tengas. [Quiero enamorarme de ti cada día.] Quiero que te enamores de mí. Y que nuestra relación se base en amor, confianza mutua y monogamia.'],
-['nombre',0,.47,.42,1,0.17,'[Hoy dejamos un año atrás] para comenzar una nueva historia que escribir.'],
-['junta',0,.76,.5,1,0,'Aún recuerdo [el día que entraste por la oficina] y te vi llegar con tu abuelita. ¿Cómo voy a olvidar ese día? ¿Cómo voy a olvidar aquella mirada que me lo dijo todo sin decir nada?'],
-['risa',1,.5,.2,1,0,'Recuerdo el día que te sentaste a mi lado, [yo sentí unos nervios horribles.] Tengo que agradecerle a Diego y a los demás que me tiraron buenas asistencias contigo.'],
-['serios',1,.2,.52,.82,.1,'Y tengo que reconocerlo, porque es de cabrones reconocerlo. Ese día no sabes cómo me estaba cagando de nervios y de miedo, Pamela. Y sin embargo, [no te hablé por pena.]'],
-['lengua',1,.6,.5,1,.13,'¿Cómo voy a olvidar el día que tuvimos [nuestra primera conversación] gracias a Paco?'],
-['cancha',0,.35,.4,1,0.2,'¿Cómo voy a olvidar el día en el que tuvimos [nuestra primera salida?] Cuando fuimos a correr al Poli.'],
-['borrosa',1,.5,.5,1,0.13,'¿Cómo voy a olvidar [nuestro primer beso?] Pensar que cuando te lo robé yo me estaba cagando de nervios también por dentro. Y simplemente pasó. No era algo que yo iba con intención de hacer, pero no me pude aguantar.'],
-['oscura',1,.14,.42,.86,0,'Hoy quiero decirte en esas pequeñas palabras que yo, Ángel Velázquez, me siento [un hombre enamorado,] feliz, contento de haberte conocido, de que la vida te haya puesto en mi camino y quiero seguir construyendo contigo años a tu lado.'],
-['c-arena',0,.5,.5,1,.14,'Anhelo el día en el que Ivette por fin pueda aceptar nuestra relación y que todo gire a nuestro favor, porque creo que [nos merecemos vivir lo más bonito.]'],
-['c-madrugada',0,.5,.5,1,.06,'Sé que puede parecer que [te escribo mucho] y honestamente a mí me da mucho miedo que te vayas a aburrir o que te vayas a empalagar. Yo te lo dije y no es necesario que me respondas de la misma manera.'],
-['tapando',1,.5,.5,1,0.05,'Yo sé cuál es tu forma de amarme, sé cuál es tu forma de mostrar afecto. Y así te conocí y [no te voy a cambiar.] Porque por eso me enamoré de Eira Pamela.'],
-['c-alberca',0,.5,.5,1,.14,'Yo no pienso cambiarte en ningún momento. Y claro que sé cuándo me amas, cuándo estás enojada, cuándo tienes ganas de llorar. Y créeme, si estoy aquí, es porque [quiero seguir aprendiendo de ti.]'],
-['c-alberca',0,.5,.5,1,.14,'Que nunca te falten los buenos tratos, los buenos días. Que nunca te falte un beso. Que nunca te falte [mi apoyo incondicional.]'],
-['portada',0,.48,.46,.86,0.2,'A veces siento que es necesario abrir mi corazón y entregarme a ti. Desde el día que te conocí, me prometí que si llegábamos a hacer algo, [iba a cuidar tu corazón] con toda mi vida. Y es una promesa que me voy a llevar hasta mi tumba.'],
-['borrosa',1,.7,.56,.78,.06,'Y ahora sí que, aunque suene muy cliché, muy mamador, [te voy a amar, te voy a respetar] y te voy a acompañar en la salud, en la enfermedad y hasta la muerte.'],
-['sax1',0,.5,.36,.66,0.12,'Estoy muy [orgulloso de la persona que eres,] Pamela. Sé que hay muchas cosas de ti que me hacen falta por aprender, por conocerte.'],
-['luces',1,.27,.42,.7,0.16,'Pero a simple vista puedo decir que [eres una gran mujer,] que has pasado por mucho y ya no cargues con esa culpa tú solita. Tienes mucho amor por dar y muchas cosas bonitas por vivir.'],
-['risa',1,.55,.12,.72,0.03,'Espero que este nuevo año nos permita seguir conociéndonos, seguir creciendo y seguir construyendo esto tan bonito que tenemos. No sé qué nos espera, pero sí sé que [quiero estar contigo] para descubrirlo.'],
-['playa',1,.575,.5,1,0.3,'[Te quiero muchísimo, Chiquis.] Y espero que nunca dudes de lo mucho que significas para mí.|Con mucho cariño,|[Ángel Velázquez]']
+// Cada parte: fondos en orden (c- es video; después de @, el segundo en que entra) y sus párrafos
+const PARTES=[
+[["luces"], ["Chiquis, sé que ha sido un año con muchas emociones, con muchos cambios que no esperabas. Y más que nada, quiero decirte en estas breves palabras que haberte conocido fue la mayor sorpresa que pude haberme llevado en todo el año."]],
+[["c-cielo", "c-juntos@13.8"], ["Honestamente, yo no pensaba enamorarme, no pensaba volver a tener algo con alguien. Pero qué curioso es la vida que llegas tú y me haces cambiar los planes en una vuelta de 180 grados. Sé que apenas llevamos pocos meses conociéndonos, pero créeme que todo este tiempo me he dado cuenta de que quiero que seas tú la mujer de mi vida. Creo que te lo he dicho siempre, te lo he repetido hasta el cansancio."]],
+[["c-grabando"], ["Y sabes una cosa, quiero dedicarme día y noche a estar contigo, a conocerte, a aprender qué te molesta, a aprender tus gustos, a aprender cada pequeño detalle de ti. Y creo que eso es el amor, enamorarse de alguien y de sus acciones, de sus actos, de todo."]],
+[["oscura", "serios"], ["Sé que no ha sido un año fácil, ni para ti ni para mí, que habrán problemas en el futuro, porque siempre van a haber problemas. Y es normal, no tiene nada de malo. Pero déjame decirte que ahora no estás sola, me tienes a mí. Y como te lo dije hace tiempo, tú y yo somos un equipo. Y si el problema tiene solución, puedes contar conmigo para que podamos solucionarlo."]],
+[["c-lancha", "c-juntos@13.8"], ["Más que tu pareja, tu novio, bueno, casi novio, soy tu mejor amigo, soy tu baúl de secretos, soy tu confidente. Y eso quiero que nunca lo olvides, Pamela.", "A lo largo de todos estos meses he aprendido muchas cosas sobre ti, cosas que me han hecho madurar de cierta manera y cambiar mi manera de pensar. Y lo que quiero desearte para el otro año es que venga lleno de cosas bonitas para ti, que puedas cumplir tus metas y que experimentes muchísimas cosas nuevas. Y qué emoción, qué nervios pensar en todo lo que viene."]],
+[["c-plaza", "nombre"], ["Quiero acompañarte en cada paso, en cada logro que tengas. Quiero enamorarme de ti cada día. Quiero que te enamores de mí. Y que nuestra relación se base en amor, confianza mutua y monogamia.", "Hoy dejamos un año atrás para comenzar una nueva historia que escribir."]],
+[["junta", "risa", "serios2"], ["Aún recuerdo el día que entraste por la oficina y te vi llegar con tu abuelita. ¿Cómo voy a olvidar ese día? ¿Cómo voy a olvidar aquella mirada que me lo dijo todo sin decir nada? Recuerdo el día que te sentaste a mi lado, yo sentí unos nervios horribles. Tengo que agradecerle a Diego y a los demás que me tiraron buenas asistencias contigo. Y tengo que reconocerlo, porque es de cabrones reconocerlo. Ese día no sabes cómo me estaba cagando de nervios y de miedo, Pamela. Y sin embargo, no te hablé por pena."]],
+[["lengua", "cancha", "borrosa"], ["¿Cómo voy a olvidar el día que tuvimos nuestra primera conversación gracias a Paco? ¿Cómo voy a olvidar el día en el que tuvimos nuestra primera salida? Cuando fuimos a correr al Poli. ¿Cómo voy a olvidar nuestro primer beso? Pensar que cuando te lo robé yo me estaba cagando de nervios también por dentro. Y simplemente pasó. No era algo que yo iba con intención de hacer, pero no me pude aguantar."]],
+[["oscura2", "c-arena"], ["Hoy quiero decirte en esas pequeñas palabras que yo, Ángel Velázquez, me siento un hombre enamorado, feliz, contento de haberte conocido, de que la vida te haya puesto en mi camino y quiero seguir construyendo contigo años a tu lado.", "Anhelo el día en el que Ivette por fin pueda aceptar nuestra relación y que todo gire a nuestro favor, porque creo que nos merecemos vivir lo más bonito."]],
+[["c-madrugada", "tapando"], ["Sé que puede parecer que te escribo mucho y honestamente a mí me da mucho miedo que te vayas a aburrir o que te vayas a empalagar. Yo te lo dije y no es necesario que me respondas de la misma manera. Yo sé cuál es tu forma de amarme, sé cuál es tu forma de mostrar afecto. Y así te conocí y no te voy a cambiar. Porque por eso me enamoré de Eira Pamela."]],
+[["c-alberca"], ["Yo no pienso cambiarte en ningún momento. Y claro que sé cuándo me amas, cuándo estás enojada, cuándo tienes ganas de llorar. Y créeme, si estoy aquí, es porque quiero seguir aprendiendo de ti.", "Que nunca te falten los buenos tratos, los buenos días. Que nunca te falte un beso. Que nunca te falte mi apoyo incondicional."]],
+[["portada", "borrosa2"], ["A veces siento que es necesario abrir mi corazón y entregarme a ti. Desde el día que te conocí, me prometí que si llegábamos a hacer algo, iba a cuidar tu corazón con toda mi vida. Y es una promesa que me voy a llevar hasta mi tumba.", "Y ahora sí que, aunque suene muy cliché, muy mamador, te voy a amar, te voy a respetar y te voy a acompañar en la salud, en la enfermedad y hasta la muerte."]],
+[["c-juntos@14.4", "luces2"], ["Estoy muy orgulloso de la persona que eres, Pamela. Sé que hay muchas cosas de ti que me hacen falta por aprender, por conocerte. Pero a simple vista puedo decir que eres una gran mujer, que has pasado por mucho y ya no cargues con esa culpa tú solita. Tienes mucho amor por dar y muchas cosas bonitas por vivir."]],
+[["risa2", "playa"], ["Espero que este nuevo año nos permita seguir conociéndonos, seguir creciendo y seguir construyendo esto tan bonito que tenemos. No sé qué nos espera, pero sí sé que quiero estar contigo para descubrirlo.", "Te quiero muchísimo, Chiquis. Y espero que nunca dudes de lo mucho que significas para mí.", "Con mucho cariño,", "Ángel Velázquez"]]
 ];
+// Proporción ancho/alto de cada foto y punto que no se debe cortar
+const PROP={"luces": 0.75, "oscura": 0.8864, "serios": 0.75, "nombre": 0.75, "junta": 0.7823, "risa": 0.8654, "serios2": 0.7502, "lengua": 1.2624, "cancha": 0.907, "borrosa": 0.9227, "oscura2": 0.8, "tapando": 0.8003, "portada": 0.75, "borrosa2": 0.8, "luces2": 0.7498, "risa2": 0.7895, "playa": 0.7497};
 
-const caja=$('#escenas');
-ESC.forEach((E,i)=>{const s=document.createElement('section');s.className='es';const tx=document.createElement('div');tx.className='txt';s.append(tx);
-  E[6].split('|').forEach((b,n,todos)=>{const p=document.createElement('p');b.split(/(\[[^\]]+\])/).forEach(tr=>{if(!tr.trim())return;if(tr[0]==='['){const g=document.createElement('b');g.textContent=tr.slice(1,-1).trim()+' ';p.append(g)}else p.append(tr.trim()+' ')});
-    if(todos.length>1&&n===2){const f=document.createElement('div');f.id='firma';f.append(p);f.insertAdjacentHTML('beforeend','<svg viewBox="10 4 122 154" role="img" aria-label="P, G y un corazón"><path d="M24 16 27 104M16 20C54 2 78 18 62 42 54 54 38 58 26 60"/><path d="M122 10C84 24 64 66 84 88 102 104 130 92 128 62L98 66"/><path d="M78 154C56 138 46 126 54 116 62 108 74 114 78 124 82 114 94 108 102 116 110 126 100 138 78 154Z"/></svg>');tx.append(f)}else tx.append(p)});
-  caja.append(s);E.el=s});
-function encaja(E){const tx=E.el.firstChild,alto=E.el.clientHeight*.7;let k=1;for(let v=0;v<9;v++){tx.style.setProperty('--k',k);if(tx.scrollHeight<=alto)break;k*=.95}}
+const caja=$('#partes'),partes=PARTES.map(([fondos,parrafos],i)=>{
+  const s=document.createElement('section');s.className='parte';const f=document.createElement('div');f.className='fija col';const meds=fondos.map(x=>{const[n,seg]=x.split('@'),m=document.createElement('div');m.className='med';let e;
+    if(n.startsWith('c-')){e=document.createElement('video');e.muted=true;e.loop=true;e.playsInline=true;e.setAttribute('muted','');e.setAttribute('playsinline','');e.preload='none';e.poster=`img/${n}.jpg`}else{e=document.createElement('img');e.alt='';e.decoding='async'}
+    m.append(e);f.append(m);return{m,e,n,seg:+seg||0,r:PROP[n]||.5625,v:n.startsWith('c-')}});
+  const velo=document.createElement('div');velo.className='velo';f.append(velo);
+  const l=document.createElement('div');l.className='letra col';parrafos.forEach((t,k)=>{const p=document.createElement('p');p.textContent=t;
+    if(i===PARTES.length-1&&k===parrafos.length-1){const d=document.createElement('div');d.id='fir';d.append(p);d.insertAdjacentHTML('beforeend','<svg viewBox="8 2 126 158" role="img" aria-label="P, G y un corazón"><path pathLength="1" d="M24 16 27 104"/><path pathLength="1" d="M16 20C54 2 78 18 62 42 54 54 38 58 26 60"/><path pathLength="1" d="M122 10C84 24 64 66 84 88 102 104 130 92 128 62L98 66"/><path pathLength="1" d="M78 154C56 138 46 126 54 116 62 108 74 114 78 124 82 114 94 108 102 116 110 126 100 138 78 154Z"/></svg>');l.append(d)}else l.append(p)});
+  if(fondos.length>1)l.classList.add('larga');s.append(f,l);caja.append(s);return{s,f,l,velo,meds,ps:[...l.querySelectorAll('p')],act:-1}});
+let H=innerHeight;
+function mide(){H=$('#portada .fija').clientHeight||innerHeight;const an=$('#portada .fija').clientWidth;partes.forEach(P=>P.meds.forEach(({e,r})=>{const nat=an/r,alto=r>1?nat:Math.min(H,Math.max(nat,H*.8));e.style.height=alto+'px';e.style.top=(r>1?H*.13:Math.max(0,(H-alto)*.28))+'px'}))}
 
 // Música
-const mus=$('#musica'),{fps,e:EQ}=window.RITMO||{fps:15,e:[]};let quiere=true;
-function toca(){if(quiere&&mus.paused&&act<ESC.length)mus.play().catch(()=>{})}
-const energia=()=>{if(mus.paused||!EQ[1])return .3;const i=Math.floor(mus.currentTime*fps)%EQ[1].length;return(+EQ[0][i]+ +EQ[1][i]+ +EQ[3][i])/27};
+const mus=$('#musica');let quiere=true,abiertaYa=false;
+const toca=()=>{if(quiere&&abiertaYa&&mus.paused&&!hablando)mus.play().catch(()=>{})};let hablando=false;
 $('#son').onclick=()=>{quiere=!quiere;quiere?toca():mus.pause();$('#son').classList.toggle('mudo',!quiere);$('#son').setAttribute('aria-label',quiere?'Quitar la música':'Poner la música')};
 
-// Imagen
-const cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');
-const gl=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'}),U={},TX={};let listo=false,vacia,agua;
-function tex(c=[0,0,0]){const x=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,x);[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(([a,b])=>gl.texParameteri(gl.TEXTURE_2D,a,b));gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array(c));return x}
-const sube=(x,src)=>{gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_2D,x);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src)};
-function falla(){listo=false;cv.remove()}
-const baja=(src,x,ok)=>{const im=new Image;im.onload=()=>{try{sube(x,im);ok&&ok(im)}catch(e){falla()}};im.src=src};
-function carga(f,prof){if(TX[f])return TX[f];const o=TX[f]={x:tex(),a:.75,d:0,v:null};baja(`img/${f}.jpg`,o.x,im=>{if(!o.viva)o.a=im.naturalWidth/im.naturalHeight;o.ok=1});
-  if(prof){o.f=tex();o.m=tex();let n=0;const ya=()=>{if(++n===2)o.d=1};baja(`img/${f}-f.jpg`,o.f,ya);baja(`img/${f}-m.jpg`,o.m,ya)}
-  if(f.startsWith('c-')&&!quieto){const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='auto';v.src=`clip/${f.slice(2)}.mp4`;o.v=v}return o}
-const PORT=['portada',0,.5,.46,1,0],de=i=>i<0?PORT:ESC[Math.min(i,ESC.length-1)];
-function cerca(i){const q=new Map([['portada',0]]);for(let k=i-1;k<=i+2;k++)if(k<ESC.length)q.set(de(k)[0],de(k)[1]);q.forEach((p,f)=>carga(f,p));Object.keys(TX).forEach(f=>{if(q.has(f))return;const o=TX[f];if(o.v){o.v.pause();o.v.removeAttribute('src');o.v.load()}[o.x,o.f,o.m].forEach(x=>x&&gl.deleteTexture(x));delete TX[f]})}
+// Video final: entra solo al llegar; si el teléfono no lo deja, sale el botón
+const msj=$('#mensaje'),mv=msj.querySelector('video'),ver=$('#ver');
+function habla(){hablando=true;mus.pause();ver.hidden=true;mv.play().then(()=>msj.classList.add('corre')).catch(()=>{hablando=false;ver.hidden=false;toca()})}
+function calla(){if(!hablando)return;hablando=false;mv.pause();msj.classList.remove('corre');toca()}
+ver.onclick=e=>{e.stopPropagation();if(mv.ended)mv.currentTime=0;habla()};
+mv.onclick=()=>{if(mv.paused)habla();else{mv.pause();ver.textContent='Seguir';ver.hidden=false}};
+mv.ontimeupdate=()=>$('#hilo').style.transform=`scaleX(${mv.currentTime/(mv.duration||1)})`;
+mv.onended=()=>{hablando=false;msj.classList.remove('corre');ver.textContent='Ver otra vez';ver.hidden=false;toca()};
 
-if(gl){
-  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o},pr=gl.createProgram();
-  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
-  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 v;
-uniform sampler2D a,af,am,b,bf,bm,m;uniform vec2 r,fa,fb;uniform vec4 pa,pb;uniform vec3 to;uniform float p,t,g,ca,cb,wa,wb,ea,eb;
-float H(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
-float N(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(H(i),H(i+vec2(1,0)),f.x),mix(H(i+vec2(0,1)),H(i+vec2(1,1)),f.x),f.y);}
-float O(vec2 q){return sin(q.x*19.+t*1.1+sin(q.y*13.-t*.8)*1.6)+sin(q.y*27.-t*1.5+sin(q.x*16.+t*.7)*1.5)+sin((q.x+q.y)*22.+t*.9);}
-vec2 W(vec2 u,float s,vec2 f,float z,float su){float R=r.x/r.y;vec2 w=(R<s?vec2(R/s,1.):vec2(1.,s/R))*z;vec2 q=clamp(f-w*.5,vec2(0.),1.-w)+u*w;q.y+=su;q.y=q.y>1.?2.-q.y:q.y;return q;}
-// o: aspecto, acercamiento, subida, profundidad. e: segundos en escena
-vec3 E(sampler2D x,sampler2D xf,sampler2D xm,vec2 u,vec4 o,vec2 f,float c,float w,float e){
-  vec2 d=vec2(sin(t*.21),cos(t*.17));float av=1.-exp(-e*.07);vec3 i;
-  if(w>.5){
-    vec2 q=W(u,o.x,f,o.y*(1.-.03*av),o.z);float M=texture2D(m,q).r,y=O(q);vec2 h=vec2(.01,0.),G=vec2(O(q+h.xy)-y,O(q+h.yx)-y);vec2 n=q+M*(G*.011+vec2(0.,.007*sin(t*.9+q.x*7.)));q=mix(q,n,smoothstep(.05,.5,texture2D(m,n).r));
-    i=texture2D(x,q).rgb+M*pow(clamp(.5+y*.2,0.,1.),5.)*vec3(.34,.33,.27);
-    if(c<0.)return i;
-  }else if(o.w>.5){
-    vec2 q=W((u-.5)*(.985-.055*av)+.5,o.x,f,o.y,o.z)+d*.0045,k=W((u-.5)*(.93+.05*av)+.5,o.x,f,o.y,o.z)-d*.0045;
-    i=mix(texture2D(xf,k).rgb,texture2D(x,q).rgb,texture2D(xm,q).r);
-  }else{vec2 q=W((u-.5)*(.98-.05*av)+.5,o.x,f,o.y,o.z)+d*.002;i=texture2D(x,q).rgb;}
-  vec3 y=i;
-  y*=1.-.8*smoothstep(.36,.82,u.y);return y*(1.-.22*(1.-smoothstep(0.,.12,u.y)));}
-void main(){
-  vec2 A=vec2(1.,r.y/r.x),u=v;
-  if(wa>.5&&to.z<4.&&ca<0.){vec2 Q=(u-to.xy)*A;float d=length(Q);u+=Q/(d+.001)/A*sin((d-to.z*.5)*30.)*exp(-abs(d-to.z*.5)*9.)*exp(-to.z*1.2)*.016;}
-  vec3 c;
-  if(p<=0.)c=E(a,af,am,u,pa,fa,ca,wa,ea);
-  else{vec3 x=E(a,af,am,(u-.5)*(1.-.045*p)+.5,pa,fa,ca,wa,ea),y=E(b,bf,bm,(u-.5)*(1.045-.045*p)+.5,pb,fb,cb,wb,eb);
-    float n=mix(1.-dot(x,vec3(.3,.59,.11)),N(u*vec2(2.2,4.)+p*.3),.55);c=mix(x,y,smoothstep(n-.34,n+.34,p*1.68-.34));}
-  c*=1.+(g-.35)*.05;c+=(H(v*r+fract(t)*91.)-.5)*.014;gl_FragColor=vec4(c,1.);}`));
-  gl.linkProgram(pr);
-  if(gl.getProgramParameter(pr,gl.LINK_STATUS)){gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const q=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(q);gl.vertexAttribPointer(q,2,gl.FLOAT,false,0,0);
-    'a af am b bf bm m r fa fb pa pb to p t g ca cb wa wb ea eb'.split(' ').forEach(n=>U[n]=gl.getUniformLocation(pr,n));['a','af','am','b','bf','bm','m'].forEach((n,i)=>gl.uniform1i(U[n],i));
-    vacia=tex();agua=tex();baja('img/mascara.png',agua);listo=true;$('#fondo').after(cv)}
-}
-function mide(){const q=Math.min(devicePixelRatio||1,2);cv.width=Math.round(foro.clientWidth*q);cv.height=Math.round(foro.clientHeight*q);if(gl)gl.viewport(0,0,cv.width,cv.height);ESC.forEach(encaja)}
-
-// Escenas: solo cambian cuando ella toca
-let act=-1,previa=-1,cruce=0,entro=performance.now(),entroPrevia=entro,tq=[.5,.5,-9e9];const DURA=1500,ULT=ESC.length-1+(MENSAJE?1:0);
-// Cada video corre completo desde el principio; si dos escenas seguidas comparten video, sigue sin cortarse
-function juega(i,inicio){const o=TX[de(i)[0]];if(!o||!o.v)return;if(inicio&&o.v.currentTime>.1)try{o.v.currentTime=0}catch(e){}if(o.v.paused)o.v.play().catch(()=>{})}
-function ir(i){if(i<-1||i>ULT||i===act)return;const ahora=performance.now();if(cruce&&ahora-cruce<520)return;
-  previa=act;act=i;cruce=ahora;entroPrevia=entro;entro=ahora;if(gl)cerca(i);juega(i,de(i)[0]!==de(previa)[0]);
-  ESC.forEach((E,k)=>E.el.classList.toggle('va',k===i));
-  const dentro=i>=0;$('#portada').classList.toggle('fuera',dentro);$('#portada').inert=dentro;['#linea','#ant','#sig','#son'].forEach(s=>$(s).classList.toggle('oculta',!dentro||i===ESC.length));
-  $('#linea i').style.transform=`scaleX(${(Math.max(0,i)+1)/(ULT+1)})`;$('#pista').classList.toggle('va',i===0);$('#sig').setAttribute('aria-label',i>=ULT?'Volver a la portada':'Siguiente');
-  if(!listo)$('#fondo').src=`img/${de(i)[0]}.jpg`;
-  if(MENSAJE){if(i>=ESC.length-5)msj.trae();i===ESC.length?msj.entra():msj.sale()}}
-const adelante=()=>{toca();ir(act>=ULT?-1:act+1)},atras=()=>{toca();ir(act-1)};
-$('#sig').onclick=e=>{if(!desliza)adelante()};$('#ant').onclick=()=>{if(!desliza)atras()};
-addEventListener('keydown',e=>{if(act<0)return;if(e.key==='ArrowRight')adelante();if(e.key==='ArrowLeft')atras()});
-let x0=null,desliza=false;
-foro.addEventListener('pointerdown',e=>{const b=foro.getBoundingClientRect();x0=e.clientX;desliza=false;if(act<0)tq=[(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height,performance.now()]});
-foro.addEventListener('pointerup',e=>{if(x0==null)return;const m=e.clientX-x0;x0=null;if(Math.abs(m)<50||act<0||act===ESC.length)return;desliza=true;setTimeout(()=>desliza=false,60);m<0?adelante():atras()});
-foro.addEventListener('contextmenu',e=>e.preventDefault());
-document.addEventListener('visibilitychange',()=>{if(document.hidden)mus.pause();else if(act>=0){toca();juega(act)}});
-
-// Video final
-let msj;if(MENSAJE){const s=$('#mensaje');s.innerHTML='<video playsinline preload="none" poster="img/mensaje.jpg"></video><div class="quien"><p>Un mensaje para ti</p><strong>Ángel</strong><div class="hilo"><i></i></div></div><div class="fin"><button type="button">Ver otra vez</button><button type="button">Volver a la portada</button></div>';
-  const v=s.querySelector('video'),[otra,port]=s.querySelectorAll('button'),hilo=s.querySelector('.hilo i');v.src=MENSAJE;const ve=()=>{s.classList.remove('acabo');v.currentTime=0;v.play().catch(()=>{v.controls=true})};
-  v.ontimeupdate=()=>hilo.style.transform=`scaleX(${v.currentTime/(v.duration||1)})`;v.onended=()=>s.classList.add('acabo');v.onclick=()=>v.paused?v.play():v.pause();otra.onclick=ve;port.onclick=()=>ir(-1);s.inert=true;
-  msj={trae(){if(v.preload!=='auto'){v.preload='auto';v.load()}},entra(){mus.pause();s.inert=false;s.classList.add('va');ve()},sale(){if(!s.classList.contains('va'))return;s.inert=true;v.pause();s.classList.remove('va','acabo');toca()}}}
+// Todo se mueve con el dedo
+const c1=x=>x<0?0:x>1?1:x,su=x=>{x=c1(x);return x*x*(3-2*x)},sal=x=>1-Math.pow(1-c1(x),3);
+function pon(M,cerca){if(M.v){if(cerca&&!M.e.src){M.e.src=`clip/${M.n.slice(2)}.mp4`;M.e.preload='auto'}else if(!cerca&&M.e.src){M.e.pause();M.e.removeAttribute('src');M.e.load()}}else if(cerca&&!M.e.src)M.e.src=`img/${M.n}.jpg`}
+function corre(M,si){if(!M.v||quieto)return;if(si&&!M.va){M.va=true;const p=()=>{if(M.va){M.e.currentTime=M.seg;M.e.play().catch(()=>{})}};M.e.readyState?p():M.e.addEventListener('loadedmetadata',p,{once:true})}else if(!si&&M.va){M.va=false;M.e.pause()}}
+const vista=$('#vista'),sombra=$('#sombra'),tit=$('#titulo'),datos=$('#datos'),pie=$('#pie'),linea=$('#linea'),trazos=[...document.querySelectorAll('#fir path')];
+function cuadro(){requestAnimationFrame(cuadro);if(document.hidden||!abiertaYa)return;const y=scrollY;
+  if(y<H*1.8){const p=c1(y/(H*.9));vista.style.transform=`scale(${1+p*.22})`;sombra.style.opacity=.16+p*.5;tit.style.transform=`translateY(${-p*H*.1}px) scale(${1-p*.06})`;tit.style.opacity=datos.style.opacity=1-su(p*1.5-.3);pie.style.opacity=1-su(p*2.2)}
+  for(const P of partes){const r=P.s.getBoundingClientRect(),cerca=r.top<H*2.2&&r.bottom>-H*1.2,dentro=r.top<H&&r.bottom>0;
+    if(cerca!==P.cerca){P.cerca=cerca;P.meds.forEach(M=>pon(M,cerca))}
+    if(!dentro){if(P.act>=0){P.act=-1;P.meds.forEach(M=>corre(M,false))}continue}
+    const largo=r.height-H,av=c1(-r.top/largo),n=P.meds.length,ini=P.ps[0].getBoundingClientRect().top,fin=P.ps[P.ps.length-1].getBoundingClientRect().bottom,e=c1((H-r.top)/H);let act=0;
+    P.meds.forEach((M,k)=>{let o; // o: qué tan abierta está la ventana de esta foto. La última se abre cuando el texto se va, para verla limpia
+      if(!k)o=sal(e*1.02);else{o=k===n-1?su((H*.72-fin)/(H*.62)):su((H*.6-(ini+(fin-ini)*k/(n-1)))/(H*.6));if(o>.5)act=k}
+      M.m.style.visibility=o<=0?'hidden':'visible';if(o<=0)return;
+      M.m.style.clipPath=o>=1?'none':k?`inset(${(1-o)*100}% ${(1-o)*9}% 0 round ${(1-o)*34}px)`:`inset(${(1-o)*16}% ${(1-o)*17}% ${(1-o)*10}% round ${(1-o)*34}px)`;
+      M.e.style.transform=`translateY(${(k?(1-o)*H*.16:0)-av*H*.02}px) scale(${1.0+(1-o)*.24+av*.05})`});
+    if(act!==P.act){P.act=act;P.meds.forEach((M,k)=>corre(M,k===act||k===act+1&&false))}
+    P.velo.style.opacity=.42*Math.min(su((H*.72-ini)/(H*.4)),su((fin-H*.04)/(H*.34)));
+    for(const p of P.ps){const q=p.getBoundingClientRect();if(q.top>H*1.1||q.bottom<-60)continue;const a=su((H*.97-q.top)/(H*.24));p.style.opacity=a;p.style.transform=`translateY(${(1-a)*26}px)`}}
+  const fr=$('#fir').getBoundingClientRect();if(fr.top<H*1.1){const q=(H*.9-fr.top)/(H*.42);trazos.forEach((t,k)=>t.style.strokeDashoffset=1-su(q*2.2-k*.4))}
+  linea.style.transform=`scaleX(${c1(y/(document.documentElement.scrollHeight-innerHeight))})`;
+  const mr=msj.getBoundingClientRect(),en=mr.top<H*.35&&mr.bottom>H*.5;if(en!==msj.en){msj.en=en;en?habla():calla()}
+  if(mr.top<H*5&&mv.preload==='none')mv.preload='auto'}
+requestAnimationFrame(cuadro);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){mus.pause();mv.pause()}else if(hablando)mv.play().catch(()=>{});else toca()});
+mide();addEventListener('resize',mide);
 
 // Cuenta regresiva. Para ensayar antes de la hora: dejar el dedo 2 segundos sobre el título.
-let abierta=false;
-function abre(){if(abierta)return;abierta=true;$('#espera').hidden=true;$('#abrir').hidden=false}
-function cuenta(){if(abierta)return;const s=Math.ceil((ABRE-Date.now())/1000);if(s<=0)return abre();const h=Math.floor(s/3600),d=n=>String(n).padStart(2,'0');$('#cuenta').textContent=(h?h+':':'')+d(Math.floor(s/60)%60)+':'+d(s%60);setTimeout(cuenta,1000-(Date.now()%1000)+15)}
+if('scrollRestoration'in history)history.scrollRestoration='manual';scrollTo(0,0);
+let lista=false;
+function abre(){if(lista)return;lista=true;$('#espera').hidden=true;$('#abrir').hidden=false;partes[0].meds.forEach(M=>pon(M,true))}
+function cuenta(){if(lista)return;const s=Math.ceil((ABRE-Date.now())/1000);if(s<=0)return abre();const h=Math.floor(s/3600),d=n=>String(n).padStart(2,'0');$('#cuenta').textContent=(h?h+':':'')+d(Math.floor(s/60)%60)+':'+d(s%60);setTimeout(cuenta,1000-(Date.now()%1000)+15)}
 cuenta();
-let larga;$('#titulo').addEventListener('pointerdown',()=>larga=setTimeout(abre,2000));['pointerup','pointercancel','pointerleave'].forEach(n=>$('#titulo').addEventListener(n,()=>clearTimeout(larga)));
-$('#abrir').onclick=()=>{act=-1;if(quiere)mus.play().catch(()=>{});ir(0)};
+let larga;tit.addEventListener('pointerdown',()=>larga=setTimeout(abre,2000));['pointerup','pointercancel','pointerleave'].forEach(n=>tit.addEventListener(n,()=>clearTimeout(larga)));addEventListener('contextmenu',e=>e.preventDefault());
+$('#abrir').onclick=()=>{abiertaYa=true;toca();mv.load();document.body.classList.remove('cerrada');$('#abrir').hidden=true;$('#baja').hidden=false;$('#son').hidden=false;mide()};
 
-let gS=.35;const suave=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
-function cuadro(ms){requestAnimationFrame(cuadro);if(document.hidden||!listo||act===ESC.length&&cruce&&ms-cruce>2000)return;
-  const q=cruce?(ms-cruce)/DURA:1;if(cruce&&q>=1){const o=TX[de(previa)[0]];if(o&&o.v&&de(previa)[0]!==de(act)[0])o.v.pause();cruce=0}
-  const ci=cruce>0,A=de(ci?previa:act),B=de(act),x=carga(A[0],A[1]),y=carga(B[0],B[1]),t=quieto?0:ms/1000;gS+=(energia()-gS)*.06;
-  for(const o of x===y?[x]:[x,y])if(o.v&&o.v.readyState>1&&!o.v.paused){try{sube(o.x,o.v);o.a=o.v.videoWidth/o.v.videoHeight;o.viva=1}catch(e){return falla()}}
-  [x.x,x.f||vacia,x.m||vacia,y.x,y.f||vacia,y.m||vacia,agua].forEach((w,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,w)});
-  const color=(i,en)=>i<0?-1:suave((ms-en-1400)/6500),pon=(u,o,E)=>gl.uniform4f(u,o.a,E[4],E[5],o.d);
-  gl.uniform2f(U.r,cv.width,cv.height);pon(U.pa,x,A);pon(U.pb,y,B);gl.uniform2f(U.fa,A[2],A[3]);gl.uniform2f(U.fb,B[2],B[3]);gl.uniform3f(U.to,tq[0],tq[1],quieto?9:(ms-tq[2])/1000);
-  gl.uniform1f(U.p,ci?Math.max(.0001,suave(q)):0);gl.uniform1f(U.t,t);gl.uniform1f(U.g,quieto?.35:gS);gl.uniform1f(U.ca,ci?color(previa,entroPrevia):color(act,entro));gl.uniform1f(U.cb,color(act,entro));
-  gl.uniform1f(U.wa,A[0]==='portada'?1:0);gl.uniform1f(U.wb,B[0]==='portada'?1:0);gl.uniform1f(U.ea,(ms-(ci?entroPrevia:entro))/1000);gl.uniform1f(U.eb,(ms-entro)/1000);
-  gl.drawArrays(gl.TRIANGLES,0,3)}
-if(gl)cerca(-1);mide();addEventListener('resize',mide);document.fonts&&document.fonts.ready.then(mide);requestAnimationFrame(cuadro);
+// El agua de la portada
+if(!quieto){const cv=$('#vista canvas'),gl=cv.getContext('webgl',{alpha:false,antialias:false});if(gl){
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform sampler2D f,m;uniform vec2 c;uniform float t;
+float o(vec2 q){return sin(q.x*19.+t*1.1+sin(q.y*13.-t*.8)*1.6)+sin(q.y*27.-t*1.5+sin(q.x*16.+t*.7)*1.5)+sin((q.x+q.y)*22.+t*.9);}
+void main(){vec2 u=(v-.5)*c+vec2(.5,mix(.5*c.y,1.-.5*c.y,.46));float w=texture2D(m,u).r,h=o(u);vec2 e=vec2(.01,0.),g=vec2(o(u+e.xy)-h,o(u+e.yx)-h);
+vec2 s=u+w*(g*.011+vec2(0.,.007*sin(t*.9+u.x*7.)));s=mix(u,s,smoothstep(.05,.5,texture2D(m,s).r));vec3 a=texture2D(f,s).rgb+w*pow(clamp(.5+h*.2,0.,1.),5.)*vec3(.34,.33,.27);gl_FragColor=vec4(a,1.);}`));
+  gl.linkProgram(pr);gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+  const U=n=>gl.getUniformLocation(pr,n),ut=U('t'),uc=U('c');gl.uniform1i(U('f'),0);gl.uniform1i(U('m'),1);
+  const carga=(src,k)=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>{gl.activeTexture(gl.TEXTURE0+k);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(([x,y])=>gl.texParameteri(gl.TEXTURE_2D,x,y));gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i);ok()};i.onerror=no;i.src=src});
+  const ajusta=()=>{const q=Math.min(devicePixelRatio||1,2),b=$('#portada .fija'),w=b.clientWidth,h=b.clientHeight;cv.width=w*q;cv.height=h*q;gl.viewport(0,0,cv.width,cv.height);const A=w/h,P=.75;gl.uniform2f(uc,A<P?A/P:1,A<P?1:P/A)};
+  Promise.all([carga('img/portada.jpg',0),carga('img/mascara.png',1)]).then(()=>{ajusta();addEventListener('resize',ajusta);const pinta=ms=>{requestAnimationFrame(pinta);if(document.hidden||scrollY>H*1.7)return;gl.uniform1f(ut,ms/1000);gl.drawArrays(gl.TRIANGLES,0,3);cv.classList.add('lista')};requestAnimationFrame(pinta)}).catch(()=>{})}}
 }
 </script>
 </body>
