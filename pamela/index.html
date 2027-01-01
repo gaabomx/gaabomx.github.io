@@ -166,15 +166,15 @@ const c1=x=>x<0?0:x>1?1:x,su=x=>{x=c1(x);return x*x*(3-2*x)},sal=x=>1-Math.pow(1
 function pon(M,cerca){if(M.v){if(cerca&&!M.e.src){M.e.src=`clip/${M.n.slice(2)}.mp4`;M.e.preload='auto'}else if(!cerca&&M.e.src){M.e.pause();M.e.removeAttribute('src');M.e.load()}}else if(cerca&&!M.ya){M.ya=true;M.m.querySelectorAll('img').forEach(g=>g.src=`img/${g.dataset.f}.jpg`)}}
 function corre(M,si){if(!M.v||quieto)return;if(si&&!M.va){M.va=true;const p=()=>{if(M.va){M.e.currentTime=M.seg;M.e.play().catch(()=>{})}};M.e.readyState?p():M.e.addEventListener('loadedmetadata',p,{once:true})}else if(!si&&M.va){M.va=false;M.e.pause()}}
 const vista=$('#vista'),sombra=$('#sombra'),tit=$('#titulo'),datos=$('#datos'),pie=$('#pie'),linea=$('#linea'),trazos=[...document.querySelectorAll('#fir path')];
-const destapa=(caja,d,o,va)=>{const q=1-o,R=Math.sin(Math.PI*Math.min(1,o*1.02))*H*.17;caja.style.borderRadius=va&&o<1?`50% 50% 0 0 / ${R}px ${R}px 0 0`:'0';d.style.transform=`translate3d(0,${-q*88}%,0) scale(${1+q*q*.28})`};
-const aleja=(d,o)=>{if(d===vista)return;d.style.transform=`translate3d(0,${-o*13}%,0) scale(${1+o*.13})`};
+const destapa=(caja,d,o)=>{caja.style.opacity=o;d.style.transform=`scale(${1+(1-o)*.16})`};
+const aleja=(d,o)=>{d.style.transform=`scale(${1+o*.14})`};
 let actual=-1;function cuadro(){requestAnimationFrame(cuadro);if(document.hidden||!abiertaYa)return;const y=scrollY;
   if(y<H*1.8){const p=c1(y/(H*.9));vista.style.transform=`scale(${1+p*.22})`;sombra.style.opacity=.16+p*.5;tit.style.transform=`translateY(${-p*H*.1}px) scale(${1-p*.06})`;if(p>0)datos.style.animation=pie.style.animation='none';tit.style.opacity=datos.style.opacity=1-su(p*1.5-.3);pie.style.opacity=1-su(p*2.2)}
   const s=y/H;let act=-1;
-  // Cada foto se destapa con un borde curvo sobre la anterior, que se aleja
+  // Cada foto se funde en su lugar sobre la anterior, con un acercamiento suave
   meds.forEach((M,k)=>{const o=c1(s-M.t),cerca=s>M.t-2.6&&s<(meds[k+1]?meds[k+1].t:FIN)+2.2;if(cerca!==M.cerca){M.cerca=cerca;pon(M,cerca)}
     const sig=meds[k+1],tapada=sig&&s-sig.t>=1;M.m.style.visibility=o<=0||tapada?'hidden':'visible';if(o>.45)act=k;if(o<=0||tapada)return;
-    const w=su(o);M.m.style.transform=w>=1?'none':`translate3d(0,${(1-w)*100}%,0)`;destapa(M.m,M.d,w,w<1);if(w<1&&k)aleja(meds[k-1].d,w)});
+    const w=su(o);destapa(M.m,M.d,w);if(w<1&&k)aleja(meds[k-1].d,w)});
   if(act!==actual){actual=act;meds.forEach((M,k)=>corre(M,k===act))}
   // El texto aparece y se va en su lugar
   let sombraT=0;letras.forEach(({l,a,b},k)=>{const en=su((s-a)/.5),va=k===letras.length-1?0:su((s-b)/.4),o=en*(1-va);if(o<=.002){if(l.style.visibility!=='hidden')l.style.visibility='hidden';return}
