@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cuánto invertir en GBM</title>
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
@@ -7,7 +7,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#eceef1,#0e0f12);--card:light-dark(#fff,#1a1c21);--ink:light-dark(#101114,#f2f3f5);--mut:light-dark(#585d66,#a9aeb8);--rule:light-dark(#e1e4e9,#30333b);--a:light-dark(#4549dc,#9da0ff);--on:light-dark(#fff,#101114);--soft:light-dark(#ecedff,#282a4a);--f2:light-dark(#b9bbfa,#474aa0);--ok:light-dark(#23794f,#63cf98);--mid:light-dark(#e3a62b,#e9b94f);--bad:light-dark(#cf3f36,#ff8d83);--c2:light-dark(#1d9bb8,#52c3dc);--c3:light-dark(#d2589b,#f08cc0);--cash:light-dark(#9aa1ad,#777e8b)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
-main{max-width:1120px;margin:auto;padding:16px max(12px,2vw) 48px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+main{max-width:1120px;margin:auto;padding:0 max(12px,2vw) 120px}.vista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
 section,.card{background:var(--card);border-radius:24px;padding:clamp(20px,3vw,32px)}.wide{grid-column:1/-1}.col{display:grid;gap:14px}
 h1,h2{line-height:1.12;margin:0;font-weight:800;letter-spacing:-.015em;text-wrap:balance}h1{font-size:clamp(30px,5vw,46px)}h2{font-size:24px;margin-bottom:6px}
 p{margin:.5em 0;max-width:62ch}.mut{color:var(--mut)}small,.s{font-size:15px}a{color:var(--a)}
@@ -34,7 +34,7 @@ svg{display:block;width:100%;height:280px;margin-top:12px}svg text{fill:var(--in
 #con{display:grid;gap:10px;background:var(--soft);border-radius:18px;padding:16px;margin:14px 0}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:11px 4px;border-bottom:1px solid var(--rule)}th{font-size:15px;color:var(--mut)}td:first-child,th:first-child{text-align:left}td:nth-child(2){font-weight:600}
 li{margin:.5em 0}#parts li{margin:0}ol,ul{padding-left:1.2em}
-@media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}.col{display:contents}#ans{order:0}#dat{order:1}#rep{order:2}#fut{order:3}#graf{order:4}#cual{order:5}#viv{order:6}#creer{order:7}#guia{order:2}}
+@media(max-width:800px){.vista{grid-template-columns:minmax(0,1fr)}.col{display:contents}#v-inicio #rep{order:2}#v-inicio #pops{order:3}#v-inicio #fut{order:4}#v-inicio #graf{order:5}}
 #prog{height:12px;border-radius:6px;background:var(--rule);overflow:hidden;margin:14px 0 4px}#prog i{display:block;height:100%;width:0;background:var(--ok);border-radius:6px;transition:width .5s}
 #pasos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 28px}#pasos li{margin:0}#pasos label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:12px 0;font-weight:400;cursor:pointer}#pasos input{width:26px;height:26px;margin:0;accent-color:var(--ok)}#pasos b,#pasos small{display:block}#pasos :checked+span b{text-decoration:line-through;color:var(--mut)}
 @media(prefers-reduced-motion:no-preference){
@@ -42,10 +42,18 @@ li{margin:.5em 0}#parts li{margin:0}ol,ul{padding-left:1.2em}
 button{transition:transform .15s}button:active{transform:scale(.97)}.seg span{transition:background .2s,color .2s}
 .up{animation:sube1 1.4s}.dn{animation:baja1 1.4s}#stat.on::before{animation:late 1.6s infinite}}
 @keyframes crece{from{width:0}}@keyframes salta{from{transform:scale(0)}}@keyframes sube{from{opacity:0;transform:translateY(10px)}}@keyframes sube1{0%,30%{background:var(--ok);color:var(--on)}}@keyframes baja1{0%,30%{background:var(--bad);color:var(--on)}}@keyframes late{50%{opacity:.3}}
-</style></head><body><main>
-<section id="ans" class="wide" aria-live="polite"><h1 id="ver">Calculando…</h1><p id="why"></p></section>
-<div class="col">
-<section id="dat"><h2>Tus datos</h2><p class="mut">Cámbialos y la respuesta se actualiza sola.</p>
+header{max-width:1120px;margin:auto;padding:18px max(20px,3vw) 12px;display:flex;justify-content:space-between;align-items:center;gap:12px}header b{font-size:20px;font-weight:800}
+nav{position:fixed;inset:auto 0 0;background:#000;color:#9a9da3;display:flex;justify-content:center;padding:8px 8px calc(10px + env(safe-area-inset-bottom,0px));z-index:5}nav a{flex:0 1 150px;color:inherit;text-decoration:none;font-size:14px;font-weight:600;display:grid;justify-items:center;gap:3px;padding:6px 0;border-radius:12px}nav a[aria-current]{color:#fff}nav svg{width:26px;height:26px;margin:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}nav a[aria-current] svg{fill:#ffffff38}nav a:focus-visible{outline-color:#fff;outline-offset:-3px}
+.cis{display:flex;gap:8px;overflow-x:auto;padding:12px 4px 6px;margin:0 -4px}.ci{flex:0 0 92px;background:none;color:inherit;padding:4px 0;border-radius:16px;display:grid;justify-items:center;align-content:start;gap:8px;font-size:15px;line-height:1.2}.ci i{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:var(--soft);color:var(--a);font-style:normal;font-weight:800;font-size:15px}.ci[aria-pressed=true] i{background:var(--a);color:var(--on)}
+.big{font-size:clamp(32px,5vw,44px);font-weight:800;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:.2em 0}
+#tv{height:min(70vh,520px);border-radius:16px;overflow:hidden;background:var(--bg);margin-top:12px}#tv iframe{width:100%;height:100%;border:0;display:block}#tk{height:150px}#sl,#fl{height:200px}
+.lis{list-style:none;padding:0;margin:0}.lis li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;margin:0;border-bottom:1px solid var(--rule)}.lis b,.lis small{display:block}.lis li>:first-child{flex:1}.de{text-align:right;font-variant-numeric:tabular-nums}
+.sec{background:var(--soft);color:var(--a);padding:8px 16px;min-height:44px}.bot{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}select{font:inherit;width:100%;min-height:50px;padding:8px 12px;border:1.5px solid var(--cash);border-radius:14px;background:var(--card);color:var(--ink)}button:disabled{opacity:.6}#sa:empty,#fr:empty{display:none}
+</style></head><body>
+<header><b>Mi guía de inversión</b><small class="mut">No es la app de GBM</small></header>
+<main>
+<div class="vista" id="v-inicio"><section id="ans" class="wide" aria-live="polite"><h1 id="ver">Calculando…</h1><p id="why"></p></section>
+<div class="col"><section id="dat"><h2>Tus datos</h2><p class="mut">Cámbialos y la respuesta se actualiza sola.</p>
 <form class="f" id="form">
 <label class="in">¿Cuánto dinero tienes para esto?<input id="monto" type="number" inputmode="decimal" min="100" step="100" value="10000"></label>
 <fieldset><legend>¿Cuándo lo vas a necesitar?</legend><div class="seg" id="plazo"></div></fieldset>
@@ -53,26 +61,30 @@ button{transition:transform .15s}button:active{transform:scale(.97)}.seg span{tr
 <label class="ck"><input id="fondo" type="checkbox" checked>Ya tengo ahorrados 3 meses de gastos y no debo tarjetas</label>
 <details><summary>Ajustar tasa y comisión</summary><div class="two"><label class="in">Smart Cash, % al año<input id="cash" type="number" inputmode="decimal" min="0" max="30" step="0.05" value="3.75"></label><label class="in">Comisión por orden, %<input id="com" type="number" inputmode="decimal" min="0" max="5" step="0.01" value="0.29"></label></div>
 <p class="s mut">Smart Cash pagaba 3.75% el 1 de enero de 2027. La comisión es un supuesto (0.25% más IVA). Revisa las dos en GBM.</p></details>
-</form></section>
-<section id="graf"><h2 id="gt"></h2><p class="mut" id="gs"></p><svg id="fan" role="img"></svg><div class="nums" id="nums"></div><p class="s mut">8 de cada 10 futuros simulados quedan entre “si va mal” y “si va bien”, ya con comisiones.</p></section>
-<section id="cual"><h2>¿Cuál tiene mejores probabilidades?</h2><p class="mut">De ganarle a Smart Cash. La rayita es un volado (50%). Toca una para ver su gráfica.</p><div id="rank"></div>
-<p class="s mut">La mezcla usa un fondo como base y hasta dos acciones, con 15% de lo invertido en cada una, porque una sola empresa puede caer fuerte. Elegí empresas conocidas; no son todas. Varias son famosas porque ya subieron, y eso infla su historial.</p></section>
-</div>
-<div class="col">
-<section id="rep"><h2>Así lo repartes</h2><div id="bar"></div><ul id="parts"></ul><p id="tit" class="s"></p></section>
-<section id="fut"><h2 id="dt">Imagina 100 futuros posibles</h2><p class="mut" id="ds"></p><div id="dots" aria-hidden="true"></div><div id="key"></div></section>
-<section id="viv"><h2>Precios en vivo</h2><p id="stat" class="mut" aria-live="polite"></p>
+</form></section><section id="graf"><h2 id="gt"></h2><p class="mut" id="gs"></p><svg id="fan" role="img"></svg><div class="nums" id="nums"></div><p class="s mut">8 de cada 10 futuros simulados quedan entre “si va mal” y “si va bien”, ya con comisiones.</p></section></div>
+<div class="col"><section id="rep"><h2>Así lo repartes</h2><div id="bar"></div><ul id="parts"></ul><p id="tit" class="s"></p></section><section id="pops"><h2>Instrumentos populares</h2><p class="mut">Toca uno para ver su gráfica.</p><div class="cis" id="pop"></div></section><section id="fut"><h2 id="dt">Imagina 100 futuros posibles</h2><p class="mut" id="ds"></p><div id="dots" aria-hidden="true"></div><div id="key"></div></section></div></div>
+<div class="vista" id="v-mercado" hidden>
+<section class="wide"><div class="cis" id="pop2"></div></section>
+<section class="wide"><h2 id="mn"></h2><p class="big" id="mp"></p><svg id="tk" aria-hidden="true"></svg><p class="s mut" id="mm"></p>
+<div id="tv"></div><p class="s mut">Velas de TradingView; pueden ir con unos 15 minutos de retraso. Yahoo no deja meter sus gráficas en otras páginas. <a id="yh" target="_blank" rel="noopener"></a></p></section>
+<div class="col"><section id="viv"><h2>Precios en vivo</h2><p id="stat" class="mut" aria-live="polite"></p>
 <form id="con"><label class="in">Pega tu clave gratuita de Finnhub<input id="clave" type="password" autocomplete="off" spellcheck="false"></label><button>Conectar en vivo</button><small>Se saca en <a href="https://finnhub.io/register" target="_blank" rel="noopener">finnhub.io/register</a> y se guarda sólo en este navegador.</small></form>
 <table><thead><tr><th>Nombre</th><th>Pesos por título</th><th>4 semanas</th></tr></thead><tbody id="px"></tbody></table>
 <p class="s mut">Aproximados: son precios de Estados Unidos pasados a pesos, así que en GBM pueden variar. GMéxico puede llegar con retraso. El dólar cambia una vez al día (<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>). El mercado abre de lunes a viernes, de 9:30 a 16:00 en Nueva York.</p>
-<button id="ref" type="button" hidden>Quitar mi clave</button></section>
-<section id="creer"><h2>Qué tanto creerle</h2><p><b>Nadie puede adivinar la bolsa, y esta página tampoco.</b> Úsala para decidir cuánto arriesgar, no qué día comprar.</p>
+<button id="ref" type="button" hidden>Quitar mi clave</button></section></div><div class="col"><section id="cual"><h2>¿Cuál tiene mejores probabilidades?</h2><p class="mut">De ganarle a Smart Cash. La rayita es un volado (50%). Toca una para ver su gráfica.</p><div id="rank"></div>
+<p class="s mut">La mezcla usa un fondo como base y hasta dos acciones, con 15% de lo invertido en cada una, porque una sola empresa puede caer fuerte. Elegí empresas conocidas; no son todas. Varias son famosas porque ya subieron, y eso infla su historial.</p></section></div></div>
+<div class="vista" id="v-simulador" hidden>
+<section><h2>Practica con dinero virtual</h2><p class="mut">Usa los últimos precios recibidos. No compra nada en GBM.</p><p class="big" id="sv"></p><p id="sg"></p><svg id="sl" aria-hidden="true"></svg>
+<ul class="lis" id="sp"></ul><p id="sa" aria-live="polite"></p>
+<form id="sf"><div class="two"><label class="in">Comprar<select id="sk"></select></label><label class="in">Pesos<input id="sq" type="number" inputmode="decimal" min="1" step="any" value="1000"></label></div><div class="bot"><button>Comprar</button><button type="button" class="sec" id="smix">Probar la mezcla sugerida</button><button type="button" class="sec" id="sre">Empezar de nuevo</button></div></form>
+<details><summary>Últimos movimientos</summary><ul class="s" id="sm"></ul></details></section>
+<section><h2>Adelanta el tiempo</h2><p class="mut">Vive un futuro posible de la mezcla sugerida, semana por semana. Cada vez sale uno distinto: es azar, no un pronóstico.</p><p class="big" id="fv"></p><p class="mut" id="ft">Listo para empezar</p><svg id="fl" aria-hidden="true"></svg><p id="fr" aria-live="polite"></p><div class="bot"><button type="button" id="fb">Empezar</button></div><p class="s mut">La línea punteada es lo que metiste.</p></section></div>
+<div class="vista" id="v-guia" hidden><section id="guiac" class="wide"><h2>Tu guía para hacerlo en GBM</h2><p class="mut" id="pt"></p><div id="prog"><i></i></div><ul id="pasos"></ul></section><section id="creer" class="wide"><h2>Qué tanto creerle</h2><p><b>Nadie puede adivinar la bolsa, y esta página tampoco.</b> Úsala para decidir cuánto arriesgar, no qué día comprar.</p>
 <details><summary>Cómo le fue con fechas pasadas</summary><p class="s">Probé cada fondo y acción en 25 fechas de 2019 a 2025 (225 pruebas), a un año y contra efectivo al 6.5%:</p><ul class="s"><li>Cayó en el rango “8 de cada 10” el 76% de las veces.</li><li>Para adivinar si se le gana al efectivo fue apenas mejor que un volado (error de 0.246 contra 0.250).</li><li>La baja máxima calculada para 1 de cada 20 casos se rebasó en 19 de 225, casi el doble de lo previsto: toma tu límite como aproximado.</li></ul></details>
 <details><summary>Cómo sale el número</summary><ol class="s"><li>Toma los cambios semanales en pesos desde noviembre de 2014, con dividendos.</li><li>Los mezcla en bloques de unas 8 semanas para crear 8,000 futuros. Si el mercado anda más movido de lo normal, los primeros meses también.</li><li>No supone que los buenos años se repitan: promedia el historial con un supuesto prudente (Smart Cash más 4% al año).</li><li>Limita lo invertido para que, en 95 de cada 100 futuros, no quedes más abajo de lo que aguantas. A 6 meses nunca sugiere más de 20% y a 1 año, 40%: es mi tope de prudencia.</li><li>Los precios nuevos recalculan todo cada minuto, pero casi no mueven las probabilidades.</li></ol></details>
-<p class="s mut">No incluye impuestos ni inflación. No es asesoría financiera certificada ni una página de GBM.</p></section>
-</div>
-<section id="guia" class="wide"><h2>Tu guía para hacerlo en GBM</h2><p class="mut" id="pt"></p><div id="prog"><i></i></div><ul id="pasos"></ul></section>
+<p class="s mut">No incluye impuestos ni inflación. No es asesoría financiera certificada ni una página de GBM.</p></section></div>
 </main>
+<nav aria-label="Secciones"><a href="#inicio" id="n-inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Inicio</a><a href="#mercado" id="n-mercado"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>Mercado</a><a href="#simulador" id="n-simulador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13h4l3-8 5 14 3-6h5"/></svg>Simulador</a><a href="#guia" id="n-guia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l2 2 3-4M4 14l2 2 3-4M12 7h8M12 15h8"/></svg>Guía</a></nav>
 <script>{
 // Motor: remuestreo por bloques de rendimientos semanales en pesos.
 const PREMIO=.04; // supuesto: cuánto más que el efectivo rinden las acciones al año
@@ -201,6 +213,75 @@ function fan(r,M){
   sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.setAttribute('aria-label',`A ${plz()}, 8 de cada 10 futuros terminan entre ${peso(lo[e])} y ${peso(hi[e])}; Smart Cash daría ${peso(c[e])}`);
   sv.innerHTML=`<polygon points="${area(hi,lo)}" fill="var(--soft)"/><polygon points="${area(b,a)}" fill="var(--f2)"/><line x1="0" x2="${W-rt}" y1="${Y(M)}" y2="${Y(M)}" stroke="var(--mut)"/><polyline points="${L(c).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/><polyline points="${L(m).join(' ')}" fill="none" stroke="var(--a)" stroke-width="3"/>`+tags.map(t=>`<text x="${W-rt+8}" y="${t.y+4}">${t.t}</text>`).join('')+`<text x="0" y="${H-6}">Hoy</text><text x="${W-rt}" y="${H-6}" text-anchor="end">${plz()}</text><text x="4" y="${Y(M)+18}">${peso(M)}</text>`;
 }
+// ---------- Navegación
+const VIS=['inicio','mercado','simulador','guia'];
+function ir(v,foco){v=VIS.includes(v)?v:'inicio';for(const x of VIS){$('v-'+x).hidden=x!==v;const a=$('n-'+x);x===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
+  if(foco)scrollTo(0,0);if(v==='mercado')vela();if(v==='simulador'){pintaSim();corre.dibuja()}}
+addEventListener('hashchange',()=>ir(location.hash.slice(1),true));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ver]');if(b){act=b.dataset.ver;if($('v-mercado').hidden)location.hash='mercado';else{vela();}}});
+// ---------- Mercado
+const TV={SPY:'AMEX:SPY',QQQ:'NASDAQ:QQQ',EWW:'AMEX:EWW',AAPL:'NASDAQ:AAPL',MSFT:'NASDAQ:MSFT',AMX:'NYSE:AMX',FMX:'NYSE:FMX',GMBXF:'OTC:GMBXF',CX:'NYSE:CX'};
+const YH={EWW:'NAFTRACISHRS.MX',AMX:'AMXB.MX',FMX:'FEMSAUBD.MX',GMBXF:'GMEXICOB.MX',CX:'CEMEXCPO.MX'};
+const SIG={SPY:'SPY',QQQ:'QQQ',EWW:'EWW',AAPL:'AAPL',MSFT:'MSFT',AMX:'AMX',FMX:'FEMSA',GMBXF:'GMEX',CX:'CX'};
+let act='SPY',puesta='';const TK={};
+const circ=()=>KEYS.map(k=>`<button type="button" class="ci" data-ver="${k}"><i>${SIG[k]}</i><span>${h(NAME[k][0])}</span></button>`).join('');
+$('pop').innerHTML=circ();$('pop2').innerHTML=circ();
+function vela(){
+  for(const b of $('pop2').children)b.setAttribute('aria-pressed',b.dataset.ver===act);
+  $('mn').textContent=NAME[act][0];$('yh').href='https://finance.yahoo.com/quote/'+encodeURIComponent(YH[act]||act)+'/';$('yh').textContent=`Abrir ${YH[act]||act} en Yahoo Finance`;
+  const osc=document.documentElement.dataset.theme==='dark'||matchMedia('(prefers-color-scheme:dark)').matches,id=act+osc;
+  if(puesta!==id){puesta=id;const f=document.createElement('iframe');f.title='Gráfica de velas de '+NAME[act][0];f.loading='lazy';
+    f.src='https://www.tradingview-widget.com/embed-widget/advanced-chart/?locale=es#'+encodeURIComponent(JSON.stringify({symbol:TV[act],interval:'5',timezone:'America/Mexico_City',theme:osc?'dark':'light',style:'1',locale:'es',autosize:true,allow_symbol_change:true,hide_side_toolbar:true,width:'100%',height:'100%'}));$('tv').replaceChildren(f)}
+  ticks();
+}
+function linea(sv,v,o={}){
+  const W=sv.clientWidth,H=sv.clientHeight;if(!W||!v.length)return;const a=v.length>1?v:[v[0],v[0]];
+  let mn=Math.min(...a,o.base??Infinity),mx=Math.max(...a,o.base??-Infinity);const g=(mx-mn)*.12||mx*.002;mn-=g;mx+=g;
+  const X=i=>i/((o.n||a.length)-1)*(W-10)+2,Y=y=>6+(mx-y)/(mx-mn)*(H-12),c=a.at(-1)>=(o.base??a[0])?'--ok':'--bad',pts=a.map((y,i)=>X(i).toFixed(1)+','+Y(y).toFixed(1));
+  sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  sv.innerHTML=(o.base?`<line x1="0" x2="${W}" y1="${Y(o.base)}" y2="${Y(o.base)}" stroke="var(--cash)" stroke-dasharray="5 5"/>`:'')+`<polygon points="${X(0)},${H} ${pts.join(' ')} ${X(a.length-1)},${H}" fill="var(${c})" opacity=".13"/><polyline points="${pts.join(' ')}" fill="none" stroke="var(${c})" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${X(a.length-1)}" cy="${Y(a.at(-1))}" r="4.5" fill="var(${c})"/>`;
+}
+function ticks(){
+  const p=D.last[act][1],t=TK[act]||[];$('mp').textContent='$'+p.toFixed(2)+' USD';
+  $('mm').textContent=t.length>1?`${t.length} cambios de precio desde que abriste la página.`:'La línea se mueve cuando haya operaciones con el mercado abierto.';
+  linea($('tk'),t.length?t:[p]);
+}
+// ---------- Simulador con dinero virtual
+const nueva=()=>({caja:I.monto,ini:I.monto,t:Date.now(),pos:{},mov:[],val:[I.monto]});
+let S=get('gbm-sim');const okS=s=>s&&[s.caja,s.ini,s.t].every(Number.isFinite)&&s.ini>0&&s.pos&&Array.isArray(s.mov)&&Array.isArray(s.val)&&s.val.length>0&&s.val.every(Number.isFinite)&&Object.entries(s.pos).every(([k,x])=>KEYS.includes(k)&&x.q>0&&x.c>=0);
+if(!okS(S))S=null;
+const guarda=()=>put('gbm-sim',S);
+function interes(){const t=Date.now(),a=Math.max(0,(t-S.t)/31557600000);S.caja*=(1+I.cash)**a;S.t=t}
+const vale=k=>S.pos[k].q*titulo(k),total=()=>S.caja+Object.keys(S.pos).reduce((s,k)=>s+vale(k),0);
+const p2=x=>'$'+x.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
+const aviso=t=>$('sa').textContent=t;
+function compra(k,m){if(!(m>0)||m>S.caja+.005)return false;m=Math.min(m,S.caja);const q=m*(1-I.com)/titulo(k),x=S.pos[k]||(S.pos[k]={q:0,c:0});x.q+=q;x.c+=m;S.caja-=m;S.mov.unshift([Date.now(),'Compra',k,m]);return true}
+function vende(k){const m=vale(k)*(1-I.com);S.caja+=m;delete S.pos[k];S.mov.unshift([Date.now(),'Venta',k,m])}
+const fin=()=>{S.mov=S.mov.slice(0,30);apunta(true);guarda();pintaSim()};
+function apunta(f){const v=total();if(f||Math.abs(v-S.val.at(-1))>.005){S.val.push(v);if(S.val.length>300)S.val=S.val.filter((_,i)=>i===0||i>=S.val.length-299)}}
+function vivo(){interes();if(Object.keys(S.pos).length){apunta();guarda()}if(!$('v-simulador').hidden)pintaSim();if(!$('v-mercado').hidden)ticks()}
+function pintaSim(){
+  if(!S)return;const v=total(),g=v-S.ini;$('sv').textContent=p2(v);$('sg').textContent=`${g<0?'−':'+'}${p2(Math.abs(g))} (${g<0?'−':'+'}${Math.abs(g/S.ini*100).toFixed(2)}%) desde que empezaste`;$('sg').style.color=`var(${g<-.005?'--bad':'--ok'})`;
+  linea($('sl'),S.val,{base:S.ini});
+  $('sp').innerHTML=Object.keys(S.pos).map(k=>{const a=vale(k),d=a-S.pos[k].c;return`<li><span><b>${h(NAME[k][0])}</b><small class="mut">${S.pos[k].q.toLocaleString('es-MX',{maximumFractionDigits:4})} títulos</small></span><span class="de"><b>${p2(a)}</b><small style="color:var(${d<0?'--bad':'--ok'})">${d<0?'−':'+'}${p2(Math.abs(d))}</small></span><button type="button" class="sec" data-vende="${k}" aria-label="Vender ${h(NAME[k][0])}">Vender</button></li>`}).join('')+`<li><span><b>Smart Cash virtual</b><small class="mut">Gana ${(I.cash*100).toFixed(2)}% al año</small></span><span class="de"><b>${p2(S.caja)}</b></span></li>`;
+  $('sm').innerHTML=S.mov.length?S.mov.slice(0,8).map(([t,a,k,m])=>`<li>${a} de ${h(NAME[k]?.[0]||'')} por ${p2(+m)} <span class="mut">${new Date(t).toLocaleString('es-MX',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false})}</span></li>`).join(''):'<li class="mut">Todavía no haces movimientos.</li>';
+}
+$('sk').innerHTML=KEYS.map(k=>`<option value="${k}">${h(NAME[k][0])}</option>`).join('');
+$('sf').addEventListener('submit',e=>{e.preventDefault();interes();const k=$('sk').value,m=parseFloat($('sq').value);if(compra(k,m)){aviso(`Compraste ${p2(m)} de ${NAME[k][0]} con dinero virtual.`);fin()}else aviso(m>0?`Sólo tienes ${p2(S.caja)} virtuales.`:'Escribe cuántos pesos quieres meter.')});
+$('sp').addEventListener('click',e=>{const k=e.target.closest('[data-vende]')?.dataset.vende;if(k&&S.pos[k]){interes();vende(k);aviso(`Vendiste ${NAME[k][0]}.`);fin();$('sk').focus({preventScroll:true})}});
+$('smix').addEventListener('click',()=>{if(!mix)return aviso('Con tus datos actuales la sugerencia es quedarte en Smart Cash.');const n=nueva();S=n;for(const k in mix.w)compra(k,I.monto*mix.w[k]);aviso('Empezaste de nuevo con la mezcla sugerida.');fin()});
+$('sre').addEventListener('click',()=>{S=nueva();aviso(`Empezaste de nuevo con ${peso(S.ini)} virtuales.`);guarda();pintaSim()});
+// ---------- Adelantar el tiempo: un futuro al azar de la mezcla, semana por semana
+const corre={v:[],n:0,id:0,r:[0,0,0],
+  hace(){const w=mix?mix.w:{},ks=Object.keys(w),f=ks.reduce((s,k)=>s+w[k],0),st=ks.map(k=>stats(D.px[k],D.fx,PREMIO,I.cash)),n=D.fx.length-1,g=Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random()),x=ks.map(()=>Math.log(1-I.com)),v=[I.monto];let i=0;
+    for(let t=0;t<I.plazo;t++){i=t&&Math.random()>1/8?(i+1)%n:Math.floor(Math.random()*n);let y=(1-f)*(1+I.cash)**((t+1)/52);ks.forEach((k,j)=>{x[j]+=(st[j].mu+st[j].sd*g)/52+st[j].z[i]*Math.sqrt(1+(st[j].e/st[j].v-1)*.97**t);y+=w[k]*Math.exp(x[j])*(t===I.plazo-1?1-I.com:1)});v.push(I.monto*y)}return v},
+  dibuja(){const a=this.v.slice(0,this.n);if(!a.length){$('fv').textContent=peso(I.monto);linea($('fl'),[I.monto],{base:I.monto,n:I.plazo+1});return}$('fv').textContent=peso(a.at(-1));linea($('fl'),a,{base:this.v[0],n:this.v.length});$('ft').textContent=`Semana ${a.length-1} de ${this.v.length-1}`},
+  para(){cancelAnimationFrame(this.id);this.v=[];this.n=0;this.r=[0,0,0];$('fr').textContent='';$('ft').textContent='Listo para empezar';$('fb').disabled=false},
+  juega(){if(!mix){$('fr').textContent='Con tus datos actuales la sugerencia es Smart Cash, así que no hay acciones que simular.';return}
+    cancelAnimationFrame(this.id);this.v=this.hace();const N=this.v.length,dur=quieto.matches?0:6000,t0=performance.now(),meta=I.monto*(1+I.cash)**(I.plazo/52);$('fb').disabled=true;
+    const p=t=>{this.n=dur?Math.min(N,Math.max(1,Math.ceil((t-t0)/dur*N))):N;this.dibuja();if(this.n<N)this.id=requestAnimationFrame(p);else{const z=this.v[N-1],c=z>meta?0:z>=I.monto?1:2;this.r[c]++;const s=this.r[0]+this.r[1]+this.r[2];
+      $('fr').textContent=`Terminaste con ${peso(z)}: ${['le ganaste a Smart Cash','ganaste, pero menos que en Smart Cash','perdiste dinero'][c]}. El punto más bajo fue ${peso(Math.min(...this.v))}. Llevas ${s} ${s===1?'futuro':'futuros'}: ${this.r[0]} le ${this.r[0]===1?'ganó':'ganaron'} a Smart Cash y ${this.r[2]} ${this.r[2]===1?'terminó':'terminaron'} en pérdida.`;$('fb').disabled=false;$('fb').textContent='Ver otro futuro'}};this.id=requestAnimationFrame(p)}};
+$('fb').addEventListener('click',()=>corre.juega());
 // Precios en vivo: Finnhub (operaciones de EE. UU. por WebSocket) y open.er-api.com (dólar, una vez al día)
 const LIVE=KEYS,say=t=>{$('stat').textContent=t;$('stat').className=/^(En vivo|Conectado|Actualizando)/.test(t)?'mut on':'mut'};
 const B=JSON.parse(JSON.stringify(D)),Q={},lunes=ms=>{const x=new Date(ms);x.setUTCDate(x.getUTCDate()-(x.getUTCDay()+6)%7);return x.toISOString().slice(0,10)};
@@ -223,8 +304,8 @@ function estado(){
   say(!abierta&&Date.now()-okq<45e3?`Actualizando cada 30 segundos. Último precio: ${hm(ult)}.`:!abierta?`Se cortó la conexión; reintentando. Último precio: ${hm(ult)}.`:Date.now()-ult<12e4?`En vivo. Última operación: ${hm(ult)}.`:`Conectado, sin operaciones nuevas: el mercado puede estar cerrado. Último precio: ${hm(ult)}.`);
 }
 let pend=false,modelo=0;
-function pinta(){if(pend)return;pend=true;setTimeout(()=>{pend=false;junta();if(Date.now()-modelo>6e4){modelo=Date.now();calc()}else precios();estado()},500)}
-function pon(k,p,t){if(!LIVE.includes(k)||!(p>0)||!Number.isFinite(t)||t<(Q[k]?.t||0))return;Q[k]={p,t};ult=Math.max(ult,t);pinta()}
+function pinta(){if(pend)return;pend=true;setTimeout(()=>{pend=false;junta();if(Date.now()-modelo>6e4){modelo=Date.now();calc()}else precios();vivo();estado()},500)}
+function pon(k,p,t){if(!LIVE.includes(k)||!(p>0)||!Number.isFinite(t)||t<(Q[k]?.t||0))return;if(Q[k]?.p!==p){(TK[k]||(TK[k]=[])).push(p);if(TK[k].length>240)TK[k].shift()}Q[k]={p,t};ult=Math.max(ult,t);pinta()}
 async function dolar(){try{const r=await(await fetch('https://open.er-api.com/v6/latest/USD')).json(),v=+r?.rates?.MXN;if(v>5&&v<60){fxv=v;pinta()}}catch{}}
 async function conecta(){
   const g=++gen;clearTimeout(tm2);ws?.close();ws=null;cerr='';if(!key)return estado();estado();
@@ -247,9 +328,9 @@ function uiKey(){$('con').hidden=!!key;$('ref').hidden=!key}
 $('con').addEventListener('submit',e=>{e.preventDefault();const v=$('clave').value.trim();if(!v)return;key=v;try{localStorage.setItem('gbm-key',v)}catch{}$('clave').value='';tries=0;uiKey();conecta()});
 $('ref').addEventListener('click',()=>{key=null;ult=0;try{localStorage.removeItem('gbm-key')}catch{}uiKey();conecta()});
 $('form').addEventListener('submit',e=>e.preventDefault());
-let tm;$('form').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{sel=null;calc(true)},120)});
-$('rank').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){sel=b.dataset.k;draw(true);document.querySelector(`[data-k="${sel}"]`).focus({preventScroll:true});$('graf').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
-calc(true);uiKey();
-const ro=new ResizeObserver(()=>{const r=sel==='MIX'||!sel&&mix?mix:R[sel||'SPY'];if(r)fan(r,I.monto)});ro.observe($('fan'));
+let tm;$('form').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{sel=null;calc(true);corre.para();corre.dibuja()},120)});
+$('rank').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){sel=b.dataset.k;draw(true);document.querySelector(`[data-k="${sel}"]`).focus({preventScroll:true});location.hash='inicio';setTimeout(()=>$('graf').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),80)}});
+calc(true);if(!S)S=nueva();uiKey();ir(location.hash.slice(1));
+const ro=new ResizeObserver(()=>{const r=sel==='MIX'||!sel&&mix?mix:R[sel||'SPY'];if(r)fan(r,I.monto);if(!$('v-simulador').hidden){pintaSim();corre.dibuja()}if(!$('v-mercado').hidden)ticks()});ro.observe($('fan'));ro.observe($('sl'));ro.observe($('tk'));
 dolar();setInterval(dolar,36e5);setInterval(estado,15e3);setInterval(()=>{if(key&&!cerr&&!document.hidden)consulta(gen)},3e4);conecta();
 }</script></body></html>
