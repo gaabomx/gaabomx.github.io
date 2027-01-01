@@ -57,7 +57,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 <p class="s mut">La mezcla usa un fondo como base y hasta dos acciones, con 15% de lo invertido en cada una, porque una sola empresa puede caer fuerte. Elegí estas acciones yo, por conocidas: no son todas las que hay. Varias son famosas porque ya subieron, y eso infla su historial.</p></section>
 <section class="w"><div class="live"><div><h2>Precios en vivo</h2><p id="stat" class="mut" aria-live="polite"></p></div><button id="ref" type="button" hidden>Quitar mi clave</button><form id="con"><label class="in">Clave gratuita de Finnhub<input id="clave" type="password" autocomplete="off" spellcheck="false"></label><button>Conectar en vivo</button><small class="mut">Sácala en <a href="https://finnhub.io/register" target="_blank" rel="noopener">finnhub.io/register</a>. Se guarda sólo en este navegador.</small></form></div>
 <table><thead><tr><th>Instrumento</th><th>Dólares</th><th>En pesos</th><th>4 semanas*</th></tr></thead><tbody id="px"></tbody></table>
-<p class="s mut">*Cambio en pesos. Son precios de Estados Unidos convertidos al tipo de cambio; en GBM puede variar. GMéxico se queda con el cierre del 31 de diciembre de 2026 y el dólar se actualiza una vez al día (<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>). El mercado abre de lunes a viernes, de 9:30 a 16:00 en Nueva York. Cada precio nuevo cambia la tabla; las probabilidades se recalculan cada minuto y casi no se mueven, porque dependen de 12 años de historia.</p></section>
+<p class="s mut">*Cambio en pesos. Son precios de Estados Unidos convertidos al tipo de cambio; en GBM puede variar. GMéxico cotiza fuera de las bolsas principales y puede llegar con retraso. El dólar se actualiza una vez al día (<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>). El mercado abre de lunes a viernes, de 9:30 a 16:00 en Nueva York. Cada precio nuevo cambia la tabla; las probabilidades se recalculan cada minuto y casi no se mueven, porque dependen de 12 años de historia.</p></section>
 <section class="w cols"><div><h2>Cómo sale el número</h2><ol><li>Toma los cambios semanales en pesos desde noviembre de 2014, con dividendos.</li><li>Los mezcla en bloques de unas 8 semanas para crear 8,000 futuros posibles. Si el mercado anda más movido de lo normal, los primeros meses también.</li><li>No supone que los buenos años se repitan: promedia el rendimiento histórico con un supuesto prudente (Smart Cash más 4% al año).</li><li>Limita lo invertido para que, en 95 de cada 100 futuros, nunca quedes más abajo de lo que metiste que el porcentaje que aguantas. Además, a 6 meses nunca sugiere invertir más de 20%, y a 1 año, 40%: es mi tope de prudencia, no un resultado del modelo.</li></ol></div>
 <div><h2>Qué tanto creerle</h2><p>Probé cada fondo y acción en 25 fechas pasadas (225 pruebas), de 2019 a 2025, usando sólo datos previos a cada una. A un año y contra efectivo al 6.5%:</p><ul><li>El resultado cayó en el rango “8 de cada 10” el 76% de las veces. Las sorpresas son algo más comunes de lo que dice.</li><li>Para adivinar si se le gana al efectivo, fue apenas mejor que un volado (error de 0.246 contra 0.250).</li><li>La baja máxima calculada para 1 de cada 20 casos se rebasó en 19 de 225, casi el doble de lo previsto: toma tu límite como aproximado.</li></ul><p>Sirve para decidir <b>cuánto arriesgar</b>, no para saber qué día comprar. No incluye impuestos ni inflación, y no es asesoría financiera certificada.</p></div></section>
 </main>
@@ -159,7 +159,7 @@ function fan(r,M){
   sv.innerHTML=`<polygon points="${area(hi,lo)}" fill="var(--f1)"/><polygon points="${area(b,a)}" fill="var(--f2)"/><line x1="0" x2="${W-rt}" y1="${Y(M)}" y2="${Y(M)}" stroke="var(--mut)"/><polyline points="${L(c).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/><polyline points="${L(m).join(' ')}" fill="none" stroke="var(--teal)" stroke-width="3"/>`+tags.map(t=>`<text x="${W-rt+8}" y="${t.y+4}">${t.t}</text>`).join('')+`<text x="0" y="${H-6}">Hoy</text><text x="${W-rt}" y="${H-6}" text-anchor="end">${plz()}</text><text x="4" y="${Y(M)+18}">${peso(M)}</text>`;
 }
 // Precios en vivo: Finnhub (operaciones de EE. UU. por WebSocket) y open.er-api.com (dólar, una vez al día)
-const LIVE=KEYS.filter(k=>k!=='GMBXF'),say=t=>$('stat').textContent=t; // GMBXF cotiza fuera de bolsa: se queda con su último cierre
+const LIVE=KEYS,say=t=>$('stat').textContent=t;
 const B=JSON.parse(JSON.stringify(D)),Q={},lunes=ms=>{const x=new Date(ms);x.setUTCDate(x.getUTCDate()-(x.getUTCDay()+6)%7);return x.toISOString().slice(0,10)};
 let fxv=null,key=null,ws=null,tries=0,tm2=null,gen=0,ult=0,cerr='';
 try{key=localStorage.getItem('gbm-key')}catch{}
@@ -177,7 +177,7 @@ function estado(){
   if(cerr)return say(cerr);
   if(!ult)return say('Conectando…');
   const abierta=ws?.readyState===1;
-  say(!abierta?`Se cortó la conexión; reintentando. Último precio: ${hm(ult)}.`:Date.now()-ult<12e4?`En vivo. Última operación: ${hm(ult)}.`:`Conectado, sin operaciones nuevas: el mercado puede estar cerrado. Último precio: ${hm(ult)}.`);
+  say(!abierta&&Date.now()-okq<45e3?`Actualizando cada 30 segundos. Último precio: ${hm(ult)}.`:!abierta?`Se cortó la conexión; reintentando. Último precio: ${hm(ult)}.`:Date.now()-ult<12e4?`En vivo. Última operación: ${hm(ult)}.`:`Conectado, sin operaciones nuevas: el mercado puede estar cerrado. Último precio: ${hm(ult)}.`);
 }
 let pend=false,modelo=0;
 function pinta(){if(pend)return;pend=true;setTimeout(()=>{pend=false;junta();if(Date.now()-modelo>6e4){modelo=Date.now();calc()}else precios();estado()},500)}
@@ -185,13 +185,20 @@ function pon(k,p,t){if(!LIVE.includes(k)||!(p>0)||!Number.isFinite(t)||t<(Q[k]?.
 async function dolar(){try{const r=await(await fetch('https://open.er-api.com/v6/latest/USD')).json(),v=+r?.rates?.MXN;if(v>5&&v<60){fxv=v;pinta()}}catch{}}
 async function conecta(){
   const g=++gen;clearTimeout(tm2);ws?.close();ws=null;cerr='';if(!key)return estado();estado();
-  const rs=await Promise.all(LIVE.map(async k=>{try{const r=await fetch(`https://finnhub.io/api/v1/quote?symbol=${k}&token=${encodeURIComponent(key)}`);if(!r.ok)return r.status;const q=await r.json();if(g===gen)pon(k,+q.c,q.t*1000);return 200}catch{return 0}}));
+  const rs=await consulta(g);
   if(g!==gen)return;
   if(rs.every(s=>s===401||s===403)){cerr='Finnhub no aceptó la clave. Revísala y vuelve a pegarla.';return estado()}
+  abre(g);
+}
+// Respaldo: 9 consultas cada 30 s (el plan gratis permite 60 por minuto)
+let okq=0;
+const consulta=g=>Promise.all(LIVE.map(async k=>{try{const r=await fetch(`https://finnhub.io/api/v1/quote?symbol=${k}&token=${encodeURIComponent(key)}`);if(!r.ok)return r.status;const q=await r.json();if(g===gen){okq=Date.now();pon(k,+q.c,q.t*1000)}return 200}catch{return 0}}));
+function abre(g){
+  if(g!==gen)return;
   const s=ws=new WebSocket('wss://ws.finnhub.io?token='+encodeURIComponent(key));
   s.onopen=()=>{for(const k of LIVE)s.send(JSON.stringify({type:'subscribe',symbol:k}));estado()};
   s.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}if(m.type==='trade'&&Array.isArray(m.data)){tries=0;for(const x of m.data)pon(x.s,+x.p,+x.t)}};
-  s.onclose=()=>{if(g!==gen)return;estado();tm2=setTimeout(conecta,Math.min(6e4,3e3*2**tries++))};
+  s.onclose=()=>{if(g!==gen)return;estado();tm2=setTimeout(()=>abre(g),Math.min(6e4,3e3*2**tries++))};
 }
 function uiKey(){$('con').hidden=!!key;$('ref').hidden=!key}
 $('con').addEventListener('submit',e=>{e.preventDefault();const v=$('clave').value.trim();if(!v)return;key=v;try{localStorage.setItem('gbm-key',v)}catch{}$('clave').value='';tries=0;uiKey();conecta()});
@@ -201,5 +208,5 @@ let tm;$('form').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()
 $('rank').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){sel=b.dataset.k;draw();document.querySelector(`[data-k="${sel}"]`).focus({preventScroll:true})}});
 calc();uiKey();
 const ro=new ResizeObserver(()=>{const r=sel==='MIX'||!sel&&mix?mix:R[sel||'SPY'];if(r)fan(r,I.monto)});ro.observe($('fan'));
-dolar();setInterval(dolar,36e5);setInterval(estado,15e3);conecta();
+dolar();setInterval(dolar,36e5);setInterval(estado,15e3);setInterval(()=>{if(key&&!cerr&&!document.hidden)consulta(gen)},3e4);conecta();
 }</script></body></html>
