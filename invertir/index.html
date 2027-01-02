@@ -348,10 +348,10 @@ async function pide(k,prio){if(!key||X[k]?.mx||pidiendo.has(k))return;pidiendo.a
   tabla();if(k===act)ficha();if(lista.includes(k)||!$('v-inicio').hidden)luego()}
 let lt=null;const luego=()=>{clearTimeout(lt);lt=setTimeout(()=>calc(),700)};
 // ---------- Tabla del día
-let mxl=null,cat='Populares',orden='hoy',muestra=20,TODAS=null,firma='';
+let mxr,mxl=new Promise(r=>mxr=r),cat='Populares',orden='hoy',muestra=20,TODAS=null,firma='';
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const dia=k=>DC[k]!=null&&(!key||X[k]?.mx||X[k]?.m?.loc)?DC[k]:DP[k]?.pc>0&&D.last[k]?D.last[k][1]/DP[k].pc-1:null;
-async function catalogo(){if(TODAS)return;await mxl;if(TODAS)return;try{const r=await fetch('lista.txt');if(!r.ok)throw 0;TODAS=(await r.text()).split('\n').map(l=>l.split('|')).filter(x=>okSym(x[0]));$('bu').placeholder=`Busca entre ${TODAS.length.toLocaleString('es-MX')}: Nike, TSLA…`}catch{TODAS=null}}
+async function catalogo(){if(TODAS)return;await mxl;if(TODAS)return;try{const r=await fetch('lista.txt');if(!r.ok)throw 0;const tx=await r.text();if(mxOK)return;TODAS=tx.split('\n').map(l=>l.split('|')).filter(x=>okSym(x[0]));$('bu').placeholder=`Busca entre ${TODAS.length.toLocaleString('es-MX')}: Nike, TSLA…`}catch{TODAS=null}}
 function items(){
   const q=norm($('bu').value.trim());
   if(q||cat==='Todas A–Z'){if(!TODAS){catalogo().then(()=>TODAS&&tabla());}
@@ -712,7 +712,7 @@ $('form').addEventListener('submit',e=>e.preventDefault());
 let tm;$('form').addEventListener('input',e=>{if(e.target.id==='des')$('sem').value=e.target.value;if(e.target.id==='sem')$('des').value=e.target.value;clearTimeout(tm);tm=setTimeout(()=>{sel=null;calc(true);corre.para();corre.dibuja()},120)});
 $('rank').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){sel=b.dataset.k;draw(true);document.querySelector(`[data-k="${sel}"]`).focus({preventScroll:true});location.hash='inicio';setTimeout(()=>$('graf').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),80)}});
 calc(true);if(!S)S=nueva();uiKey();ir(location.hash.slice(1));
-/*MXL*/mxl=Promise.race([cargaMX(),esp(9e3)]);setInterval(()=>{if(!document.hidden)cargaMX()},18e4);
+/*MXL*/Promise.race([cargaMX(),esp(9e3)]).then(mxr);setInterval(()=>{if(!document.hidden)cargaMX()},18e4);
 /*WEB*/// ---------- Versión que piensa: Claude contesta con los cálculos de esta página
 {// Claude en la página pública: usa la clave de Anthropic de quien visita, guardada solo en su navegador
 const CK='gbm-claude',API='https://api.anthropic.com/v1/';let ck=get(CK);
